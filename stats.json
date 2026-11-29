@@ -1,49 +1,31 @@
 {
-  "updated_iso": "2026-11-29T03:33:21.798323-06:00",
-  "updated_display": "Nov 29, 2026, 3:33 AM CT",
+  "updated_iso": "2026-11-29T04:33:12.968971-06:00",
+  "updated_display": "Nov 29, 2026, 4:33 AM CT",
   "source": "live pull",
   "totals": {
     "channels": 19,
     "subs": 1432,
     "views": 473553,
-    "likes": 10874
+    "likes": 10878
   },
   "channels": {
-    "UC5nNRc2NdXLV1FXln9TZh9g": {
-      "name": "The Instant Ramen Chef!",
-      "subs": 11,
-      "views": 3638,
-      "likes": 61
-    },
     "UCodnwgPUqXfIMeLUTIZFmAw": {
       "name": "Gilded Hearts Drama",
       "subs": 2,
       "views": 57,
       "likes": 1
     },
-    "UCU2K7DdBvh3EgdulrttEXqA": {
-      "name": "Written in the Stars Daily",
-      "subs": 22,
-      "views": 1808,
-      "likes": 83
+    "UCjEckDqnLQTCBIT4JaMP0VA": {
+      "name": "Paper First Trading",
+      "subs": 1,
+      "views": 45,
+      "likes": 1
     },
-    "UC6M4P62to1D6jMt0smdqiNQ": {
-      "name": "What We Do In Darkness",
-      "subs": 10,
-      "views": 6398,
-      "likes": 150
-    },
-    "UCzPkgcxxy2-ZQxwtOHypjeQ": {
-      "name": "One-Pot Broke Kitchen",
-      "subs": 9,
-      "views": 749,
-      "likes": 37
-    },
-    "UCttOpXwbrJTwIOuoAf0GXsw": {
-      "name": "Simple Survival",
-      "subs": 1240,
-      "views": 422283,
-      "likes": 9436
+    "UCeLSNAQUPYVs9vF6rG4Edcg": {
+      "name": "Dark Tales Retold",
+      "subs": 0,
+      "views": 137,
+      "likes": 5
     },
     "UCJ1YbFbuwBjJebnQb9ebboA": {
       "name": "Crow Decoded",
@@ -57,41 +39,17 @@
       "views": 14574,
       "likes": 290
     },
-    "UCr4Chp7whht_UR9syZJ-1Ww": {
-      "name": "Micro Farmer",
-      "subs": 66,
-      "views": 15958,
-      "likes": 487
-    },
     "UC1os6Wse_GZEkUw10Y0WxBQ": {
       "name": "AI Black Belt",
       "subs": 1,
       "views": 121,
       "likes": 10
     },
-    "UCmOTdy0tWfsEOePjpIA1P3w": {
-      "name": "Phone Flip Academy",
-      "subs": 1,
-      "views": 158,
-      "likes": 16
-    },
-    "UCEUUYLKRajxVicLbFP2Kflg": {
-      "name": "The Claim vs. The Record",
-      "subs": 1,
-      "views": 80,
-      "likes": 2
-    },
-    "UCjEckDqnLQTCBIT4JaMP0VA": {
-      "name": "Paper First Trading",
-      "subs": 1,
-      "views": 45,
-      "likes": 1
-    },
-    "UCXD_Tww1wi5pn2n3JxGhLtw": {
-      "name": "Robot Brain Workshop",
-      "subs": 1,
-      "views": 475,
-      "likes": 4
+    "UCttOpXwbrJTwIOuoAf0GXsw": {
+      "name": "Simple Survival",
+      "subs": 1240,
+      "views": 422283,
+      "likes": 9440
     },
     "UCLIZHhTq6Pr3CZqYZgCqVbg": {
       "name": "Broke Survival Guide",
@@ -99,17 +57,59 @@
       "views": 77,
       "likes": 8
     },
+    "UCEUUYLKRajxVicLbFP2Kflg": {
+      "name": "The Claim vs. The Record",
+      "subs": 1,
+      "views": 80,
+      "likes": 2
+    },
+    "UC5nNRc2NdXLV1FXln9TZh9g": {
+      "name": "The Instant Ramen Chef!",
+      "subs": 11,
+      "views": 3638,
+      "likes": 61
+    },
+    "UCmOTdy0tWfsEOePjpIA1P3w": {
+      "name": "Phone Flip Academy",
+      "subs": 1,
+      "views": 158,
+      "likes": 16
+    },
+    "UCzPkgcxxy2-ZQxwtOHypjeQ": {
+      "name": "One-Pot Broke Kitchen",
+      "subs": 9,
+      "views": 749,
+      "likes": 37
+    },
+    "UC6M4P62to1D6jMt0smdqiNQ": {
+      "name": "What We Do In Darkness",
+      "subs": 10,
+      "views": 6398,
+      "likes": 150
+    },
     "UCvnip76il00fnmbQtcuxiFA": {
       "name": "What If Machine",
       "subs": 5,
       "views": 580,
       "likes": 25
     },
-    "UCeLSNAQUPYVs9vF6rG4Edcg": {
-      "name": "Dark Tales Retold",
-      "subs": 0,
-      "views": 137,
-      "likes": 5
+    "UCr4Chp7whht_UR9syZJ-1Ww": {
+      "name": "Micro Farmer",
+      "subs": 66,
+      "views": 15958,
+      "likes": 487
+    },
+    "UCU2K7DdBvh3EgdulrttEXqA": {
+      "name": "Written in the Stars Daily",
+      "subs": 22,
+      "views": 1808,
+      "likes": 83
+    },
+    "UCXD_Tww1wi5pn2n3JxGhLtw": {
+      "name": "Robot Brain Workshop",
+      "subs": 1,
+      "views": 475,
+      "likes": 4
     },
     "UCOO3mPBLqswzouZ2jP0cpFg": {
       "name": "After the Sirens",
