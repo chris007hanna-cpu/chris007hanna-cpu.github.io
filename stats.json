@@ -1,43 +1,31 @@
 {
-  "updated_iso": "2026-11-29T13:25:08.210772-06:00",
-  "updated_display": "Nov 29, 2026, 1:25 PM CT",
+  "updated_iso": "2026-11-29T14:12:15.724287-06:00",
+  "updated_display": "Nov 29, 2026, 2:12 PM CT",
   "source": "live pull",
   "totals": {
     "channels": 19,
     "subs": 1433,
-    "views": 473617,
-    "likes": 10918
+    "views": 477938,
+    "likes": 10925
   },
   "channels": {
+    "UCodnwgPUqXfIMeLUTIZFmAw": {
+      "name": "Gilded Hearts Drama",
+      "subs": 2,
+      "views": 57,
+      "likes": 1
+    },
     "UCjEckDqnLQTCBIT4JaMP0VA": {
       "name": "Paper First Trading",
       "subs": 1,
       "views": 45,
       "likes": 1
     },
-    "UCEUUYLKRajxVicLbFP2Kflg": {
-      "name": "The Claim vs. The Record",
-      "subs": 1,
-      "views": 80,
-      "likes": 2
-    },
-    "UC6M4P62to1D6jMt0smdqiNQ": {
-      "name": "What We Do In Darkness",
-      "subs": 10,
-      "views": 6408,
-      "likes": 150
-    },
-    "UC1os6Wse_GZEkUw10Y0WxBQ": {
-      "name": "AI Black Belt",
-      "subs": 1,
-      "views": 121,
-      "likes": 10
-    },
-    "UCodnwgPUqXfIMeLUTIZFmAw": {
-      "name": "Gilded Hearts Drama",
-      "subs": 2,
-      "views": 57,
-      "likes": 1
+    "UCeLSNAQUPYVs9vF6rG4Edcg": {
+      "name": "Dark Tales Retold",
+      "subs": 0,
+      "views": 137,
+      "likes": 5
     },
     "UCJ1YbFbuwBjJebnQb9ebboA": {
       "name": "Crow Decoded",
@@ -51,11 +39,65 @@
       "views": 14604,
       "likes": 290
     },
+    "UC1os6Wse_GZEkUw10Y0WxBQ": {
+      "name": "AI Black Belt",
+      "subs": 1,
+      "views": 121,
+      "likes": 10
+    },
+    "UCttOpXwbrJTwIOuoAf0GXsw": {
+      "name": "Simple Survival",
+      "subs": 1240,
+      "views": 426604,
+      "likes": 9486
+    },
+    "UCLIZHhTq6Pr3CZqYZgCqVbg": {
+      "name": "Broke Survival Guide",
+      "subs": 1,
+      "views": 77,
+      "likes": 8
+    },
+    "UCEUUYLKRajxVicLbFP2Kflg": {
+      "name": "The Claim vs. The Record",
+      "subs": 1,
+      "views": 80,
+      "likes": 2
+    },
+    "UC5nNRc2NdXLV1FXln9TZh9g": {
+      "name": "The Instant Ramen Chef!",
+      "subs": 11,
+      "views": 3641,
+      "likes": 61
+    },
+    "UCmOTdy0tWfsEOePjpIA1P3w": {
+      "name": "Phone Flip Academy",
+      "subs": 1,
+      "views": 159,
+      "likes": 16
+    },
     "UCzPkgcxxy2-ZQxwtOHypjeQ": {
       "name": "One-Pot Broke Kitchen",
       "subs": 9,
       "views": 750,
       "likes": 37
+    },
+    "UC6M4P62to1D6jMt0smdqiNQ": {
+      "name": "What We Do In Darkness",
+      "subs": 10,
+      "views": 6408,
+      "likes": 150
+    },
+    "UCvnip76il00fnmbQtcuxiFA": {
+      "name": "What If Machine",
+      "subs": 5,
+      "views": 580,
+      "likes": 25
+    },
+    "UCr4Chp7whht_UR9syZJ-1Ww": {
+      "name": "Micro Farmer",
+      "subs": 66,
+      "views": 15974,
+      "likes": 488
     },
     "UCU2K7DdBvh3EgdulrttEXqA": {
       "name": "Written in the Stars Daily",
@@ -68,48 +110,6 @@
       "subs": 1,
       "views": 475,
       "likes": 4
-    },
-    "UCeLSNAQUPYVs9vF6rG4Edcg": {
-      "name": "Dark Tales Retold",
-      "subs": 0,
-      "views": 137,
-      "likes": 5
-    },
-    "UCttOpXwbrJTwIOuoAf0GXsw": {
-      "name": "Simple Survival",
-      "subs": 1240,
-      "views": 422283,
-      "likes": 9479
-    },
-    "UC5nNRc2NdXLV1FXln9TZh9g": {
-      "name": "The Instant Ramen Chef!",
-      "subs": 11,
-      "views": 3641,
-      "likes": 61
-    },
-    "UCr4Chp7whht_UR9syZJ-1Ww": {
-      "name": "Micro Farmer",
-      "subs": 66,
-      "views": 15974,
-      "likes": 488
-    },
-    "UCLIZHhTq6Pr3CZqYZgCqVbg": {
-      "name": "Broke Survival Guide",
-      "subs": 1,
-      "views": 77,
-      "likes": 8
-    },
-    "UCmOTdy0tWfsEOePjpIA1P3w": {
-      "name": "Phone Flip Academy",
-      "subs": 1,
-      "views": 159,
-      "likes": 16
-    },
-    "UCvnip76il00fnmbQtcuxiFA": {
-      "name": "What If Machine",
-      "subs": 5,
-      "views": 580,
-      "likes": 25
     },
     "UCOO3mPBLqswzouZ2jP0cpFg": {
       "name": "After the Sirens",
