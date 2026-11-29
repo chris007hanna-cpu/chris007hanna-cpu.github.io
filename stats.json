@@ -1,12 +1,12 @@
 {
-  "updated_iso": "2026-11-29T14:12:15.724287-06:00",
-  "updated_display": "Nov 29, 2026, 2:12 PM CT",
+  "updated_iso": "2026-11-29T14:52:04.715003-06:00",
+  "updated_display": "Nov 29, 2026, 2:52 PM CT",
   "source": "live pull",
   "totals": {
     "channels": 19,
-    "subs": 1433,
+    "subs": 1443,
     "views": 477938,
-    "likes": 10925
+    "likes": 10936
   },
   "channels": {
     "UCodnwgPUqXfIMeLUTIZFmAw": {
@@ -47,9 +47,9 @@
     },
     "UCttOpXwbrJTwIOuoAf0GXsw": {
       "name": "Simple Survival",
-      "subs": 1240,
+      "subs": 1250,
       "views": 426604,
-      "likes": 9486
+      "likes": 9497
     },
     "UCLIZHhTq6Pr3CZqYZgCqVbg": {
       "name": "Broke Survival Guide",
@@ -128,7 +128,7 @@
     "channel_id": "UCttOpXwbrJTwIOuoAf0GXsw",
     "channel_name": "Simple Survival",
     "subs_goal": 1000,
-    "subs_now": 1240,
+    "subs_now": 1250,
     "subs_remaining": 0,
     "watch_hours_goal": 4000,
     "watch_hours_now_estimate": 30,
