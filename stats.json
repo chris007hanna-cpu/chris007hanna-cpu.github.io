@@ -1,33 +1,128 @@
 {
-  "updated_iso": "2026-11-29T18:52:04.564428-06:00",
-  "updated_display": "Nov 29, 2026, 6:52 PM CT",
+  "updated_iso": "2026-11-29T19:52:07.607640-06:00",
+  "updated_display": "Nov 29, 2026, 7:52 PM CT",
   "source": "live pull",
   "totals": {
     "channels": 19,
     "subs": 1443,
     "views": 477938,
-    "likes": 10979
+    "likes": 10993
   },
   "channels": {
-    "UCjEckDqnLQTCBIT4JaMP0VA": {"name": "Paper First Trading", "subs": 1, "views": 45, "likes": 1},
-    "UCzPkgcxxy2-ZQxwtOHypjeQ": {"name": "One-Pot Broke Kitchen", "subs": 9, "views": 750, "likes": 37},
-    "UCr4Chp7whht_UR9syZJ-1Ww": {"name": "Micro Farmer", "subs": 66, "views": 15974, "likes": 488},
-    "UC6M4P62to1D6jMt0smdqiNQ": {"name": "What We Do In Darkness", "subs": 10, "views": 6408, "likes": 150},
-    "UCU2K7DdBvh3EgdulrttEXqA": {"name": "Written in the Stars Daily", "subs": 23, "views": 1810, "likes": 83},
-    "UCvnip76il00fnmbQtcuxiFA": {"name": "What If Machine", "subs": 5, "views": 580, "likes": 25},
-    "UCJ1YbFbuwBjJebnQb9ebboA": {"name": "Crow Decoded", "subs": 19, "views": 6350, "likes": 253},
-    "UCodnwgPUqXfIMeLUTIZFmAw": {"name": "Gilded Hearts Drama", "subs": 2, "views": 57, "likes": 1},
-    "UCmOTdy0tWfsEOePjpIA1P3w": {"name": "Phone Flip Academy", "subs": 1, "views": 159, "likes": 16},
-    "UC1os6Wse_GZEkUw10Y0WxBQ": {"name": "AI Black Belt", "subs": 1, "views": 121, "likes": 10},
-    "UCEUUYLKRajxVicLbFP2Kflg": {"name": "The Claim vs. The Record", "subs": 1, "views": 80, "likes": 2},
-    "UCOa38iZ_dzxk98hBiQRsl6Q": {"name": "Paws While You Work", "subs": 38, "views": 14604, "likes": 290},
-    "UCLIZHhTq6Pr3CZqYZgCqVbg": {"name": "Broke Survival Guide", "subs": 1, "views": 77, "likes": 8},
-    "UCeLSNAQUPYVs9vF6rG4Edcg": {"name": "Dark Tales Retold", "subs": 0, "views": 137, "likes": 5},
-    "UCttOpXwbrJTwIOuoAf0GXsw": {"name": "Simple Survival", "subs": 1250, "views": 426604, "likes": 9540},
-    "UC5nNRc2NdXLV1FXln9TZh9g": {"name": "The Instant Ramen Chef!", "subs": 11, "views": 3641, "likes": 61},
-    "UCXD_Tww1wi5pn2n3JxGhLtw": {"name": "Robot Brain Workshop", "subs": 1, "views": 475, "likes": 4},
-    "UCOO3mPBLqswzouZ2jP0cpFg": {"name": "After the Sirens", "subs": 2, "views": 66, "likes": 5},
-    "UCpmDZ5H_c0hkqYlrYKO6tjw": {"name": "The AI Boardroom", "subs": 2, "views": 0, "likes": 0}
+    "UCmOTdy0tWfsEOePjpIA1P3w": {
+      "name": "Phone Flip Academy",
+      "subs": 1,
+      "views": 159,
+      "likes": 16
+    },
+    "UC1os6Wse_GZEkUw10Y0WxBQ": {
+      "name": "AI Black Belt",
+      "subs": 1,
+      "views": 121,
+      "likes": 10
+    },
+    "UCXD_Tww1wi5pn2n3JxGhLtw": {
+      "name": "Robot Brain Workshop",
+      "subs": 1,
+      "views": 475,
+      "likes": 4
+    },
+    "UCzPkgcxxy2-ZQxwtOHypjeQ": {
+      "name": "One-Pot Broke Kitchen",
+      "subs": 9,
+      "views": 750,
+      "likes": 37
+    },
+    "UC6M4P62to1D6jMt0smdqiNQ": {
+      "name": "What We Do In Darkness",
+      "subs": 10,
+      "views": 6408,
+      "likes": 150
+    },
+    "UC5nNRc2NdXLV1FXln9TZh9g": {
+      "name": "The Instant Ramen Chef!",
+      "subs": 11,
+      "views": 3641,
+      "likes": 61
+    },
+    "UCvnip76il00fnmbQtcuxiFA": {
+      "name": "What If Machine",
+      "subs": 5,
+      "views": 580,
+      "likes": 25
+    },
+    "UCJ1YbFbuwBjJebnQb9ebboA": {
+      "name": "Crow Decoded",
+      "subs": 19,
+      "views": 6350,
+      "likes": 253
+    },
+    "UCr4Chp7whht_UR9syZJ-1Ww": {
+      "name": "Micro Farmer",
+      "subs": 66,
+      "views": 15974,
+      "likes": 488
+    },
+    "UCOa38iZ_dzxk98hBiQRsl6Q": {
+      "name": "Paws While You Work",
+      "subs": 38,
+      "views": 14604,
+      "likes": 290
+    },
+    "UCU2K7DdBvh3EgdulrttEXqA": {
+      "name": "Written in the Stars Daily",
+      "subs": 23,
+      "views": 1810,
+      "likes": 83
+    },
+    "UCodnwgPUqXfIMeLUTIZFmAw": {
+      "name": "Gilded Hearts Drama",
+      "subs": 2,
+      "views": 57,
+      "likes": 1
+    },
+    "UCLIZHhTq6Pr3CZqYZgCqVbg": {
+      "name": "Broke Survival Guide",
+      "subs": 1,
+      "views": 77,
+      "likes": 8
+    },
+    "UCjEckDqnLQTCBIT4JaMP0VA": {
+      "name": "Paper First Trading",
+      "subs": 1,
+      "views": 45,
+      "likes": 1
+    },
+    "UCttOpXwbrJTwIOuoAf0GXsw": {
+      "name": "Simple Survival",
+      "subs": 1250,
+      "views": 426604,
+      "likes": 9554
+    },
+    "UCEUUYLKRajxVicLbFP2Kflg": {
+      "name": "The Claim vs. The Record",
+      "subs": 1,
+      "views": 80,
+      "likes": 2
+    },
+    "UCeLSNAQUPYVs9vF6rG4Edcg": {
+      "name": "Dark Tales Retold",
+      "subs": 0,
+      "views": 137,
+      "likes": 5
+    },
+    "UCOO3mPBLqswzouZ2jP0cpFg": {
+      "name": "After the Sirens",
+      "subs": 2,
+      "views": 66,
+      "likes": 5
+    },
+    "UCpmDZ5H_c0hkqYlrYKO6tjw": {
+      "name": "The AI Boardroom",
+      "subs": 2,
+      "views": 0,
+      "likes": 0
+    }
   },
   "monetization": {
     "channel_id": "UCttOpXwbrJTwIOuoAf0GXsw",
