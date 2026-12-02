@@ -1,25 +1,25 @@
 {
-  "updated_iso": "2026-12-02T10:10:41.812277-06:00",
-  "updated_display": "Dec 2, 2026, 10:10 AM CT",
+  "updated_iso": "2026-12-02T11:17:56.539276-06:00",
+  "updated_display": "Dec 2, 2026, 11:17 AM CT",
   "source": "live pull",
   "totals": {
     "channels": 19,
     "subs": 1505,
     "views": 504414,
-    "likes": 11548
+    "likes": 11554
   },
   "channels": {
-    "UCjEckDqnLQTCBIT4JaMP0VA": {
-      "name": "Paper First Trading",
-      "subs": 1,
-      "views": 45,
+    "UCodnwgPUqXfIMeLUTIZFmAw": {
+      "name": "Gilded Hearts Drama",
+      "subs": 2,
+      "views": 68,
       "likes": 1
     },
-    "UCzPkgcxxy2-ZQxwtOHypjeQ": {
-      "name": "One-Pot Broke Kitchen",
-      "subs": 9,
-      "views": 751,
-      "likes": 38
+    "UCXD_Tww1wi5pn2n3JxGhLtw": {
+      "name": "Robot Brain Workshop",
+      "subs": 1,
+      "views": 475,
+      "likes": 4
     },
     "UCr4Chp7whht_UR9syZJ-1Ww": {
       "name": "Micro Farmer",
@@ -33,41 +33,11 @@
       "views": 6477,
       "likes": 151
     },
-    "UCU2K7DdBvh3EgdulrttEXqA": {
-      "name": "Written in the Stars Daily",
-      "subs": 23,
-      "views": 1838,
-      "likes": 83
-    },
-    "UCvnip76il00fnmbQtcuxiFA": {
-      "name": "What If Machine",
-      "subs": 5,
-      "views": 580,
-      "likes": 25
-    },
-    "UCJ1YbFbuwBjJebnQb9ebboA": {
-      "name": "Crow Decoded",
-      "subs": 19,
-      "views": 6355,
-      "likes": 253
-    },
-    "UCodnwgPUqXfIMeLUTIZFmAw": {
-      "name": "Gilded Hearts Drama",
-      "subs": 2,
-      "views": 68,
-      "likes": 1
-    },
-    "UCmOTdy0tWfsEOePjpIA1P3w": {
-      "name": "Phone Flip Academy",
-      "subs": 1,
-      "views": 165,
-      "likes": 16
-    },
-    "UC1os6Wse_GZEkUw10Y0WxBQ": {
-      "name": "AI Black Belt",
-      "subs": 1,
-      "views": 124,
-      "likes": 10
+    "UC5nNRc2NdXLV1FXln9TZh9g": {
+      "name": "The Instant Ramen Chef!",
+      "subs": 11,
+      "views": 3648,
+      "likes": 61
     },
     "UCEUUYLKRajxVicLbFP2Kflg": {
       "name": "The Claim vs. The Record",
@@ -75,11 +45,17 @@
       "views": 81,
       "likes": 2
     },
-    "UCOa38iZ_dzxk98hBiQRsl6Q": {
-      "name": "Paws While You Work",
-      "subs": 39,
-      "views": 14797,
-      "likes": 290
+    "UCmOTdy0tWfsEOePjpIA1P3w": {
+      "name": "Phone Flip Academy",
+      "subs": 1,
+      "views": 165,
+      "likes": 16
+    },
+    "UCvnip76il00fnmbQtcuxiFA": {
+      "name": "What If Machine",
+      "subs": 5,
+      "views": 580,
+      "likes": 25
     },
     "UCLIZHhTq6Pr3CZqYZgCqVbg": {
       "name": "Broke Survival Guide",
@@ -87,29 +63,53 @@
       "views": 77,
       "likes": 8
     },
+    "UCJ1YbFbuwBjJebnQb9ebboA": {
+      "name": "Crow Decoded",
+      "subs": 19,
+      "views": 6355,
+      "likes": 253
+    },
+    "UCttOpXwbrJTwIOuoAf0GXsw": {
+      "name": "Simple Survival",
+      "subs": 1310,
+      "views": 452605,
+      "likes": 10111
+    },
+    "UCOa38iZ_dzxk98hBiQRsl6Q": {
+      "name": "Paws While You Work",
+      "subs": 39,
+      "views": 14797,
+      "likes": 290
+    },
+    "UC1os6Wse_GZEkUw10Y0WxBQ": {
+      "name": "AI Black Belt",
+      "subs": 1,
+      "views": 124,
+      "likes": 10
+    },
     "UCeLSNAQUPYVs9vF6rG4Edcg": {
       "name": "Dark Tales Retold",
       "subs": 0,
       "views": 139,
       "likes": 5
     },
-    "UCttOpXwbrJTwIOuoAf0GXsw": {
-      "name": "Simple Survival",
-      "subs": 1310,
-      "views": 452605,
-      "likes": 10105
-    },
-    "UC5nNRc2NdXLV1FXln9TZh9g": {
-      "name": "The Instant Ramen Chef!",
-      "subs": 11,
-      "views": 3648,
-      "likes": 61
-    },
-    "UCXD_Tww1wi5pn2n3JxGhLtw": {
-      "name": "Robot Brain Workshop",
+    "UCjEckDqnLQTCBIT4JaMP0VA": {
+      "name": "Paper First Trading",
       "subs": 1,
-      "views": 475,
-      "likes": 4
+      "views": 45,
+      "likes": 1
+    },
+    "UCzPkgcxxy2-ZQxwtOHypjeQ": {
+      "name": "One-Pot Broke Kitchen",
+      "subs": 9,
+      "views": 751,
+      "likes": 38
+    },
+    "UCU2K7DdBvh3EgdulrttEXqA": {
+      "name": "Written in the Stars Daily",
+      "subs": 23,
+      "views": 1838,
+      "likes": 83
     },
     "UCOO3mPBLqswzouZ2jP0cpFg": {
       "name": "After the Sirens",
