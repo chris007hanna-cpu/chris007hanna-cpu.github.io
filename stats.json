@@ -1,12 +1,12 @@
 {
-  "updated_iso": "2026-12-02T20:52:02.804411-06:00",
-  "updated_display": "Dec 2, 2026, 8:52 PM CT",
-  "source": "live pull",
+  "updated_iso": "2026-12-02T21:51:36.640462-06:00",
+  "updated_display": "Dec 2, 2026, 9:51 PM CT",
+  "source": "carried forward (quota exhausted)",
   "totals": {
     "channels": 19,
     "subs": 1516,
     "views": 508187,
-    "likes": 11659
+    "likes": 11663
   },
   "channels": {
     "UCJ1YbFbuwBjJebnQb9ebboA": {
@@ -25,7 +25,7 @@
       "name": "Simple Survival",
       "subs": 1320,
       "views": 456277,
-      "likes": 10215
+      "likes": 10219
     },
     "UC1os6Wse_GZEkUw10Y0WxBQ": {
       "name": "AI Black Belt",
