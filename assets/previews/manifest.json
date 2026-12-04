@@ -34,6 +34,15 @@
       "page-3.jpg"
     ]
   },
+  "ai-prompts-accountants-bookkeepers": {
+    "pages": [
+      "page-0.jpg",
+      "page-1.jpg",
+      "page-2.jpg",
+      "page-3.jpg",
+      "page-4.jpg"
+    ]
+  },
   "ai-prompts-car-dealers": {
     "pages": [
       "page-0.jpg",
@@ -62,6 +71,15 @@
     ]
   },
   "ai-prompts-fitness-coaches": {
+    "pages": [
+      "page-0.jpg",
+      "page-1.jpg",
+      "page-2.jpg",
+      "page-3.jpg",
+      "page-4.jpg"
+    ]
+  },
+  "ai-prompts-florists": {
     "pages": [
       "page-0.jpg",
       "page-1.jpg",
