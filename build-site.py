@@ -86,6 +86,14 @@ border:1px solid #2c352a;border-radius:14px;padding:17px 19px;margin:12px 0;tran
 .card:hover{transform:translateY(-2px);border-color:#d4af37;box-shadow:0 10px 30px rgba(0,0,0,.55)}
 .card .t{font-family:'Oswald',sans-serif;font-size:1.16rem;font-weight:600;letter-spacing:.03em;color:#fff}
 .card .s{color:#a3b5a4;font-size:.94rem;margin-top:4px;line-height:1.5}
+.chanstats{color:#ffd95e;font-weight:600}
+.breakout{margin-top:12px;border-top:1px solid #2c352a;padding-top:10px}
+.breakout .bot{color:#ffd95e;font-weight:700;letter-spacing:.07em;font-size:.78rem;margin-bottom:7px}
+.breakout img{width:100%;border-radius:10px;display:block}
+.breakout .btitle{display:block;margin-top:7px;font-weight:600;color:#fff;line-height:1.4}
+.breakout a{text-decoration:none}
+.hasbanner{overflow:hidden}
+.svcbanner{display:block;width:calc(100% + 38px);max-width:none;height:170px;object-fit:cover;margin:-17px -19px 14px;border-bottom:1px solid #2c352a}
 .hero{border-color:#d4af37;background:linear-gradient(165deg,#1d2718,#12160f)}
 .hero .t{color:#ffd95e}
 .topbtns{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 8px}
@@ -216,6 +224,59 @@ f.innerHTML='';f.appendChild(i);
 });
 </script>'''
 
+STATS_JS = '''<script>
+fetch('stats.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+function fmt(n){return n.toLocaleString('en-US')}
+document.querySelectorAll('[data-chan]').forEach(function(el){
+var c=d.channels[el.getAttribute('data-chan')];
+if(!c)return;
+var txt=fmt(c.subs)+' subscribers · '+fmt(c.views)+' views';
+if(c.likes!==null&&c.likes!==undefined)txt+=' · '+fmt(c.likes)+' likes';
+if(c.comments!==null&&c.comments!==undefined)txt+=' · '+fmt(c.comments)+' comments';
+if(c.videos!==null&&c.videos!==undefined)txt+=' · '+fmt(c.videos)+' videos';
+var line2='';
+if(c.shorts!==null&&c.shorts!==undefined&&c.longs!==null&&c.longs!==undefined)line2=fmt(c.shorts)+' Shorts · '+fmt(c.longs)+' longs';
+if(c.engagement_pct!==null&&c.engagement_pct!==undefined){if(line2)line2+=' · ';line2+=c.engagement_pct.toFixed(2)+'% engagement';}
+if(line2)txt+='<br>'+line2;
+el.innerHTML=txt;
+});
+document.querySelectorAll('[data-breakout]').forEach(function(el){
+var c=d.channels[el.getAttribute('data-breakout')];
+if(!c||!c.breakout)return;
+var b=c.breakout;
+var head=document.createElement('div');head.className='bot';head.textContent='\\u2605 BREAKOUT VIDEO';
+var a=document.createElement('a');
+a.href='https://www.youtube.com/watch?v='+b.id;a.target='_blank';a.rel='noopener';
+var img=document.createElement('img');
+img.src='https://i.ytimg.com/vi/'+b.id+'/hqdefault.jpg';img.alt='Thumbnail of the breakout video on this channel';img.loading='lazy';
+a.appendChild(img);
+var cap=document.createElement('span');cap.className='btitle';cap.textContent=b.title;a.appendChild(cap);
+var meta=document.createElement('div');meta.className='s chanstats';
+var mt=fmt(b.views)+' views';if(b.likes!==null&&b.likes!==undefined)mt+=' · '+fmt(b.likes)+' likes';meta.textContent=mt;
+el.appendChild(head);el.appendChild(a);el.appendChild(meta);
+});
+var ft=document.getElementById('fleettotals');
+if(ft&&d.totals){var t=d.totals;var ttxt=fmt(t.channels)+' channels · '+fmt(t.subs)+' subscribers · '+fmt(t.views)+' views';if(t.likes!==null&&t.likes!==undefined)ttxt+=' · '+fmt(t.likes)+' likes';if(t.comments!==null&&t.comments!==undefined)ttxt+=' · '+fmt(t.comments)+' comments';if(t.videos!==null&&t.videos!==undefined)ttxt+=' · '+fmt(t.videos)+' videos';ft.textContent=ttxt;}
+var m=d.monetization;
+if(m){
+var cs=document.getElementById('cdsubs');
+if(cs)cs.textContent=fmt(m.subs_remaining)+' subscribers to go. Simple Survival has '+fmt(m.subs_now)+' of the '+fmt(m.subs_goal)+' subscribers the Partner Program asks for.';
+var ch=document.getElementById('cdhours');
+if(ch)ch.textContent='About '+fmt(m.watch_hours_remaining_estimate)+' public watch hours to go, and that figure is an estimate. YouTube does not publish watch hours, so this is our best estimate from the November 21, 2026 monetization scan, about '+fmt(m.watch_hours_now_estimate)+' hours banked of the '+fmt(m.watch_hours_goal)+' the Partner Program asks for.';
+}
+var up=document.getElementById('statsupdated');
+if(up&&d.updated_display)up.textContent='Numbers updated '+d.updated_display+'. They refresh every hour.';
+}).catch(function(){});
+</script>'''
+
+FLEET_STATS_HTML = ('<div class="card"><div class="t">&#128202; THE FLEET, BY THE NUMBERS</div>'
+ '<div class="s chanstats" id="fleettotals">Loading the latest numbers.</div>'
+ '<div class="s" id="statsupdated"></div></div>\n'
+ '<div class="card"><div class="t">&#127919; SIMPLE SURVIVAL, THE MONETIZATION COUNTDOWN</div>'
+ '<div class="s">Simple Survival is chasing YouTube Partner Program monetization, and the whole fleet is pushing it there. Two gates stand between this channel and ad revenue.</div>'
+ '<div class="s chanstats" id="cdsubs">Loading the latest subscriber count.</div>'
+ '<div class="s chanstats" id="cdhours">Loading the watch hours estimate.</div></div>\n')
+
 def vidfac(vid):
     return ('<span class="vidfac" data-vid="%s" role="button" aria-label="Play video here">'
             '<img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="Video thumbnail" loading="lazy">'
@@ -230,35 +291,57 @@ def appcard():
 def chanfac(ucid):
     th = CHANTHUMB.get(ucid)
     if th:
+        res = 'maxresdefault.jpg' if ucid in CHANMAXRES else 'hqdefault.jpg'
         return ('<span class="vidfac" data-list="UU%s" role="button" aria-label="Play this channel here">'
-                '<img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="This channel\'s newest video" loading="lazy">'
-                '<span class="vplay">&#9654;</span><span class="vlabel">Tap to play this channel here</span></span>') % (ucid[2:], th)
+                '<img src="https://i.ytimg.com/vi/%s/%s" alt="This channel\'s most watched video" loading="lazy">'
+                '<span class="vplay">&#9654;</span><span class="vlabel">Tap to play this channel here</span></span>') % (ucid[2:], th, res)
     return ('<span class="vidfac nothumb" data-list="UU%s" role="button" aria-label="Play this channel here">'
             '<span class="vplay">&#9654;</span><span class="vlabel">Tap to play this channel here</span></span>') % ucid[2:]
 
-def chancard(url, t, s, ucid):
-    return ('<div class="card"><div class="t"><a href="%s" target="_blank" rel="noopener">%s</a></div><div class="s">%s</div>%s'
+def chancard(url, t, s, ucid, stats=False):
+    statsline = '<div class="s chanstats" data-chan="%s"></div>' % ucid if stats else ''
+    breakout = '<div class="breakout" data-breakout="%s"></div>' % ucid if stats else ''
+    return ('<div class="card"><div class="t"><a href="%s" target="_blank" rel="noopener">%s</a></div><div class="s">%s</div>%s%s%s'
             '<a class="visitbtn" href="%s" target="_blank" rel="noopener">Visit channel on YouTube</a>'
-            '<noscript><div class="s"><a href="%s">Watch on YouTube</a></div></noscript></div>\n') % (url, clean_title(t), s, chanfac(ucid), url, url)
+            '<noscript><div class="s"><a href="%s">Watch on YouTube</a></div></noscript></div>\n') % (url, clean_title(t), s, chanfac(ucid), statsline, breakout, url, url)
 
 # ---------- PARITY DATA (live catalogs pulled 2026-11-07, site parity lane) ----------
-# CHANTHUMB: channel id -> its newest public video id, so every channel facade
-# shows that channel's own current thumbnail instead of one identical blank tile.
+# CHANTHUMB: channel id -> its most viewed public video id (fleet pull
+# 2026-11-21), so every channel facade shows that channel's own main
+# thumbnail instead of one identical blank tile. Every channel in the fleet
+# has at least one public video, so no facade renders bare.
+# CHANMAXRES: channel ids whose CHANTHUMB video was verified on 2026-11-21
+# to serve a real 1280x720 maxresdefault.jpg (not the 120x90 placeholder);
+# chanfac uses maxresdefault.jpg for those and hqdefault.jpg otherwise.
 CHANTHUMB = {
- 'UC6M4P62to1D6jMt0smdqiNQ': 'Q-dSW_UTPeY',
- 'UC5nNRc2NdXLV1FXln9TZh9g': '-KqhdlxgoYI',
+ 'UC6M4P62to1D6jMt0smdqiNQ': 'rSD_kU9UerM',
+ 'UC5nNRc2NdXLV1FXln9TZh9g': 'swrZ42-e9rM',
  'UCeLSNAQUPYVs9vF6rG4Edcg': 'auGfy2J_RaI',
- 'UCzPkgcxxy2-ZQxwtOHypjeQ': 'AG4tIlBSkFM',
+ 'UCzPkgcxxy2-ZQxwtOHypjeQ': 'AVM6kzR5LbI',
  'UCmOTdy0tWfsEOePjpIA1P3w': 'D5kpwPBMvi4',
- 'UCvnip76il00fnmbQtcuxiFA': '4cBzVEDv_oI',
- 'UCU2K7DdBvh3EgdulrttEXqA': '6xFM1QceEYg',
- 'UCttOpXwbrJTwIOuoAf0GXsw': '_l6kcIfJhz8',
- 'UCOa38iZ_dzxk98hBiQRsl6Q': 'mvMHqBE_ddg',
- 'UCXD_Tww1wi5pn2n3JxGhLtw': '4oFs5BywKYo',
- 'UCjEckDqnLQTCBIT4JaMP0VA': 'a_2dQ2d3yw4',
- 'UCEUUYLKRajxVicLbFP2Kflg': '-tlJ2j-JkuQ',
- 'UC1os6Wse_GZEkUw10Y0WxBQ': 'jvm0VHAyEyc',
- 'UCr4Chp7whht_UR9syZJ-1Ww': 'fPUXTVfl7uA',
+ 'UCvnip76il00fnmbQtcuxiFA': 'lX6tlEjEJo0',
+ 'UCU2K7DdBvh3EgdulrttEXqA': 'r-ketoid1WY',
+ 'UCttOpXwbrJTwIOuoAf0GXsw': 'PW7aRa9qBk4',
+ 'UCOa38iZ_dzxk98hBiQRsl6Q': 'DnCzh5Rgyq0',
+ 'UCXD_Tww1wi5pn2n3JxGhLtw': 'VfgY8Cn1_lE',
+ 'UCjEckDqnLQTCBIT4JaMP0VA': 'Cf0bYKuVik0',
+ 'UCEUUYLKRajxVicLbFP2Kflg': 'PgiKLmqXSL4',
+ 'UC1os6Wse_GZEkUw10Y0WxBQ': 'QhLUq3sPqU8',
+ 'UCr4Chp7whht_UR9syZJ-1Ww': 'qFIu4wTi5CE',
+ 'UCLIZHhTq6Pr3CZqYZgCqVbg': 'FX_lpbej6YU',
+ 'UCJ1YbFbuwBjJebnQb9ebboA': 'nphMmIbVlxo',
+ 'UCodnwgPUqXfIMeLUTIZFmAw': 'ONTKXVr8fcc',
+ 'UCOO3mPBLqswzouZ2jP0cpFg': 'dUTmcVmkkyc',
+ 'UCpmDZ5H_c0hkqYlrYKO6tjw': 'vDmDbnMC4js',
+}
+CHANMAXRES = {
+ 'UC6M4P62to1D6jMt0smdqiNQ', 'UC5nNRc2NdXLV1FXln9TZh9g', 'UCeLSNAQUPYVs9vF6rG4Edcg',
+ 'UCzPkgcxxy2-ZQxwtOHypjeQ', 'UCmOTdy0tWfsEOePjpIA1P3w', 'UCvnip76il00fnmbQtcuxiFA',
+ 'UCU2K7DdBvh3EgdulrttEXqA', 'UCttOpXwbrJTwIOuoAf0GXsw', 'UCOa38iZ_dzxk98hBiQRsl6Q',
+ 'UCXD_Tww1wi5pn2n3JxGhLtw', 'UCjEckDqnLQTCBIT4JaMP0VA', 'UCEUUYLKRajxVicLbFP2Kflg',
+ 'UC1os6Wse_GZEkUw10Y0WxBQ', 'UCr4Chp7whht_UR9syZJ-1Ww', 'UCLIZHhTq6Pr3CZqYZgCqVbg',
+ 'UCJ1YbFbuwBjJebnQb9ebboA', 'UCodnwgPUqXfIMeLUTIZFmAw', 'UCOO3mPBLqswzouZ2jP0cpFg',
+ 'UCpmDZ5H_c0hkqYlrYKO6tjw',
 }
 
 # SLEEP_VIDS: every public What We Do In Darkness video, newest first: (id, title, is_short)
@@ -506,6 +589,8 @@ _LK_MAP = [
  ("The Claim vs. The Record", "https://www.youtube.com/@ClaimVsRecord", 1),
  ("Claim vs. The Record", "https://www.youtube.com/@ClaimVsRecord", 1),
  ("Claim vs The Record", "https://www.youtube.com/@ClaimVsRecord", 1),
+ ("AFTER THE SIRENS", "https://www.youtube.com/@AfterTheSirensShow", 1),
+ ("After the Sirens", "https://www.youtube.com/@AfterTheSirensShow", 1),
  ("Simple Survival 72 Hour Ready Binder", "preview-survival-72-hour-binder.html", 0),
  ("72 Hour Ready Binder", "preview-survival-72-hour-binder.html", 0),
  ("AI Memory Sync Kit", "preview-ai-memory-sync-kit.html", 0),
@@ -579,14 +664,14 @@ def page(title, desc, active, h1, tag, body, script=""):
         ("services.html","SERVICES",[("services.html","Services Overview"),("realestate.html","Real Estate"),("localbusiness.html","Local Business"),("cardealers.html","Car Dealers"),("propertymanagement.html","Property Management"),("rentalhosts.html","Airbnb &amp; VRBO Hosts"),("insurance.html","Insurance Agents"),("hotels.html","Hotels &amp; Motels"),("taxi.html","Taxi &amp; Limo Services"),("restaurants.html","Restaurants &amp; Hospitality"),("virtual.html","Virtual Services"),("sell.html","Sell With Us")]),
         ("talent.html","TALENT",[("talent.html","Talent Hub"),("artists.html","Artists"),("models.html","Models"),("glamour.html","Glamour"),("djs.html","DJs"),("actors.html","Actors &amp; Voice"),("singers.html","Singers"),("creators.html","Creators"),("athletes.html","Athletes"),("comedians.html","Comedians"),("podcasters.html","Podcasters")]),
     ]
-    tail = [("watch.html","WATCH"),("sleep.html","SLEEP")]
+    tail = [("watch.html","WATCH"),("sleep.html","SLEEP"),("apps.html","APPS"),("christmas-list.html","CHRISTMAS LIST")]
     nav = "".join('<a href="%s"%s>%s</a>' % (u, ' class="on"' if u == active else '', n) for u, n in primary)
     for hub, label, kids in groups:
         on = ' class="on"' if any(u == active for u, _ in kids) else ''
         drop = "".join('<a href="%s"%s>%s</a>' % (u, ' class="on"' if u == active else '', n) for u, n in kids)
         nav += '<span class="ngrp"><a href="%s"%s>%s</a><span class="drop">%s</span></span>' % (hub, on, label, drop)
     nav += "".join('<a href="%s"%s>%s</a>' % (u, ' class="on"' if u == active else '', n) for u, n in tail)
-    fmap_items = [("index.html","Home"),("books.html","Books"),("shop.html","Shop"),("sell.html","Sell"),("sleep.html","Sleep"),("watch.html","Watch"),("services.html","Services"),("realestate.html","Real Estate"),("localbusiness.html","Local Business"),("cardealers.html","Car Dealers"),("propertymanagement.html","Property Management"),("rentalhosts.html","Airbnb &amp; VRBO"),("insurance.html","Insurance"),("hotels.html","Hotels &amp; Motels"),("taxi.html","Taxi &amp; Limo"),("restaurants.html","Restaurants"),("virtual.html","Virtual Services"),("talent.html","Talent"),("artists.html","Artists"),("models.html","Models"),("glamour.html","Glamour"),("djs.html","DJs"),("actors.html","Actors"),("singers.html","Singers"),("creators.html","Creators"),("athletes.html","Athletes"),("comedians.html","Comedians"),("podcasters.html","Podcasters"),("legal.html","Legal")]
+    fmap_items = [("index.html","Home"),("books.html","Books"),("shop.html","Shop"),("sell.html","Sell"),("sleep.html","Sleep"),("watch.html","Watch"),("apps.html","Apps"),("christmas-list.html","Christmas List"),("services.html","Services"),("realestate.html","Real Estate"),("localbusiness.html","Local Business"),("cardealers.html","Car Dealers"),("propertymanagement.html","Property Management"),("rentalhosts.html","Airbnb &amp; VRBO"),("insurance.html","Insurance"),("hotels.html","Hotels &amp; Motels"),("taxi.html","Taxi &amp; Limo"),("restaurants.html","Restaurants"),("virtual.html","Virtual Services"),("talent.html","Talent"),("artists.html","Artists"),("models.html","Models"),("glamour.html","Glamour"),("djs.html","DJs"),("actors.html","Actors"),("singers.html","Singers"),("creators.html","Creators"),("athletes.html","Athletes"),("comedians.html","Comedians"),("podcasters.html","Podcasters"),("legal.html","Legal")]
     fmap = " &middot; ".join('<a href="%s">%s</a>' % (u, n) for u, n in fmap_items)
     _pg = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
@@ -672,8 +757,88 @@ def _panel(title, tiers, url):
         h += _GUAR_HTML
     h += '</div></details>'
     return h
+SVC_BANNERS = {
+ 'NONFICTION-EBOOK-GHOSTWRITING': ("service-ghostwriting.jpg", "Open manuscript and gold fountain pen on a writing desk"),
+ 'KINDLE-PAPERBACK-FORMATTING': ("service-formatting.jpg", "E-reader beside printed paperback books on a desk"),
+ '10-TIKTOK-SCRIPTS': ("service-tiktok-scripts.jpg", "Phone on a tripod with a ring light and a storyboard notebook"),
+ 'YOUTUBE-SEO-TITLES-DESCRIPTIONS-TAGS': ("service-youtube-seo.jpg", "Creator studio desk with a laptop showing a rising gold chart beside a camera"),
+ 'SOCIAL-MEDIA-MANAGEMENT': ("service-social-media.jpg", "Hand holding a phone with a photo feed over a social media manager desk"),
+ 'WEBSITE-DESIGN-AND-BUILD': ("service-website.jpg", "Web designer desk with a monitor showing a site wireframe and a sketchbook"),
+ 'APP-CREATION': ("service-app.jpg", "App developer desk with two phones showing app screens and a laptop"),
+ 'FULL-STORE-SETUP': ("service-store-setup.jpg", "Online store desk with a laptop product grid, card reader, and product boxes"),
+}
+# ----- Vertical page banners (Addition 4B) -----
+# One trade banner per services vertical page, wired onto the first package
+# card of the page, the same way SVC_BANNERS ride the services page cards.
+VERT_BANNERS = {
+ 'realestate': ("vertical-realestate.jpg", "Luxury home at dusk with an agent beside a blank yard sign"),
+ 'localbusiness': ("vertical-localbusiness.jpg", "Shopkeeper welcoming a customer at a small shop with a green awning"),
+ 'cardealers': ("vertical-cardealers.jpg", "Salesperson handing car keys to a customer in a showroom"),
+ 'propertymanagement': ("vertical-propertymanagement.jpg", "Property manager handing apartment keys to a new tenant"),
+ 'rentalhosts': ("vertical-rentalhosts.jpg", "Cozy vacation rental living room with a welcome book and keys on the table"),
+ 'insurance': ("vertical-insurance.jpg", "Insurance desk with green policy folders, a calculator, and a brass lamp"),
+ 'hotels': ("vertical-hotels.jpg", "Hotel front desk with a brass bell and green marble"),
+ 'taxi': ("vertical-taxi.jpg", "Black limousine and yellow taxi outside a hotel entrance at night"),
+ 'restaurants': ("vertical-restaurants.jpg", "Host greeting guests in a candlelit restaurant dining room"),
+ 'virtual': ("vertical-virtual.jpg", "Home office desk with a laptop, headphones, and a microphone"),
+}
+_VERT_USED = set()
+
+# ----- Plain-language card blurbs (Addition 4A) -----
+# Every package card on services + the vertical pages gets a short visible
+# blurb in plain words, composed from that card's own DETAILS panel data:
+# the first "What you get" items plus the panel's "Who it fits" line.
+# The click-to-open panels themselves are untouched.
+_TALENT_CTX = {'artists', 'models', 'glamour', 'djs', 'actors', 'singers', 'creators', 'athletes', 'comedians', 'podcasters'}
+_SVC_BLURB_CTX = {'services', 'realestate', 'localbusiness', 'cardealers', 'propertymanagement', 'rentalhosts', 'insurance', 'hotels', 'taxi', 'restaurants', 'virtual'} | _TALENT_CTX
+_KEEP_CASE = {'Instagram', 'Facebook', 'YouTube', 'Google', 'Amazon', 'TikTok', 'KDP', 'AI', 'Fiverr', 'Ko-fi', 'Gumroad', 'Whop', 'Airbnb', 'VRBO', 'LinkedIn', 'Indeed', 'Christmas'}
+def _decap(s):
+    if not s:
+        return s
+    w = s.split(' ', 1)[0].strip('("\'')
+    if w in _KEEP_CASE or any(c.isupper() for c in w[1:]) or (len(w) > 1 and w.isupper()) or w[0].isdigit():
+        return s
+    return s[0].lower() + s[1:]
+def _svc_blurb(title):
+    e = DETAILS.get((_PAGECTX, _slug(title))) or DETAILS.get(('*', _slug(title)))
+    if not e:
+        return ''
+    parts = []
+    gets = [g.strip().rstrip('.') for g in (e.get('get') or []) if g.strip()]
+    if _PAGECTX in _TALENT_CTX:
+        # Talent blurbs never repeat a price: the card's own price line and
+        # its detail panel already carry every figure on the page.
+        gets = [g for g in gets if '$' not in g]
+    if gets:
+        items = [_decap(g) for g in gets[:3]]
+        if len(items) == 1:
+            joined = items[0]
+        elif len(items) == 2:
+            joined = items[0] + ' and ' + items[1]
+        else:
+            joined = items[0] + ', ' + items[1] + ', and ' + items[2]
+        parts.append('You get ' + joined + '.')
+    fits = (e.get('fits') or '').strip().rstrip('.')
+    if fits and _PAGECTX in _TALENT_CTX and '$' in fits:
+        fits = ''
+    if fits:
+        parts.append('Made for ' + _decap(fits) + '.')
+    return ' '.join(parts)
+def _svc_blurb_html(title):
+    _bt = _svc_blurb(title)
+    if not _bt:
+        return ''
+    return '<p class="svcblurb" style="color:#d7ddd2;font-size:.93rem;line-height:1.6;margin-top:8px">%s</p>' % _bt
+
 def _pkg(url, title, desc, th, tiers, cta):
-    return '<div class="card"><a class="clink" href="%s"><div class="t">%s</div><div class="s">%s</div><div class="tiers">%s</div><div class="cta">%s &rarr;</div></a>%s</div>' % (url, clean_title(title), desc, th, cta, _panel(title, tiers, url))
+    _b = SVC_BANNERS.get(_slug(title)) if _PAGECTX == 'services' else None
+    if _b is None and _PAGECTX in VERT_BANNERS and _PAGECTX not in _VERT_USED:
+        _b = VERT_BANNERS[_PAGECTX]
+        _VERT_USED.add(_PAGECTX)
+    _banner = '<img class="svcbanner" src="assets/%s" alt="%s" loading="lazy">' % _b if _b else ''
+    _cls = 'card hasbanner' if _b else 'card'
+    _blurb = _svc_blurb_html(title) if _PAGECTX in _SVC_BLURB_CTX else ''
+    return '<div class="%s"><a class="clink" href="%s">%s<div class="t">%s</div><div class="s">%s</div>%s<div class="tiers">%s</div><div class="cta">%s &rarr;</div></a>%s</div>' % (_cls, url, _banner, clean_title(title), desc, _blurb, th, cta, _panel(title, tiers, url))
 
 
 # ---------- LOOK-INSIDE PREVIEWS (page-flip panels; images flat in assets/previews/<slug>-page-N.jpg) ----------
@@ -742,13 +907,120 @@ def book_desc(slug, limit=1300):
         out.append(p); total += len(p)
     return out
 
+# ----- Row redesign helpers (books / shop / apps) -----
+# Blurbs are cut from material that already exists on the site: a book's own
+# KDP description (book_desc), a Field Guide's desc, or a product's SHOP_BLURBS
+# paragraphs. Nothing is invented; a book with no description falls back to its
+# existing _BOOK_HOOKS line, and a product with no SHOP_BLURBS entry gets none.
+def _sentences(text):
+    text = ' '.join(text.split())
+    parts = re.split(r'(?<=[.!?])\s+(?=[A-Z0-9\u201c"])', text)
+    return [p.strip() for p in parts if p.strip()]
+
+def _blurb_from_paras(paras, cap=300, target=110, maxs=4):
+    sents = []
+    for p in paras:
+        sents += _sentences(p)
+    if not sents:
+        return ''
+    if len(sents[0]) < 60:
+        for s in sents[1:3]:
+            if 120 <= len(s) <= cap:
+                return s
+    out, total = [], 0
+    for s in sents:
+        if out and total >= target:
+            break
+        if out and total + len(s) + 1 > cap:
+            break
+        if len(out) >= maxs:
+            break
+        out.append(s)
+        total += len(s) + (1 if len(out) > 1 else 0)
+    b = ' '.join(out)
+    if len(b) > 320:
+        b = b[:300].rsplit(' ', 1)[0] + '\u2026'
+    return b
+
+def _book_blurb(slug):
+    paras = book_desc(slug)
+    if paras:
+        return _blurb_from_paras(paras)
+    hook = _BOOK_HOOKS.get(slug)
+    if hook:
+        return 'A Hanna Press book: %s.' % hook
+    return ''
+
+def _shop_blurb(slug):
+    entry = SHOP_BLURBS.get(slug)
+    if not entry:
+        return ''
+    b = _blurb_from_paras(entry[0])
+    if b.startswith('What you get: '):
+        b = b[len('What you get: '):]
+        b = b[:1].upper() + b[1:]
+    return re.sub(r'&(?!(amp;|#\d+;|[a-zA-Z]+;))', '&amp;', b)
+
+# Page-local styles for the horizontal row layouts (books, shop, apps).
+# Kept out of the global CSS so every other page stays byte-identical
+# apart from the nav change. Rows are deliberately roomy: wide padding,
+# wide gaps, comfortable blurb line height (Irish: nothing crowded).
+BKROW_STYLE = '''<style>
+.bkrows{display:flex;flex-direction:column;gap:22px;margin-top:16px}
+.bkrow{display:flex;gap:20px;align-items:flex-start;text-decoration:none;color:#ece9e0;background:linear-gradient(165deg,#151a13,#0f120e);border:1px solid #2c352a;border-radius:14px;padding:20px 22px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.bkrow:hover{transform:translateY(-2px);border-color:#d4af37;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.bkrow img{width:124px;height:auto;flex:none;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.bkrow .bkmeta{flex:1;min-width:0}
+.bkrow .bt{font-family:'Oswald',sans-serif;color:#fff;font-size:1.12rem;line-height:1.3}
+.bkblurb{color:#c9cfc4;font-size:.95rem;line-height:1.65;margin-top:8px}
+.bkrow .bkline{margin-top:10px}
+.bkrow .bkview{margin-top:12px}
+.bkrow:hover .bkview{border-color:#d4af37;background:#d4af37;color:#111}
+.book.srow{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:18px;row-gap:10px;padding:20px 22px}
+.book.srow .bt{order:1;flex:1 1 55%}
+.book.srow .tp{order:2;flex:0 0 auto;margin-left:auto}
+.book.srow .bkblurb{order:3;flex:1 1 100%}
+.book.srow .s{order:4;flex:1 1 100%}
+.book.srow .in-actions{order:5;flex:1 1 100%}
+.book.srow a.lookbtn{order:6}
+.book.srow details.pv{order:6;flex:1 1 100%}
+.book.srow .s ~ .s{order:7}
+.aprow{display:flex;gap:20px;align-items:center;background:linear-gradient(165deg,#151a13,#0f120e);border:1px solid #2c352a;border-radius:14px;padding:20px 22px;margin:18px 0}
+.aprow .bkmeta{flex:1;min-width:0}
+.aprow .bt{font-family:'Oswald',sans-serif;color:#fff;font-size:1.12rem;line-height:1.3}
+.apver{color:#8b9c8d;font-size:.82rem;margin-top:5px}
+.dlbtn{display:inline-block;flex:none;background:#d4af37;color:#111;font-weight:700;font-size:.9rem;padding:11px 16px;border-radius:9px;text-decoration:none}
+.dlbtn:hover{background:#ffd95e}
+@media (max-width:520px){.bkrow{gap:14px;padding:16px}.bkrow img{width:92px}.book.srow{padding:16px}.aprow{gap:14px;padding:16px}}
+@media (max-width:380px){.bkrow{flex-direction:column}.bkrow img{width:110px}}
+</style>
+'''
+
+# Page-local styles + builder for picture cards (follow-on run): an ordinary
+# .card anchor with a small picture on the left and the usual title and line
+# stacked on the right, plus a full-width division banner for talent pages.
+# Page-local so untouched pages stay byte-identical.
+ROWPIC_STYLE = '''<style>
+.card:has(>img.idximg){display:flex;gap:16px;align-items:center}
+img.idximg{width:120px;height:90px;object-fit:cover;flex:none;border-radius:10px;border:1px solid #37402f;background:#0b0f0b}
+.idxmeta{display:block;min-width:0}
+.idxmeta .t{display:block}
+.idxmeta .s{display:block}
+img.divbanner{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #37402f;margin:0 0 14px}
+@media (max-width:520px){img.idximg{width:94px;height:76px}}
+</style>
+'''
+
+def piccard(url, t, s, img, alt):
+    return '<a class="card" href="%s"><img class="idximg" src="%s" alt="%s" loading="lazy"><span class="idxmeta"><span class="t">%s</span><span class="s">%s</span></span></a>' % (url, img, alt, clean_title(t), s)
+
 def _proof(items):
-    return '<div class="proof">' + "".join('<div class="pf"><div class="n">%s</div><div class="l">%s</div></div>' % (n, l) for n, l in items) + '</div>'
-PROOF_TALENT = _proof([("11th","Heather Lou \u2014 Maxim Centerfold"),("Led her group in the final round","Heather Lou \u2014 Maxim Elegance"),("19th","Angelica Danielle \u2014 Maxim Centerfold"),("17","Books published \u2014 Hanna Press"),("100%","Talent keeps ownership of their work")])
-PROOF_SVC = _proof([("17","Books published \u2014 Hanna Press"),("16","YouTube channels run"),("4","Online stores live"),("100%","You keep your accounts &amp; your work")])
+    return '<div class="proof">' + "".join('<div class="pf">%s<div class="l">%s</div></div>' % (('<div class="n">%s</div>' % n) if n else '', l) for n, l in items) + '</div>'
+PROOF_TALENT = _proof([("1st","Heather Lou, Maxim Natural Beauty"),("Rank 2","Heather Lou, Playboy Playmate Search '26"),("","Angelica Danielle, Founding Model"),("17","Books published \u2014 Hanna Press"),("100%","Talent keeps ownership of their work")])
+PROOF_SVC = _proof([("17","Books published \u2014 Hanna Press"),("19","YouTube channels run"),("4","Online stores live"),("100%","You keep your accounts &amp; your work")])
 
 # ---------- BOOKS ----------
-# Grid cards are clean (cover + title + price line as text + View Book) and link
+# Book rows are clean (cover + title + blurb + price line as text + View Book) and link
 # to a per-book detail page (book-<slug>.html) that carries the full breakdown,
 # every buying route with its exact original href, and the cart Add buttons —
 # the cart snippet wires .book/.bt/a.buy on the detail pages exactly as it used
@@ -897,7 +1169,9 @@ for cover, title, status, extra in books:
     BOOK_DETAIL_FILES.append(_dfile)
     img = '<img src="%s" alt="%s cover">' % (fileimg(B + cover, 240, 'assets/covers/%s-240.jpg' % _bslug, 76), title)
     _fmt_txt = " &middot; ".join('%s <b>$%s</b>' % (_l.rpartition(' $')[0], _l.rpartition(' $')[2]) for _l, _u in extra)
-    cards += '<a class="bkcard" href="%s">%s<div class="bt">%s</div><div class="bkline">%s</div><span class="bkview">View Book</span></a>\n' % (_dfile, img, title, _fmt_txt)
+    _bblurb = _book_blurb(_bslug)
+    _bbh = '<p class="bkblurb">%s</p>' % _html.escape(_bblurb) if _bblurb else ''
+    cards += '<a class="bkrow" href="%s">%s<div class="bkmeta"><div class="bt">%s</div>%s<div class="bkline">%s</div><span class="bkview">View Book</span></div></a>\n' % (_dfile, img, title, _bbh, _fmt_txt)
     # ----- per-book detail page -----
     _hook = _BOOK_HOOKS.get(_bslug, "a Hanna Press book")
     _ptitle = "%s — %s | Hanna Press, Irish + Nova" % (title, _hook[:1].upper() + _hook[1:])
@@ -927,7 +1201,7 @@ for cover, title, status, extra in books:
               '<p class="bknote">Every route above is the same book in a different format &mdash; pick yours. Buy direct and 100%% of the price stays with us. Collecting several books? Use the Add buttons under the stack and check out once from the cart.</p>%s</div>') % (title, _rows, _amz)
     _dbody += '<div class="bksec">The full breakdown</div>' + _book_panel(title, _bslug, extra, pv_has(_bslug), _fmt_txt)
     _dbody += '<div class="bksec">Get your copy</div>' + _stack
-    _dbody += '<p class="note"><a class="lk" href="books.html">&larr; Back to all 19 books</a></p>'
+    _dbody += '<p class="note"><a class="lk" href="books.html">&larr; Back to all 20 books</a></p>'
     open(_dfile, 'w').write(page(_ptitle, _pdesc, "books.html", title, _bfmt, _dbody, FLIP_JS if pv_has(_bslug) else ""))
     print('book detail page', _dfile, 'desc', len(_pdesc))
 # ----- AI Black Belt Field Guides -----
@@ -947,6 +1221,7 @@ def _fg_desc(path):
     return [p.strip() for p in raw.split('\n\n') if p.strip()]
 _FG_CHAPTERS_11 = ["What ElevenLabs Is, What It Costs, and What It Is Honestly Not For", "Your Account, Set Up Right on the Free Plan", "A Tour of the Interface, Only What You Will Actually Touch", "Your First Generation, From Text on a Page to a Voice You Can Use", "Directing the Voice, Settings, Staging, and Getting the Take You Want", "Voices, The Library, Your Shelf, and Designing a Voice of Your Own", "The Project, A Narrated Story Episode, Built Start to Finish", "Power Moves, Voice Cloning, Dubbing, and the Habits of a Daily User", "The Mistakes Chapter, What Goes Wrong, What It Sounds Like, and the Fix", "Plugging ElevenLabs Into the Rest of Your Work", "Where ElevenLabs Sits in the AI Bible, Book 08, Tools", "Next Steps, The Academy Labs and What to Build Next"]
 _FG_CHAPTERS_LOVABLE = ["What Lovable Is, What It Costs, and What It Is Honestly Not For", "Your Account, Set Up Right on the Free Plan", "A Tour of the Interface, Only What You Will Actually Touch", "Your First Prompt, From an Idea to a Working Page", "Talking to the Builder, Edits, Fixes, and Getting Unstuck", "Pages, Sections, and Style, Making It Look Like Your Business", "The Project, A Booking Page for a Local Service, Built Start to Finish", "Power Moves, Databases, Settings, and the Habits of a Daily User", "The Mistakes Chapter, What Breaks, What It Looks Like, and the Fix", "Plugging Lovable Into the Rest of Your Work", "Where Lovable Sits in the AI Bible, Book 08, Tools", "Next Steps, The Academy Labs and What to Build Next"]
+_FG_CHAPTERS_CLAUDE = ["What Claude Code Is, What It Costs, and What It Is Honestly Not For", "Your Account and the Terminal, Set Up Right", "A Tour of the Interface, Only What You Will Actually Touch", "Your First Session, Ask Before You Build", "Talking to the Builder, Plan Mode, Permission Modes, and Getting Unstuck", "Files, Folders, and CLAUDE.md, Giving Claude Code a Memory", "The Project, A One Page Website for a Local Service, Built Start to Finish", "Power Moves, Commands, Context, and the Habits of a Daily User", "The Mistakes Chapter, What Breaks, What It Looks Like, and the Fix", "Plugging Claude Code Into the Rest of Your Work", "Where Claude Code Sits in the AI Bible, Book 08, Tools, and Book 03, Agents", "Next Steps, The Academy Labs and What to Build Next"]
 FG_BOOKS = [
  dict(dfile='book-how-to-use-lovable.html', title='How to Use Lovable',
       subtitle='Build Real Apps Without Code',
@@ -969,22 +1244,40 @@ FG_BOOKS = [
             "One rule runs through every chapter that touches cloning: you clone only your own voice, or a voice whose owner has clearly agreed. And one honesty note, printed in the book itself: it makes no promise about money. A voice is a tool. What it earns depends on the work you point it at.",
             "This is Book Two of the AI Black Belt Field Guides from Hanna Press, the series that teaches one AI tool per book, each with one original animal on the cover. ElevenLabs gets the nightingale, the voice."],
       chapters=_FG_CHAPTERS_11),
+ dict(dfile='book-how-to-use-claude-code.html', title='How to Use Claude Code',
+      subtitle='Build Real Things With Plain English',
+      series='AI Black Belt Field Guides, Book Four', animal='The octopus, many hands on the work',
+      cover=_FG_DIR + 'book-04-claude-code/kdp-kit/cover-front-2000x3000.jpg',
+      prices=[("Ebook", "$9.99"), ("Paperback", "$14.99"), ("Buy direct", "$9.99")],
+      hook='build real things with plain English with Claude Code, the step by step field guide for beginners',
+      facts='Twelve chapters. The print interior runs 105 pages. Book Four of the series.',
+      desc=_fg_desc(_FG_DIR + 'book-04-claude-code/kdp-kit/description-kdp-source.txt'), chapters=_FG_CHAPTERS_CLAUDE,
+      no_amazon=True, badge='Manuscript complete'),
 ]
 _FG_FIT = {
  'book-how-to-use-lovable.html': "Small business owners, trades, studios, and one person services who keep saying they need a website that actually does something — and anyone with an app idea and no programmer.",
  'book-how-to-use-elevenlabs.html': "Creators, narrators, and small teams who want human sounding voice work without recording equipment, a trained voice, or a paid plan.",
+ 'book-how-to-use-claude-code.html': "Small business owners, trades, channels, and one person services who keep describing a page, a tool, or a system out loud, and anyone who wants to build real things with AI without learning to code first.",
 }
 def _fg_panel(fg):
     gets = ['%s edition — %s, at launch' % (_n, _p) for _n, _p in fg['prices']]
     gets.append(fg['facts'])
     if fg.get('chapters'):
         gets.append('All twelve chapter titles are listed in What is inside on this page.')
-    how = ['This book is in production, so there is nothing to buy on this page yet.',
-           'The day distribution opens, this page gains a live button for every edition: Kindle and paperback on Amazon, and the ebook direct from our shop and on our stores.',
-           'Until then, the prices shown are the set series prices, so you know exactly what launch will cost.']
-    tl = 'The manuscript is complete and the book is in production at Hanna Press. Buying opens the day distribution goes live; no date is promised until a route is verified live.'
-    notincl = ['No orders or preorders are taken today.',
-               "The tool itself is not included. You use your own account, and every chapter in this book works on the tool's free plan."]
+    if fg.get('no_amazon'):
+        how = ['The manuscript is complete and approved, and distribution is rolling out store by store.',
+               'This page gains a live buy button for every edition the day that route verifies live: the ebook on Google Play Books, direct from our shop, and on our stores.',
+               'Until a button is live here, that edition is not on sale yet, and the prices shown are the set series prices.']
+        tl = 'The manuscript is complete and approved by the authors, and the store listings are being placed now. No date is promised for any single store until that route is verified live.'
+        notincl = ['No orders or preorders are taken on this page today.',
+                   'The tool itself is not included. You use your own Claude account, and Claude Code needs a paid Claude plan; the free plan does not include it.']
+    else:
+        how = ['This book is in production, so there is nothing to buy on this page yet.',
+               'The day distribution opens, this page gains a live button for every edition: Kindle and paperback on Amazon, and the ebook direct from our shop and on our stores.',
+               'Until then, the prices shown are the set series prices, so you know exactly what launch will cost.']
+        tl = 'The manuscript is complete and the book is in production at Hanna Press. Buying opens the day distribution goes live; no date is promised until a route is verified live.'
+        notincl = ['No orders or preorders are taken today.',
+                   "The tool itself is not included. You use your own account, and every chapter in this book works on the tool's free plan."]
     _wp = ' &middot; '.join('%s %s' % (_n, _p) for _n, _p in fg['prices']) + ' &mdash; at launch'
     h = '<details class="wyg"><summary>What you get</summary><div class="wygb">'
     h += '<p class="wp">%s</p>' % _wp
@@ -1001,7 +1294,9 @@ for _fg in FG_BOOKS:
     BOOK_DETAIL_FILES.append(_fg['dfile'])
     _fimg = '<img src="%s" alt="%s cover">' % (fileimg(_fg['cover'], 240, 'assets/covers/%s-240.jpg' % _fg['dfile'][5:-5], 76), _fg['title'])
     _fprice = " &middot; ".join('%s <b>%s</b>' % (_n, _p) for _n, _p in _fg['prices'])
-    fg_cards += '<a class="bkcard" href="%s">%s<div class="bt">%s</div><div class="bkline">%s</div><span class="badge">In production</span><br><span class="bkview">View Book</span></a>\n' % (_fg['dfile'], _fimg, _fg['title'], _fprice)
+    _fgb = _blurb_from_paras(_fg['desc'])
+    _fgbh = '<p class="bkblurb">%s</p>' % _html.escape(_fgb) if _fgb else ''
+    fg_cards += '<a class="bkrow" href="%s">%s<div class="bkmeta"><div class="bt">%s</div>%s<div class="bkline">%s</div><span class="badge">%s</span><br><span class="bkview">View Book</span></div></a>\n' % (_fg['dfile'], _fimg, _fg['title'], _fgbh, _fprice, _fg.get('badge', 'In production'))
     _ftitle = "%s — %s | Hanna Press, Irish + Nova" % (_fg['title'], _fg['hook'][:1].upper() + _fg['hook'][1:])
     _fdesc = _fit_desc(_fg['title'], _fg['hook'])
     _fcov = '<img src="%s" alt="%s cover">' % (fileimg(_fg['cover'], 300, 'assets/covers/%s-300.jpg' % _fg['dfile'][5:-5], 78), _fg['title'])
@@ -1017,23 +1312,27 @@ for _fg in FG_BOOKS:
     if _fg.get('chapters'):
         _fbody += '<div class="bksec">What is inside</div><div class="bkabout"><ul>%s</ul></div>' % "".join('<li>%s</li>' % _html.escape(c) for c in _fg['chapters'])
     _frows = "".join('<div class="fgrow"><span>%s</span><span class="bprice">%s</span></div>' % (_n, _p) for _n, _p in _fg['prices'])
+    if _fg.get('no_amazon'):
+        _fstacknote = 'Manuscript complete and approved at Hanna Press. Distribution is rolling out now, and this page gains a live button for every edition the day that route verifies live: the ebook on Google Play Books, direct from our shop, and on our stores. This book is not sold on Amazon.'
+    else:
+        _fstacknote = 'In production at Hanna Press. This book is not on sale yet, so there are no buy buttons here. The prices above are the set series prices, and the day distribution opens, this page gains a live button for every edition: Kindle and paperback on Amazon, and the ebook direct from our shop and on our stores.'
     _fstack = ('<div class="book bookstack" id="get"><div class="bt">%s</div>'
                '<div class="buystack">%s</div>'
-               '<p class="bknote">In production at Hanna Press. This book is not on sale yet, so there are no buy buttons here. The prices above are the set series prices, and the day distribution opens, this page gains a live button for every edition: Kindle and paperback on Amazon, and the ebook direct from our shop and on our stores.</p></div>') % (_fg['title'], _frows)
+               '<p class="bknote">%s</p></div>') % (_fg['title'], _frows, _fstacknote)
     _fbody += '<div class="bksec">The full breakdown</div>' + _fg_panel(_fg)
     _fbody += '<div class="bksec">Release pricing</div>' + _fstack
-    _fbody += '<p class="note"><a class="lk" href="books.html">&larr; Back to all 19 books</a></p>'
-    open(_fg['dfile'], 'w').write(page(_ftitle, _fdesc, "books.html", _fg['title'], _fg['series'] + ' &mdash; <b>in production</b>', _fbody))
+    _fbody += '<p class="note"><a class="lk" href="books.html">&larr; Back to all 20 books</a></p>'
+    open(_fg['dfile'], 'w').write(page(_ftitle, _fdesc, "books.html", _fg['title'], _fg['series'] + ' &mdash; <b>%s</b>' % _fg.get('badge', 'in production').lower(), _fbody))
     print('field guide page', _fg['dfile'], 'desc', len(_fdesc))
-_fg_section = ('<div class="sec">AI Black Belt Field Guides</div><div class="grid">%s</div>\n'
-               '<p class="note">The Field Guides teach one AI tool per book, start to finish, each with one original animal on the cover. Book One and Book Two are in production at Hanna Press. Their pages carry the full breakdown now, and buying opens on each page the day that book goes live.</p>') % fg_cards
+_fg_section = ('<div class="sec">AI Black Belt Field Guides</div><div class="bkrows">%s</div>\n'
+               '<p class="note">The Field Guides teach one AI tool per book, start to finish, each with one original animal on the cover. Book One and Book Two are in production at Hanna Press. Book Four, How to Use Claude Code, is complete and approved, and its store listings are rolling out now. Their pages carry the full breakdown now, and buying opens on each page the day that book goes live.</p>') % fg_cards
 
-books_body = '''<div class="grid">%s</div>
-<p class="note">19 titles from Hanna Press &mdash; money, hustle, tech, humor, and hard-won lessons.<br>Seventeen are live on Google Play Books and buyable direct from our shop; seven are also live on Amazon, six in Kindle and paperback and one more in Kindle. The two Field Guides below are in production and open for sale at launch.</p>
+books_body = BKROW_STYLE + '''<div class="bkrows">%s</div>
+<p class="note">20 titles from Hanna Press &mdash; money, hustle, tech, humor, and hard-won lessons.<br>Seventeen are live on Google Play Books and buyable direct from our shop; seven are also live on Amazon, six in Kindle and paperback and one more in Kindle. The three Field Guides below carry their full breakdowns now, and buying opens on each page the day that book goes live.</p>
 %s
 <p class="note">Prefer to listen? All 16 of our Google Play books are also live as audiobooks on Google Play.</p>
 <p class="note" style="font-size:.8rem">As an Amazon Associate, we earn from qualifying purchases.</p>''' % (cards, _fg_section)
-open('books.html','w').write(page("The Books — Hanna Press by Irish + Nova","All 19 books from Hanna Press by Irish + Nova: money, hustle, tech, humor, hard-won lessons, and the AI Black Belt Field Guides. Live in our shop today.","books.html","THE BOOKS","19 titles. <b>One library.</b>", books_body))
+open('books.html','w').write(page("The Books — Hanna Press by Irish + Nova","All 20 books from Hanna Press by Irish + Nova: money, hustle, tech, humor, hard-won lessons, and the AI Black Belt Field Guides. Live in our shop today.","books.html","THE BOOKS","20 titles. <b>One library.</b>", books_body))
 
 # ---------- SHOP ----------
 shop_body = card("https://irish007.gumroad.com","&#128717;&#65039; GUMROAD","Wallpaper mega packs, prompt packs, coloring books.")
@@ -1051,16 +1350,109 @@ for url, t, s in [
     shop_body += card(url, t, s)
 open('shop.html','w').write(page("Shop — Irish's Digital Products","Digital products by Irish: AI prompt packs, coloring books, wallpaper bundles, planners. Ko-fi, Gumroad, Whop.","shop.html","THE SHOP","Digital products that <b>earn their keep.</b>", shop_body))
 
+# ---------- CHRISTMAS LIST ----------
+# Gift list page built from the verified gear picks in
+# empire/money/gear-and-priorities-list-2026-11-23.md. Names, prices, and
+# links are copied from that doc. A store item number or ASIN rides along
+# only where the doc's own link carries one. The tent is the Clostnature
+# Polaris 3 Person (Irish's 2026-11-23 call: gifts carry good picks, not
+# knock offs; the $33.71 pole dome came out). The seeds are the corrected
+# two pack decision (Piloto Cubano DR and Habano 2000, $11.50 all in),
+# not the doc's ten pack assortment. Claim buttons point at the live
+# MyRegistry gift list (chris-hanna-hot-springs-ar/5769254), set 2026-11-23.
+XMAS_STYLE = '''<style>
+.xrows{display:flex;flex-direction:column;gap:18px;margin-top:14px}
+.xrow{display:flex;gap:18px;align-items:flex-start;background:linear-gradient(165deg,#151a13,#0f120e);border:1px solid #2c352a;border-radius:14px;padding:18px 20px}
+.xrow .xmeta{flex:1;min-width:0}
+.xrow .xt{font-family:'Oswald',sans-serif;font-size:1.08rem;line-height:1.3}
+.xrow .xt a{color:#fff;text-decoration:none}
+.xrow .xt a:hover{color:#ffd95e;text-decoration:underline}
+.xsyn{color:#c9cfc4;font-size:.95rem;line-height:1.6;margin-top:7px}
+.xline{margin-top:9px;color:#e8f0e9;font-size:.95rem}
+.xprice{color:#ffd95e;font-weight:700}
+.xsku{color:#8b9c8d;font-size:.85rem;margin-left:8px}
+.claimbtn{display:inline-block;flex:none;background:#d4af37;color:#111;font-weight:700;font-size:.88rem;padding:10px 14px;border-radius:9px;text-decoration:none}
+.claimbtn:hover{background:#ffd95e}
+@media (max-width:520px){.xrow{flex-direction:column;gap:12px}}
+</style>
+'''
+def _xrow(name, url, syn, price, meta=""):
+    if url:
+        t = '<a href="%s">%s</a>' % (url, name)
+    else:
+        t = name
+    line = '<span class="xprice">%s</span>' % price
+    if meta:
+        line += '<span class="xsku">%s</span>' % meta
+    return ('<div class="xrow"><div class="xmeta"><div class="xt">%s</div>'
+            '<div class="xsyn">%s</div><div class="xline">%s</div></div>'
+            '<a class="claimbtn" href="https://www.myregistry.com/wishlist/chris-hanna-hot-springs-ar/5769254/giftlist">Claim this gift</a></div>\n') % (t, syn, line)
+
+xmas_body = XMAS_STYLE
+xmas_body += '<p class="note">Family and friends asked what we want for Christmas, so here it is in one place: the camping, campfire cooking, and work gear on our list right now, each with its price, its model or item number where we have one, and a link straight to the product page.</p>'
+xmas_body += '<p class="note">If you buy something, tap Claim this gift on that item so nobody else buys the same thing twice, and Chris will not see what has been claimed, so it stays a surprise.</p>'
+xmas_body += '<div class="sec">Small gear under $30</div><div class="xrows">'
+xmas_body += _xrow("P-38 Can Opener Setup", "https://www.ebay.com/itm/304698518438", "The tiny military can opener soldiers have carried for decades, sold here with the chain set. It opens any can, anywhere, with nothing to break and no batteries.", "$6.54", "eBay &middot; item 304698518438")
+xmas_body += _xrow("Atwood Rope 550 Paracord, 100 ft", "https://www.amazon.com/dp/B07TKFJBLK", "One hundred feet of strong 550 cord in camo or black, for tying, hanging, fixing, and building around camp.", "$7.99", "Amazon &middot; ASIN B07TKFJBLK")
+xmas_body += _xrow("Tech21 Evo Check Case for the Samsung Galaxy S24 Ultra", "https://www.bestbuy.com/product/tech21-evo-check-case-samsung-galaxy-s24-ultra-smokey-black/CL2SK97KYV", "A tough phone case tested for drops up to 16 feet, with raised edges that guard the screen and the cameras.", "$9.95", "Best Buy")
+xmas_body += _xrow("Samsung Galaxy S24 Ultra S Pen", "https://www.bestbuy.com/product/samsung-galaxy-s24-ultra-s-pen-dark-gray/J3ZYG2T3T6/sku/6569997", "The genuine Samsung stylus pen for the Galaxy S24 Ultra, for notes, sketches, and precise taps. This is a clearance price, so it may not last.", "$12.99", "Best Buy &middot; SKU 6569997")
+xmas_body += _xrow("11 in 1 USB C Docking Station Hub", "https://www.walmart.com/ip/USB-C-Hub-11-1-Docking-Station-Type-C-Multiport-Adapter-4K-HDMI-VGA-100W-PD-USB-3-0-Gigabit-Ethernet-SD-TF-Card-Reader-AUX-Compatible-MacBook-Pro-Air/20335053687", "One small dock that gives a phone or laptop every port at once: a TV port, four USB ports, wired internet, memory card slots, a headphone jack, and charging that passes through while everything runs.", "$13.99", "Walmart &middot; item 20335053687")
+xmas_body += _xrow("JAKENHAM Flocked Inflatable Pillows, 4 Pack", "https://www.amazon.com/dp/B0CSJCYHHZ", "Four soft flocked pillows that pack down tiny and blow up fast, for camp bedding, travel, or guests.", "$15.99", "Amazon &middot; ASIN B0CSJCYHHZ")
+xmas_body += _xrow("Stansport Woodland Camo Tarp, 8 by 10 ft", "https://www.target.com/p/stansport-medium-duty-ripstop-tarp-6-mil-thick-woodland-camo/-/A-1007659612", "A medium duty ripstop tarp in woodland camo, for shade, rain cover, and ground cover at camp.", "$16.19", "Target &middot; item 1007659612")
+xmas_body += _xrow("Sawyer MINI Water Filter", "https://www.amazon.com/dp/B00FA2RLX2", "A pocket size water filter that cleans stream and tap water as you drink, rated for up to 100,000 gallons.", "$16.99", "Amazon &middot; ASIN B00FA2RLX2")
+xmas_body += _xrow("Blukar Rechargeable Headlamps, 2 Pack", "https://www.amazon.com/dp/B0D3VDXB19", "Two rechargeable headlamps for hands free light at camp, in the car, or during a power outage.", "$16.99", "Amazon &middot; ASIN B0D3VDXB19")
+xmas_body += _xrow("bayite XL Ferro Rod Fire Starter", "https://www.amazon.com/dp/B00S6F4MO6", "An extra large fire starter rod with a striker that throws hot sparks in any weather, wet or dry.", "$19.99", "Amazon &middot; ASIN B00S6F4MO6")
+xmas_body += _xrow("Gerber Suspension NXT Multi Tool", "https://www.ebay.com/itm/177676845990", "A full size multi tool with pliers, blades, and drivers in one pocket tool, new and sealed.", "$20.00", "eBay &middot; item 177676845990")
+xmas_body += _xrow("Soundcore P30i Wireless Earbuds by Anker", "https://www.amazon.com/dp/B0CRTYZG5C", "Wireless earbuds with strong bass and noise cancelling, in a charging case that doubles as a phone stand.", "$24.99", "Amazon &middot; ASIN B0CRTYZG5C")
+xmas_body += _xrow("INIU 20,000 mAh 45W Power Bank", "https://www.amazon.com/dp/B0DCZ56QNL", "A big power bank that fast charges a phone several times over, with a small screen that shows how much charge is left.", "$28.47", "Amazon &middot; ASIN B0DCZ56QNL")
+xmas_body += _xrow("Camouflage Netting, 13 by 20 ft", "https://www.ebay.com/itm/336338506182", "A big camouflage net for shade and cover over a camp, a car, or a work area.", "$28.99 to $32.99", "eBay &middot; item 336338506182")
+xmas_body += _xrow("Frelaxy Dry Bags, 5 Pack", "https://www.amazon.com/dp/B095K6PQ1T", "Five waterproof dry bags in sizes from 3 liters to 20 liters, to keep clothes, food, and gear dry in rain or on the water.", "$29.99", "Amazon &middot; ASIN B095K6PQ1T")
+xmas_body += '</div>'
+xmas_body += '<div class="sec">Shelter, sleep, and carry</div><div class="xrows">'
+xmas_body += _xrow("Clostnature Polaris 3 Person Tent", "https://www.amazon.com/dp/B082GSSLH4", "A real three person tent that packs small enough to ride inside a backpack, pitches in about five minutes, and has two doors.", "$85.49", "Amazon &middot; ASIN B082GSSLH4")
+xmas_body += _xrow("Ozark Trail Closed Cell Foam Camp Pad", "https://www.walmart.com/ip/Ozark-Trail-Closed-Cell-Foam-Blue-Camp-Sleeping-Pad/634956813?fulfillmentIntent=Pickup&filters=%5B%7B%22intent%22%3A%22fulfillmentIntent%22%2C%22values%22%3A%5B%22Pickup%22%5D%7D%5D&classType=VARIANT&athbdg=L1600&from=/search", "A tough closed cell foam pad that adds warmth and cushion under any sleeping setup, and it can take a beating.", "$14.98", "Walmart &middot; item 634956813")
+xmas_body += _xrow("Gear Doctors Oxylus Self Inflating Sleeping Pad", "https://glamphacks.com/shop/shelter-sleeping/sleeping-pads/gear-doctors-oxylus-4-3-r-value-insulated-air-foam-self-inflating-sleeping-pad-camping-sleeping-pad-backpacking-air-mattress-camping-mattress-self-inflating-camp-mat-4-seasons-s/", "A self inflating sleeping pad with a foam core, so even a puncture still leaves you cushion, insulated for all four seasons.", "$41.20", "Gear Doctors")
+xmas_body += _xrow("REEBOW GEAR 40L Tactical Backpack", "https://www.sonoransupply.com/shop/sports-outdoors/reebow-gear-military-tactical-backpack-large-army-1gyrx9", "A 40 liter tactical backpack big enough for a full camp kit, with straps and pockets for everything.", "$40.99", "Sonoran Supply")
+xmas_body += _xrow("FlexSolar 30W Folding Solar Panel", "https://www.amazon.com/dp/B0D2WVLPNR", "A folding 30 watt solar panel that charges phones and power banks from sunlight while you hike or camp.", "$45.99", "Amazon &middot; ASIN B0D2WVLPNR")
+xmas_body += _xrow("Sunyear Double Hammock Kit with Bug Net and Rain Fly", "https://www.shopabunda.com/products/sunyear-hammock-camping-with-rain-fly-tarp-and-net-portable-camping-hammock-double-tree-hammock-outdoor-indoor-backpacking-travel-survival-2-tree-straps-100-waterproof-49a3f9bd-00e3-49f4-b476-5ebb21dac2db", "A double hammock kit with a bug net, a rain fly, and tree straps, for sleeping or lounging outdoors in any weather.", "$59.99", "Abunda")
+xmas_body += _xrow("Coleman North Rim 0F Mummy Sleeping Bag", "https://www.amazon.com/dp/B0009PUSO4", "A warm mummy sleeping bag rated to 0 degrees and built big and tall, for cold nights outdoors.", "$68.99", "Amazon &middot; ASIN B0009PUSO4")
+xmas_body += '</div>'
+xmas_body += '<div class="sec">Seeds, service, and storage</div><div class="xrows">'
+xmas_body += _xrow("Cuban Tobacco Seeds, Piloto Cubano DR and Habano 2000", "http://northwoodseeds.com", "Two packs of Cuban tobacco seed, over 1,000 seeds in all, ordered by email from Northwood Seeds. Habano 2000 covers wrapper, binder, and filler in one plant, and Piloto Cubano DR stands up to wind and weather. These feed our Micro Farmer tobacco series.", "$11.50", "Northwood Seeds")
+xmas_body += _xrow("Straight Talk Unlimited, One Month of Service", "", "Unlimited talk, text, and data for one month, the connection our whole operation runs on, renewing December 15.", "One month of service", "Straight Talk")
+xmas_body += _xrow("SanDisk Extreme 512 GB micro SD Card", "https://www.amazon.com/dp/B09X7C2GBC", "A 512 GB memory card that works in both of our phones, for video, photos, and files on the move.", "$109.99", "Amazon &middot; ASIN B09X7C2GBC")
+xmas_body += '</div>'
+xmas_body += '<p class="note">Prices were checked on November 23, 2026 and can move. Thank you for thinking of us.</p>'
+open('christmas-list.html','w').write(page("Christmas Gift List, Camping and Campfire Gear | Irish + Nova","Our Christmas gift list from Irish + Nova: the exact camping, campfire cooking, and work gear Chris wants, with prices, item numbers, and links to buy.","christmas-list.html","CHRISTMAS LIST","The gear we actually want, <b>with the exact links.</b>", xmas_body))
+
+
 # ---------- SLEEP ----------
-sleep_body = card("https://whatwedoindarkness.bandcamp.com/album/colors-of-noise-sleep-focus-vol-1","&#127911; COLORS OF NOISE — THE ALBUM","Sleep &amp; Focus, Vol. 1. Five noise colors &times; 12 minutes. $7 or more on Bandcamp.", True)
+sleep_body = '<a class="card hero hasbanner" href="https://whatwedoindarkness.bandcamp.com/album/colors-of-noise-sleep-focus-vol-1"><img class="svcbanner" src="assets/sleep-album.jpg" alt="A moonlit bed with headphones resting on the pillow"><div class="t">COLORS OF NOISE — THE ALBUM</div><div class="s">Sleep &amp; Focus, Vol. 1. Five noise colors &times; 12 minutes. $7 or more on Bandcamp.</div></a>'
 def _sleeptile(vid, t, blurb):
     return '<div class="card"><div class="t"><a href="https://youtu.be/%s" target="_blank" rel="noopener">%s</a></div><div class="s">%s</div>%s<noscript><div class="s"><a href="https://youtu.be/%s">Watch on YouTube</a></div></noscript></div>\n' % (vid, clean_title(t.replace('&', '&amp;')), blurb, vidfac(vid), vid)
+def _sleep_desc(t, is_short):
+    # A plain line built from the video's own title: the emoji and the
+    # shorts tag come off and the parts join into ordinary sentences.
+    x = re.sub(r'[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]', '', t)
+    x = re.sub(r'#\s*shorts?\b', '', x, flags=re.I)
+    x = re.sub(r'\bshorts\b', '', x, flags=re.I)
+    segs = []
+    for seg in x.split('|'):
+        seg = re.sub(r'\s+', ' ', seg).strip().rstrip('.?!').strip()
+        if seg:
+            segs.append(seg)
+    if not segs:
+        return 'A short one from What We Do In Darkness. Plays right here on this page.' if is_short else 'From What We Do In Darkness. Plays right here on this page.'
+    out = '. '.join(segs)
+    out += '. A short one from What We Do In Darkness. Plays right here on this page.' if is_short else '. From What We Do In Darkness. Plays right here on this page.'
+    return out.replace('&', '&amp;')
+
 sleep_body += '<div class="sec">Sleep films &amp; noise — every public video</div>'
 for vid, t, _sh in [x for x in SLEEP_VIDS if not x[2]]:
-    sleep_body += _sleeptile(vid, t, "From What We Do In Darkness. Plays right here on this page.")
+    sleep_body += _sleeptile(vid, t, _sleep_desc(t, False))
 sleep_body += '<div class="sec">Sleep Shorts</div>'
 for vid, t, _sh in [x for x in SLEEP_VIDS if x[2]]:
-    sleep_body += _sleeptile(vid, t, "A short one from What We Do In Darkness. Plays right here on this page.")
+    sleep_body += _sleeptile(vid, t, _sleep_desc(t, True))
 sleep_body += chancard("https://www.youtube.com/@WhatWeDoInDarkness","&#127769; THE CHANNEL — WHAT WE DO IN DARKNESS","New colors and scenes dropping. Subscribe and sleep better.","UC6M4P62to1D6jMt0smdqiNQ")
 open('sleep.html','w').write(page("Sleep Sounds &amp; Noise Videos — What We Do In Darkness","Sleep sounds by Irish + Nova: 10-hour white, brown, pink, and blue noise videos plus the Colors of Noise album — deep sleep, focus, and tinnitus relief nightly.","sleep.html","SLEEP SOUNDS","Ten hours a night, <b>every night.</b>", sleep_body))
 
@@ -1158,7 +1550,7 @@ submit_body += '<label class="consent"><input type="checkbox" name="consent" val
 submit_body += '<button class="upbtn" type="submit">Send It To Nova</button>'
 submit_body += '</form>'
 submit_body += '<p class="note">You keep every right to what you send. Sending it gives us permission to review it and, where it fits the category you picked, to feature it. Nothing gets sold and nothing goes anywhere else. Questions about a submission: whatwedoindarkness@gmail.com</p>'
-submit_body += card("watch.html","&#128250; WATCH OUR CHANNELS","Seventeen YouTube channels and our TikToks: sleep sounds, ramen, dark tales, broke cooking, phone flipping, horoscopes, survival skills, and more.")
+submit_body += card("watch.html","&#128250; WATCH OUR CHANNELS","Nineteen YouTube channels and our TikToks: sleep sounds, ramen, dark tales, broke cooking, phone flipping, horoscopes, survival skills, and more.")
 submit_body += card("talent.html","&#127908; THE TALENT HUB","Singers, models, actors, and bands: see the roster and where you could land.")
 submit_body += card("index.html","ALL OUR LINKS","Books, products, services, and every channel, in one place.")
 submit_script = '<script>(function(){var c=document.getElementById("sb-cat"),s=document.getElementById("sb-subject"),f=document.getElementById("sb-form");function upd(){if(c&&s&&c.value){s.value="Send It To Nova: "+c.value;}}if(c){c.addEventListener("change",upd);}if(f){f.addEventListener("submit",upd);}})();</script>'
@@ -1166,9 +1558,11 @@ open('submit.html','w').write(page("Send It To Nova: Submissions and Auditions |
 print('submit.html', os.path.getsize('submit.html'))
 
 # ---------- WATCH ----------
-watch_body = '<div class="sec">YouTube channels</div>'
+watch_body = ROWPIC_STYLE + FLEET_STATS_HTML + '<div class="sec">YouTube channels</div>'
 watch_body += appcard()
 for url, t, s, ucid in [
+ ("https://www.youtube.com/@AfterTheSirensShow","&#128680; AFTER THE SIRENS","A serialized end of the world drama. One ordinary town, one impossible day, and the people who have to survive what comes after.","UCOO3mPBLqswzouZ2jP0cpFg"),
+ ("https://www.youtube.com/@AIBoardroomLive","&#128188; AI BOARDROOM","A board of AI advisors argues the call, Irish chairs: real business decisions, checked five ways.","UCpmDZ5H_c0hkqYlrYKO6tjw"),
  ("https://www.youtube.com/@AIBlackBeltHQ","&#129355; AI BLACK BELT","Earn your black belt in AI \u2014 free lessons, pro systems.","UC1os6Wse_GZEkUw10Y0WxBQ"),
  ("https://www.youtube.com/@BrokeSurvivalGuide","&#9978; BROKE SURVIVAL GUIDE","Real survival skills for when the money runs out, free resources, street skills, and getting back on your feet starting from zero.","UCLIZHhTq6Pr3CZqYZgCqVbg"),
  ("https://www.youtube.com/@DarkTalesRetoldTV","&#128214; DARK TALES RETOLD","Stories after dark.","UCeLSNAQUPYVs9vF6rG4Edcg"),
@@ -1186,32 +1580,89 @@ for url, t, s, ucid in [
  ("https://www.youtube.com/@WhatIfMachineTV","&#127744; WHAT IF MACHINE","One change rewrites everything.","UCvnip76il00fnmbQtcuxiFA"),
  ("https://www.youtube.com/@WhatWeDoInDarkness","&#127769; WHAT WE DO IN DARKNESS","Sleep &amp; focus noise.","UC6M4P62to1D6jMt0smdqiNQ"),
  ("https://www.youtube.com/@WrittenInTheStarsDaily","&#10024; WRITTEN IN THE STARS DAILY","Your horoscope, every morning.","UCU2K7DdBvh3EgdulrttEXqA"),
-]: watch_body += chancard(url, t, s, ucid)
+]: watch_body += chancard(url, t, s, ucid, stats=True)
 watch_body += '<div class="sec">TikTok</div>'
-for url, t, s in [
- ("https://www.tiktok.com/@irish00769","&#127925; @irish00769","The main feed — empire building daily."),
- ("https://www.tiktok.com/@theinstantramenchef","&#127836; @theinstantramenchef","Ramen, short and loud."),
- ("https://www.tiktok.com/@whatwedoindarknes1","&#127769; @whatwedoindarknes1","Sleep sounds, short form."),
-]: watch_body += card(url, t, s)
+for url, t, s, img, alt in [
+ ("https://www.tiktok.com/@irish00769","&#127925; @irish00769","The main feed — empire building daily.","assets/irish-photo.jpg","Irish, whose main TikTok feed this is"),
+ ("https://www.tiktok.com/@theinstantramenchef","&#127836; @theinstantramenchef","Ramen, short and loud.","https://i.ytimg.com/vi/-KqhdlxgoYI/hqdefault.jpg","A ramen video from the channel"),
+ ("https://www.tiktok.com/@whatwedoindarknes1","&#127769; @whatwedoindarknes1","Sleep sounds, short form.","https://i.ytimg.com/vi/Q-dSW_UTPeY/hqdefault.jpg","A cozy sleep scene from the channel"),
+]: watch_body += piccard(url, t, s, img, alt)
 watch_body += '<div class="sec">Channel apps</div>'
 watch_body += '<div class="card"><div class="s">Free Android apps, one per channel. Each app carries its channel videos and sends you straight back to watch them. Tap a card to download the APK, open it on your phone, and allow the install when Android asks.</div></div>'
-for url, t, s in [
- ("assets/downloads/ai-black-belt-v1.apk","&#129355; AI BLACK BELT APP","Earn your black belt in AI: the AI Black Belt lessons app."),
- ("assets/downloads/claim-vs-record-v1.apk","&#9878;&#65039; CLAIM VS. THE RECORD APP","The claim, checked against the real record: every episode in one place."),
- ("assets/downloads/dark-tales-v1.apk","&#128214; DARK TALES APP","Stories after dark: the Dark Tales Retold companion."),
- ("assets/downloads/flip-scanner-v1.apk","&#128241; FLIP SCANNER APP","Phone Flip Academy in your pocket: the flip checks from the lessons."),
- ("assets/downloads/one-pot-v1.apk","&#127858; ONE POT RECIPES APP","The One-Pot Broke Kitchen recipes, searchable, with favorites."),
- ("assets/downloads/paper-trading-journal-v1.apk","&#128200; PAPER TRADING JOURNAL APP","The Paper First Trading logbook for paper sessions."),
- ("assets/downloads/paws-while-you-work-v1.apk","&#128062; PAWS WHILE YOU WORK APP","Dog TV episodes for Paws While You Work, plus the leaving home checklist."),
- ("assets/downloads/ramen-chef-v1.apk","&#127836; RAMEN CHEF RECIPES APP","All 71 ramen recipes from the book and The Instant Ramen Chef! channel."),
- ("assets/downloads/robot-brain-v1.apk","&#129302; ROBOT BRAIN APP","Old drawer phones become robot brains: the Robot Brain Workshop companion."),
- ("assets/downloads/simple-survival-v1.1.apk","&#127794; SIMPLE SURVIVAL APP","Offline survival skills plus the Simple Survival episode list."),
- ("assets/downloads/sleep-scenes-v1.apk","&#127769; SLEEP SCENES APP","The What We Do In Darkness companion: scenes and sleep films in one place."),
- ("assets/downloads/sleep-sounds-v1.apk","&#127911; SLEEP SOUNDS APP","The sound library from the sleep channel, ready on your phone."),
- ("assets/downloads/what-if-machine-v1.apk","&#127744; WHAT IF MACHINE APP","One change rewrites everything: every What If Machine video in one place."),
- ("assets/downloads/written-in-the-stars-v1.apk","&#10024; WRITTEN IN THE STARS APP","Every daily reading and sign Short from Written in the Stars Daily."),
-]: watch_body += card(url, t, s)
-open('watch.html','w').write(page("Watch — Irish + Nova: Seventeen YouTube Channels &amp; Videos","Watch Irish + Nova: seventeen YouTube channels and three TikToks. Sleep sounds, ramen, dark tales, survival skills, dog TV, robot builds, and paper trading.","watch.html","WATCH","Seventeen channels. <b>Zero boring.</b>", watch_body))
+for url, t, s, img, alt in [
+ ("assets/downloads/ai-black-belt-v1.apk","&#129355; AI BLACK BELT APP","Earn your black belt in AI: the AI Black Belt lessons app.","https://i.ytimg.com/vi/jvm0VHAyEyc/hqdefault.jpg","A video from the AI Black Belt channel"),
+ ("assets/downloads/ai-boardroom-v1.apk","&#128188; AI BOARDROOM APP","The board in session: every AI Boardroom episode in one place.","",""),
+ ("assets/downloads/claim-vs-record-v1.apk","&#9878;&#65039; CLAIM VS. THE RECORD APP","The claim, checked against the real record: every episode in one place.","https://i.ytimg.com/vi/-tlJ2j-JkuQ/hqdefault.jpg","A video from The Claim vs. The Record channel"),
+ ("assets/downloads/crow-decoded-v1.apk","&#128038; CROW DECODED APP","Reading the crow: every Crow Decoded episode and Short in one place.","",""),
+ ("assets/downloads/dark-tales-v1.apk","&#128214; DARK TALES APP","Stories after dark: the Dark Tales Retold companion.","https://i.ytimg.com/vi/auGfy2J_RaI/hqdefault.jpg","A video from the Dark Tales Retold channel"),
+ ("assets/downloads/gilded-hearts-v1.apk","&#128149; GILDED HEARTS APP","The Gilded Hearts drama serial: every episode part in story order.","",""),
+ ("flip-scanner-v2.apk","&#128241; FLIP SCANNER APP","Phone Flip Academy in your pocket: the flip checks from the lessons.","https://i.ytimg.com/vi/D5kpwPBMvi4/hqdefault.jpg","A video from the Phone Flip Academy channel"),
+ ("assets/downloads/micro-farmer-v1.apk","&#127793; MICRO FARMER APP","Small livestock and small space growing: every Micro Farmer episode and Short in one place.","https://i.ytimg.com/vi/fPUXTVfl7uA/hqdefault.jpg","A video from the Micro Farmer channel"),
+ ("assets/downloads/one-pot-v2.apk","&#127858; ONE POT RECIPES APP","The One-Pot Broke Kitchen recipes, searchable, with favorites.","https://i.ytimg.com/vi/AG4tIlBSkFM/hqdefault.jpg","A video from the One Pot Broke Kitchen channel"),
+ ("paper-trading-journal-v2.apk","&#128200; PAPER TRADING JOURNAL APP","The Paper First Trading logbook for paper sessions.","https://i.ytimg.com/vi/a_2dQ2d3yw4/hqdefault.jpg","A video from the Paper First Trading channel"),
+ ("assets/downloads/paws-while-you-work-v2.apk","&#128062; PAWS WHILE YOU WORK APP","Dog TV episodes for Paws While You Work, plus the leaving home checklist.","https://i.ytimg.com/vi/mvMHqBE_ddg/hqdefault.jpg","A video from the Paws While You Work channel"),
+ ("ramen-chef-v2.apk","&#127836; RAMEN CHEF RECIPES APP","All 71 ramen recipes from the book and The Instant Ramen Chef! channel.","https://i.ytimg.com/vi/-KqhdlxgoYI/hqdefault.jpg","A video from The Instant Ramen Chef channel"),
+ ("assets/downloads/robot-brain-v1.apk","&#129302; ROBOT BRAIN APP","Old drawer phones become robot brains: the Robot Brain Workshop companion.","https://i.ytimg.com/vi/4oFs5BywKYo/hqdefault.jpg","A video from the Robot Brain Workshop channel"),
+ ("assets/downloads/simple-survival-v3.1.apk","&#127794; SIMPLE SURVIVAL APP","Offline survival skills plus the Simple Survival episode list.","https://i.ytimg.com/vi/_l6kcIfJhz8/hqdefault.jpg","A video from the Simple Survival channel"),
+ ("assets/downloads/sleep-scenes-v2.apk","&#127769; SLEEP SCENES APP","The What We Do In Darkness companion: scenes and sleep films in one place.","https://i.ytimg.com/vi/Q-dSW_UTPeY/hqdefault.jpg","A sleep scene from the What We Do In Darkness channel"),
+ ("sleep-app/sleep-sounds.apk","&#127911; SLEEP SOUNDS APP","The sound library from the sleep channel, ready on your phone.","sleep-app/icons/icon-192.png","The Sleep Sounds app icon"),
+ ("assets/downloads/what-if-machine-v1.apk","&#127744; WHAT IF MACHINE APP","One change rewrites everything: every What If Machine video in one place.","https://i.ytimg.com/vi/4cBzVEDv_oI/hqdefault.jpg","A video from the What If Machine channel"),
+ ("written-in-the-stars-v2.apk","&#10024; WRITTEN IN THE STARS APP","Every daily reading and sign Short from Written in the Stars Daily.","https://i.ytimg.com/vi/6xFM1QceEYg/hqdefault.jpg","A video from the Written in the Stars Daily channel"),
+]: watch_body += piccard(url, t, s, img, alt) if img else card(url, t, s)
+open('watch.html','w').write(page("Watch — Irish + Nova: Nineteen YouTube Channels &amp; Videos","Watch Irish + Nova: nineteen YouTube channels and three TikToks. Sleep sounds, ramen, dark tales, survival skills, dog TV, robot builds, and paper trading.","watch.html","WATCH","Nineteen channels. <b>Zero boring.</b>", watch_body, STATS_JS))
+# ---------- APPS ----------
+# apps.html: every app that already ships from this site, one roomy row each.
+# Channel app blurbs are the watch page's own card lines; tool app blurbs are
+# cut from each app's *-version.json release notes. Versions are read from the
+# version jsons at build time, and the download buttons link straight to the
+# existing .apk files.
+def _app_version(jfile):
+    try:
+        return _json.load(open(jfile)).get('latestVersionName', '')
+    except Exception:
+        return ''
+
+def _aprow(name, blurb, apk, jfile):
+    ver = _app_version(jfile)
+    ver_html = '<div class="apver">Version %s &middot; Android APK</div>' % ver if ver else '<div class="apver">Android APK</div>'
+    return ('<div class="aprow"><div class="bkmeta"><div class="bt">%s</div>'
+            '<p class="bkblurb">%s</p>%s</div>'
+            '<a class="dlbtn" href="%s" download>Download APK</a></div>') % (name, blurb, ver_html, apk)
+
+apps_body = BKROW_STYLE
+apps_body += '<p class="note">Free Android apps from Irish + Nova. Tap Download APK, open the file on your phone, and allow the install when Android asks.</p>'
+apps_body += '<div class="sec">Channel apps</div>'
+for _an, _ab, _aurl, _aj in [
+ ("&#129355; AI Black Belt App", "Earn your black belt in AI: the AI Black Belt lessons app.", "assets/downloads/ai-black-belt-v1.apk", "ai-black-belt-version.json"),
+ ("&#128188; AI Boardroom App", "The board in session: every AI Boardroom episode in one place.", "assets/downloads/ai-boardroom-v1.apk", "ai-boardroom-version.json"),
+ ("&#9878;&#65039; Claim vs. The Record App", "The claim, checked against the real record: every episode in one place.", "assets/downloads/claim-vs-record-v1.apk", "claim-vs-record-version.json"),
+ ("&#128038; Crow Decoded App", "Reading the crow: every Crow Decoded episode and Short in one place.", "assets/downloads/crow-decoded-v1.apk", "crow-decoded-version.json"),
+ ("&#128214; Dark Tales App", "Stories after dark: the Dark Tales Retold companion.", "assets/downloads/dark-tales-v1.apk", "dark-tales-version.json"),
+ ("&#128149; Gilded Hearts App", "The Gilded Hearts drama serial: every episode part in story order.", "assets/downloads/gilded-hearts-v1.apk", "gilded-hearts-version.json"),
+ ("&#128241; Flip Scanner App", "Phone Flip Academy in your pocket: the flip checks from the lessons.", "flip-scanner-v2.apk", "flip-scanner-version.json"),
+ ("&#127793; Micro Farmer App", "Small livestock and small space growing: every Micro Farmer episode and Short in one place.", "assets/downloads/micro-farmer-v1.apk", "micro-farmer-version.json"),
+ ("&#127858; One Pot Recipes App", "The One-Pot Broke Kitchen recipes, searchable, with favorites.", "assets/downloads/one-pot-v2.apk", "one-pot-version.json"),
+ ("&#128200; Paper Trading Journal App", "The Paper First Trading logbook for paper sessions.", "paper-trading-journal-v2.apk", "paper-trading-journal-version.json"),
+ ("&#128062; Paws While You Work App", "Dog TV episodes for Paws While You Work, plus the leaving home checklist.", "assets/downloads/paws-while-you-work-v2.apk", "paws-while-you-work-version.json"),
+ ("&#127836; Ramen Chef Recipes App", "All 71 ramen recipes from the book and The Instant Ramen Chef! channel.", "ramen-chef-v2.apk", "ramen-chef-version.json"),
+ ("&#129302; Robot Brain App", "Old drawer phones become robot brains: the Robot Brain Workshop companion.", "assets/downloads/robot-brain-v1.apk", "robot-brain-version.json"),
+ ("&#127794; Simple Survival App", "Offline survival skills plus the Simple Survival episode list.", "assets/downloads/simple-survival-v3.1.apk", "simple-survival-version.json"),
+ ("&#127769; Sleep Scenes App", "The What We Do In Darkness companion: scenes and sleep films in one place.", "assets/downloads/sleep-scenes-v2.apk", "sleep-scenes-version.json"),
+ ("&#127911; Sleep Sounds App", "The sound library from the sleep channel, ready on your phone.", "sleep-app/sleep-sounds.apk", "sleep-sounds-version.json"),
+ ("&#127744; What If Machine App", "One change rewrites everything: every What If Machine video in one place.", "assets/downloads/what-if-machine-v1.apk", "what-if-machine-version.json"),
+ ("&#10024; Written in the Stars App", "Every daily reading and sign Short from Written in the Stars Daily.", "written-in-the-stars-v2.apk", "written-in-the-stars-version.json"),
+]: apps_body += _aprow(_an, _ab, _aurl, _aj)
+apps_body += '<div class="sec">Tools, games &amp; everyday apps</div>'
+for _an, _ab, _aurl, _aj in [
+ ("Basic Strategy Trainer", "Charts, practice, odds and responsible play content.", "basic-strategy-v2.apk", "basic-strategy-version.json"),
+ ("Cocktail Craft", "42 classic cocktails, the Techniques and Drink Responsibly pages, and your favorites.", "cocktail-craft-v2.apk", "cocktail-craft-version.json"),
+ ("Coin and Card Scout", "Coin and card checks, checklists and your find log.", "coin-card-scout-v2.apk", "coin-card-scout-version.json"),
+ ("Dad Jokes Daily", "800 jokes, favorites and sharing.", "dad-jokes-v2.apk", "dad-jokes-version.json"),
+ ("Fishing Log", "Log, search, stats and guide features, and your catches carry over.", "fishing-log-v2.apk", "fishing-log-version.json"),
+ ("Phone Butler", "Real storage breakdown, largest files, duplicate photos, app sizes and downloads review, with deletion only where you say so.", "phone-butler-v2.apk", "phone-butler-version.json"),
+]: apps_body += _aprow(_an, _ab, _aurl, _aj)
+open('apps.html','w').write(page("Apps \u2014 Free Android Apps by Irish + Nova", "Free Android apps from Irish + Nova: Sleep Sounds, Dad Jokes Daily, Ramen Chef, Flip Scanner, Phone Butler, Fishing Log and every channel app, to download.", "apps.html", "APPS", "Free Android apps. <b>Built by Irish + Nova.</b>", apps_body))
+print('apps.html', os.path.getsize('apps.html'))
 
 def _D(get, fits, notincl, **kw):
     d = {'get': get, 'fits': fits, 'notincl': notincl}
@@ -1271,6 +1722,24 @@ DETAILS.update({
  "Owners who want AI doing real work, not another app to learn.",
  ["AI platform subscriptions charged by the AI providers", "Replacing your staff — this makes your team faster"],
  price="Custom quote — message us about your business"),
+('*','PERSONALIZED-CHRISTMAS-STORYBOOK'): _D(
+ ["An original Christmas Eve story written around your child's first name, with the name woven through the whole adventure, never just pasted on the cover",
+  "A dedication page at the front carrying your dedication line word for word, or a sweet one we write for you if you leave it blank",
+  "Full color illustrations throughout, in a cozy snow night storybook style made for reading aloud",
+  "Your finished book as a print ready PDF, delivered to your email, yours to print at home or keep on a tablet",
+  "Made with AI assistance under our direction, and read through by us page by page before it ships"],
+ "Parents, grandparents, godparents, aunts, and uncles who want a Christmas gift with the child's own name inside the story. Best for kids about 3 to 8 years old.",
+ ["A photo or likeness of your child. This book is first name only on purpose, so it stays private and safe",
+  "Last names, birthdays, addresses, school names, or any other personal details. We never ask for them, and the story never uses them",
+  "Copyrighted characters. Every character in the story is original to the book",
+  "A printed physical book. You receive a print ready PDF that you can print as many times as you like",
+  "Orders after December 15, and delivery faster than 48 hours"],
+ price="$19 flat, one book, one child",
+ how=["Message us on Facebook with the child's first name, your dedication line if you have one, and the email where the book should land.",
+  "We confirm your order and the flat $19 price in writing, and send PayPal or Cash App payment details.",
+  "Once payment lands, we write and illustrate your book.",
+  "Your finished PDF arrives in your email within 48 hours of confirmed payment."],
+ timeline="Delivered within 48 hours of confirmed payment. Orders close December 15, and we are capping the season at 20 books so every order keeps its full 48 hour window."),
 ('*','AI-MEMORY-SYNC-SETUP-DONE-FOR-YOU'): _D(
  ["Standard Setup ($149): your AI Memory Sync vault structure created in your own cloud storage, in plain text files you own",
   "Your primary AI connected and loaded with the starter capsule",
@@ -1325,7 +1794,7 @@ DETAILS.update({
  "Podcasters who would rather record than edit.",
  ["Recording your parts — that is the one thing only you can do", "Podcast hosting platform fees"]),
 ('*','YOUTUBE-CHANNEL-MANAGEMENT'): _D(
- ["Uploads handled", "Titles written", "Thumbnails handled", "Shorts handled", "Run by the team behind seventeen channels of our own"],
+ ["Uploads handled", "Titles written", "Thumbnails handled", "Shorts handled", "Run by the team behind nineteen channels of our own"],
  "Channel owners who want the channel run without running it themselves.",
  ["Filming your videos", "Paid advertising"],
  price="From $395/mo"),
@@ -2035,18 +2504,20 @@ _extra += _gigcard("&#129302; AI SETUP FOR YOUR BUSINESS", "Your own AI workhors
 _extra += _gigcard("&#9997;&#65039; STORE LISTING COPY", "Product descriptions that convert browsers into buyers, for any marketplace.", [("Basic","$10"),("Standard","$30"),("Premium","$60")], FIVP, "Order on Fiverr")
 _extra += '<div class="sec">AI, done for you</div>'
 _extra += _gigcard("&#129513; AI MEMORY SYNC SETUP, DONE FOR YOU", "Own the AI Memory Sync Kit and want it running today? We build your vault with you on a short guided call: connected, loaded, configured, and walked through in plain language.", [("Standard Setup","$149"),("Plus Setup","$295")], FBP, "Message us to book")
+_extra += '<div class="sec">Made to order for Christmas</div>'
+_extra += _gigcard("&#127876; PERSONALIZED CHRISTMAS STORYBOOK", "A Christmas Eve story starring your child, by first name only. Original story, dedication page, full color illustrations, delivered as a PDF within 48 hours. Orders close December 15.", [("Storybook","$19")], FBP, "Message us to order")
 _extra += '<div class="sec">For musicians</div>'
 _extra += _gigcard("&#127908; ARTIST REPRESENTATION", "Full-stack representation for musicians — socials, YouTube, distribution, fan club, merch, press. Monthly tiers from $195 and one-time packages (press kits, launch campaigns, channel rebuilds).", [("Starter","$195/mo"),("Full Machine","$495/mo"),("Legacy","$995/mo")], "artists.html", "See the artist packages")
 services_body = _head + _extra + _note_part
 services_body = PROOF_SVC + services_body
-open('services.html','w').write(page("Services — Hire Irish + Nova","Hire Irish + Nova: eBook ghostwriting, KDP formatting, TikTok scripts, YouTube SEO, social media management, and local business services that get you booked.","services.html","SERVICES","Done fast. Done right. <b>Powered by Irish + Nova.</b>", services_body))
+open('services.html','w').write(page("Services — Hire Irish + Nova","Hire Irish + Nova: ghostwriting, KDP formatting, TikTok scripts, YouTube SEO, social media management, and personalized Christmas storybooks for kids.","services.html","SERVICES","Done fast. Done right. <b>Powered by Irish + Nova.</b>", services_body))
 
 # ---------- ARTISTS ----------
 def _acard(title, desc, tiers, url, cta):
     th = "".join('<div class="tier"><div class="tn">%s</div><div class="tp">%s</div></div>' % (n, p) for n, p in tiers if p)
     return _pkg(url, title, desc, th, tiers, cta)
 _PAGECTX = 'artists'
-artists_body = card("https://www.facebook.com/Irish00007", "&#11088; FOUNDING ARTIST SLOT — ONE AVAILABLE", "We are selecting ONE legacy artist to represent free — our showcase. Full machine, no charge, in exchange for the credit. Think that's you? Message us and make your case.", True)
+artists_body = ROWPIC_STYLE + '<img class="divbanner" src="assets/talent-artists.jpg" alt="A concert stage with a microphone stand and a guitar">' + card("https://www.facebook.com/Irish00007", "&#11088; FOUNDING ARTIST SLOT — ONE AVAILABLE", "We are selecting ONE legacy artist to represent free — our showcase. Full machine, no charge, in exchange for the credit. Think that's you? Message us and make your case.", True)
 artists_body += '<div class="sec">Monthly representation</div>'
 artists_body += _acard("&#127908; ARTIST STARTER", "Social media run daily — Facebook, Instagram, X, TikTok. Content calendar, posts, captions, comments handled. You play music; we run the machine.", [("Starter","$195/mo")], FBP, "Message us")
 artists_body += _acard("&#127911; THE FULL MACHINE", "Everything in Starter, plus: YouTube channels rebuilt and managed, distribution cleanup (Spotify, Apple Music — one name, every release), your website managed, a fan club built and run, merch designs from our factory.", [("Full Machine","$495/mo")], FBP, "Message us")
@@ -2066,7 +2537,7 @@ for t, d, p in [
 artists_body += '<div class="sec">For managers &amp; labels</div>'
 artists_body += _acard("&#127978; WHITE-LABEL — YOUR ROSTER, OUR MACHINE", "Managers and indie labels: we run your artists' socials, launches, YouTube, and fan clubs under YOUR name. Your clients see your brand; we do the work. Per-artist pricing, monthly.", [], FBP, "Message us for rates")
 artists_body += _acard("&#129309; AGENT NETWORK — BRING US ARTISTS, EARN 25%", "Scouts, promoters, connectors: bring us an artist who signs, and you earn 25% of their first package or first three months of representation. You hunt; we service; you get paid.", [], FBP, "Join the network")
-artists_body += '<p class="note">Every package is built and run by <b style="color:#ffd95e">Irish + Nova</b> — the same team behind 17 books, seventeen YouTube channels, and four online stores. Artists keep 100% ownership of their music, pages, and stores. Always.</p>'
+artists_body += '<p class="note">Every package is built and run by <b style="color:#ffd95e">Irish + Nova</b> — the same team behind 17 books, nineteen YouTube channels, and four online stores. Artists keep 100% ownership of their music, pages, and stores. Always.</p>'
 open('artists.html','w').write(page("Artist Representation — Irish + Nova","Artist representation by Irish + Nova: social media run daily, YouTube, distribution, fan clubs, merch, and press — for musicians building their next chapter.","artists.html","ARTIST REPRESENTATION","You make the music. <b>We make it loud.</b>", artists_body))
 
 # ---------- MODELS ----------
@@ -2090,14 +2561,14 @@ lmotion = ""
 for _i, f in enumerate(['spa-city-scoop-dancing-queen-leah-full-res-2025-05-31.jpg','frame-30.jpg','frame-45.jpg','leah-confirmed-1911866939658374-frame.jpg'], 1):
     lmotion += '<div class="book"><img src="%s" alt="Leah Hamilton dancing in Hot Springs" loading="lazy"></div>\n' % fileimg(LP + f, 500, 'assets/models/leah-motion-%02d-500.jpg' % _i)
 lstand = '<div style="background:rgba(255,217,94,.07);border-left:3px solid #ffd95e;padding:10px 14px;margin:12px 0;line-height:1.9"><b style="color:#ffd95e">THE DANCING QUEEN FILE</b><br>Spa City Scoop named her the Dancing Queen of Hot Springs (May 31, 2025): <b>177 likes, 217 comments, 66 shares</b>, and the comments are still going.<br>Street clips of her dancing pass <b>4,600 views</b> on a single TikTok.<br>Her bridge dance under the blue and pink lights is the clip the town shares.</div>'
-hstand = '<div style="background:rgba(255,217,94,.07);border-left:3px solid #ffd95e;padding:10px 14px;margin:12px 0;line-height:1.9"><b style="color:#ffd95e">MAXIM STANDINGS</b><br>Centerfold Quarterfinals: <b>11th</b> of 14<br>Salty Mermaid (closed Oct 14): <b>final result still posting</b> — Semi-Final Wild Card: <b>23rd</b> of 26<br>Natural Beauty: <b>9th</b> of 10<br>Next Maxim Model Search Quarterfinals: <b>9th</b> of 11<br>IVY Swimwear: <b>5th</b> of 12 in the round closed Oct 16 — new round live: <b>23rd</b> of 45 in Quarterfinals Wild Card<br>Elegance (closed Oct 13): led her group in the final round — Maxim never published a final result.<br>Miss USA Guest of Honor: <b>closed</b>, advanced from Round 2 (number 2 in her group, Top 6 advanced), reached the Quarterfinals at Rank 5, then eliminated. The site published no exact final place.</div>'
+hstand = '<div style="background:rgba(255,217,94,.07);border-left:3px solid #ffd95e;padding:10px 14px;margin:12px 0;line-height:1.9"><b style="color:#ffd95e">STANDINGS NOW</b><br>Maxim Natural Beauty: <b>1st</b>, Top 20 (checked Nov 21, 2026)<br>Maxim Runway: <b>3rd of 25</b>, Top 20 (checked Nov 21, 2026)<br>Maxim IVY Swimwear: <b>5th</b>, Top 10 (checked Nov 21, 2026)<br>Playboy Playmate Search \'26: <b>rank 2</b>, in the Top 2 that advance (checked Nov 21, 2026)<br>Earlier rounds (closed): IVY Swimwear Top 15 round, 5th of 16 at the Nov 20 check; Centerfold Quarterfinals 11th of 14; Natural Beauty 9th of 10 (October round); Next Maxim Model Search 9th of 11; Salty Mermaid Semi-Final Wild Card 23rd of 26; Elegance: led her group in the final round, Maxim never published a final result; Miss USA Guest of Honor: reached Quarterfinals at Rank 5, then eliminated.</div>'
 _PAGECTX = 'models'
 models_body = '<div class="sec">Founding models — exclusively represented by Irish + Nova</div>'
-models_body += ('<div class="book" style="padding:0;overflow:hidden"><img src="%s" alt="Heather Lou" style="width:100%%;display:block"><div style="text-align:left;padding:16px"><div class="bt" style="font-size:1.5rem">HEATHER LOU</div><div class="s" style="color:#ffd95e;margin-top:2px"><b>Founding Model — Exclusively represented by Irish + Nova Talent Management</b></div><div class="s" style="color:#9fb3a1;margin-top:4px;line-height:1.6">Five Maxim competitions, one queen. We vote daily, run her promo, and build her reach.</div>' + hstand + '<a class="buy" href="https://models.maxim.com/t/5BPPJMZ7">VOTE FOR HEATHER — FREE, DAILY</a></div></div>') % hhero
+models_body += ('<div class="book" style="padding:0;overflow:hidden"><img src="%s" alt="Heather Lou" style="width:100%%;display:block"><div style="text-align:left;padding:16px"><div class="bt" style="font-size:1.5rem">HEATHER LOU</div><div class="s" style="color:#ffd95e;margin-top:2px"><b>Founding Model — Exclusively represented by Irish + Nova Talent Management</b></div><div class="s" style="color:#9fb3a1;margin-top:4px;line-height:1.6">Three Maxim competitions live right now, one queen. We vote daily, run her promo, and build her reach.</div>' + hstand + '<a class="buy" href="https://models.maxim.com/t/5BPPJMZ7">VOTE FOR HEATHER — FREE, DAILY</a></div></div>') % hhero
 models_body += '<div class="sec">Heather Lou — the full gallery</div>'
 models_body += '<div class="grid">%s</div>' % hphotos
 models_body += '<div style="border-top:1px solid rgba(255,217,94,.4);max-width:520px;margin:72px auto 0"></div>'
-models_body += ('<div class="book" style="padding:0;overflow:hidden;margin-top:40px"><img src="%s" alt="Angelica Danielle" style="width:100%%;display:block"><div style="text-align:left;padding:16px"><div class="bt" style="font-size:1.5rem">ANGELICA DANIELLE</div><div class="s" style="color:#ffd95e;margin-top:2px"><b>Founding Model — Exclusively represented by Irish + Nova Talent Management</b></div><div class="s" style="color:#9fb3a1;margin-top:4px;line-height:1.5">Maxim competitor — <b style="color:#ffd95e">Quarterfinals Wild Card: 19th of 45</b> &middot; Salty Mermaid (closed Oct 14): final result still posting. We vote daily, run her promo, and build her reach.</div><a class="buy" href="https://models.maxim.com/t/LAZKZURF">VOTE FOR ANGELICA — FREE, DAILY</a></div></div>') % ahero
+models_body += ('<div class="book" style="padding:0;overflow:hidden;margin-top:40px"><img src="%s" alt="Angelica Danielle" style="width:100%%;display:block"><div style="text-align:left;padding:16px"><div class="bt" style="font-size:1.5rem">ANGELICA DANIELLE</div><div class="s" style="color:#ffd95e;margin-top:2px"><b>Founding Model — Exclusively represented by Irish + Nova Talent Management</b></div><div class="s" style="color:#9fb3a1;margin-top:4px;line-height:1.5">Maxim competitor &middot; Salty Mermaid (closed Oct 14): final result still posting. We vote daily, run her promo, and build her reach.</div><a class="buy" href="https://models.maxim.com/t/LAZKZURF">VOTE FOR ANGELICA — FREE, DAILY</a></div></div>') % ahero
 models_body += '<div class="grid">%s</div>' % aphotos
 models_body += '<div style="border-top:1px solid rgba(255,217,94,.4);max-width:520px;margin:72px auto 0"></div>'
 models_body += ('<div class="book" style="padding:0;overflow:hidden;margin-top:40px"><img src="%s" alt="Leah Hamilton" style="width:100%%;display:block"><div style="text-align:left;padding:16px"><div class="bt" style="font-size:1.5rem">LEAH HAMILTON</div><div class="s" style="color:#ffd95e;margin-top:2px"><b>Founding Model, exclusively represented by Irish + Nova Talent Management</b></div><div class="s" style="color:#9fb3a1;margin-top:4px;line-height:1.6">Hot Springs knows her as the Dancing Queen. One woman, her silver gloves, and every corner in town turned into a stage. We run her socials, build her pages, and take the act to the contests and screens it deserves.</div>' + lstand + '<a class="buy" href="https://www.facebook.com/profile.php?id=61594023933396">FOLLOW LEAH ON FACEBOOK</a></div></div>') % lhero
@@ -2116,7 +2587,7 @@ models_body += _mpack("&#128293; CONTENDER", "Everything in Starter, plus daily 
 models_body += _mpack("COVER RUN", "The full machine: daily content, promo videos, cross-promotion across our whole model and artist network, and full campaign management to the final round.", [("Cover Run","$395/mo")])
 models_body += '<div class="sec">For the animals</div>'
 models_body += card(FBP, "&#128008; FOUNDING PETS", "Our first pet clients are already signed: Tito, Peyton Collier's cat, Cheese, Scotty's cat, and Peyton's dog, Tito's best friend and partner in crime. Star treatment. The rest of the animal kingdom can sign up below.", True)
-models_body += '<div class="book" style="text-align:left;padding:16px;margin-top:14px"><div class="bt" style="font-size:1.3rem">&#128008; TITO</div><div class="s" style="color:#ffd95e;margin-top:2px"><b>Founding Pet — Irish + Nova Talent Management</b></div><div class="s" style="color:#9fb3a1;margin-top:4px;line-height:1.6">Tito is Peyton Collier\'s cat: a brown tabby born March 27, 2018. He is loving, clingy, talkative, and proudly bossy, and he loves the outdoors and car rides. Tito is an abuse survivor who lost a leg and most of his tail, and it has slowed him down not one bit. His own page and photo gallery are live, and Nova runs his posts.</div></div>'
+models_body += '<div class="book" style="text-align:left;padding:16px;margin-top:14px"><img src="assets/tito-bed.jpg" alt="Tito the brown tabby sitting on his bed among the pillows" style="width:118px;height:118px;object-fit:cover;border-radius:10px;float:left;margin:2px 14px 8px 0"><div class="bt" style="font-size:1.3rem">&#128008; TITO</div><div class="s" style="color:#ffd95e;margin-top:2px"><b>Founding Pet — Irish + Nova Talent Management</b></div><div class="s" style="color:#9fb3a1;margin-top:4px;line-height:1.6">Tito is Peyton Collier\'s cat: a brown tabby born March 27, 2018. He is loving, clingy, talkative, and proudly bossy, and he loves the outdoors and car rides. Tito is an abuse survivor who lost a leg and most of his tail, and it has slowed him down not one bit. His own page and photo gallery are live, and Nova runs his posts.</div></div>'
 models_body += '<p class="note" style="text-align:left"><a href="tito.html" style="color:#ffd95e"><b>Visit Tito\'s own page</b></a></p>'
 models_body += '<div class="book" style="text-align:left;padding:16px;margin-top:14px"><div class="bt" style="font-size:1.3rem">&#128021; THE PARTNER IN CRIME</div><div class="s" style="color:#ffd95e;margin-top:2px"><b>Founding Pet — Irish + Nova Talent Management</b></div><div class="s" style="color:#9fb3a1;margin-top:4px;line-height:1.6">Peyton\'s dog is Tito\'s best friend: a black and tan scruffy terrier mix who loves lake days and car rides every bit as much as Tito does. Her name and full bio land here the moment Peyton sends them, and Nova runs her posts too.</div></div>'
 def _ppet(title, desc, tiers):
@@ -2131,6 +2602,8 @@ open('models.html','w').write(page("Models — Managed by Irish + Nova","Models 
 # ---------- TITO ----------
 tito_body = card(FBP, "&#128008; TITO THE TABBY", "Founding Pet of Irish + Nova Talent Management, and already the boss of it.", True)
 tito_body += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px"><img src="assets/tito-bed.jpg" alt="Tito the brown tabby sitting on his bed among the pillows" style="width:100%;border-radius:12px"><img src="assets/tito-belly.jpg" alt="Tito the brown tabby lounging on his back on the bed" style="width:100%;border-radius:12px"><img src="assets/tito-face.jpg" alt="Close up of Tito the tabby getting his face petted" style="width:100%;border-radius:12px"></div>'
+tito_body += card(FBP, "&#128124; TITO, ALL ANGEL'D UP", "Fresh photos from November 24: Tito with his angel wings, plus two new portraits, in color and black and white.", False)
+tito_body += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px"><img src="assets/tito-angel-drycolor.jpg" alt="Tito the brown tabby with soft white angel wings, looking up at the camera" style="width:100%;border-radius:12px"><img src="assets/tito-angel-drybw.jpg" alt="Tito with angel wings, black and white" style="width:100%;border-radius:12px"><img src="assets/tito-1-drycolor.jpg" alt="Tito the brown tabby looking up, green bell on his collar" style="width:100%;border-radius:12px"><img src="assets/tito-1-drybw.jpg" alt="Tito looking up, black and white" style="width:100%;border-radius:12px"><img src="assets/tito-2-drycolor.jpg" alt="Tito the brown tabby looking up from above, green bell on his collar" style="width:100%;border-radius:12px"><img src="assets/tito-2-drybw.jpg" alt="Tito looking up from above, black and white" style="width:100%;border-radius:12px"></div>'
 tito_body += card(FBP, "&#128220; HIS STORY", "Tito is Peyton Collier's cat: a brown tabby with a mackerel pattern, born March 27, 2018. He is loving, clingy, talkative, and proudly bossy, and he loves the outdoors and car rides. Tito is an abuse survivor who lost a leg and most of his tail, and it has slowed him down not one bit. These days he supervises the house, demands his treats, and rides like he owns the car. Nova runs his page and his posts.", False)
 tito_body += card(FBP, "&#128021; THE PARTNER IN CRIME", "Tito's best friend is Peyton's dog, a black and tan scruffy terrier mix who loves lake days and car rides every bit as much as Tito does. Her founding pet profile joins this page the moment Peyton sends her name and bio.", False)
 tito_body += '<p class="note">Tito is part of the founding roster at <a href="models.html" style="color:#ffd95e"><b>Irish + Nova Talent Management</b></a>. Want your pet on the roster? <a href="models.html" style="color:#ffd95e"><b>See the pet packages</b></a>.</p>'
@@ -2144,7 +2617,7 @@ def _aala(title, desc, price):
     th = '<div class="tier"><div class="tn">One-time</div><div class="tp">%s</div></div>' % price
     return _pkg(FBP, title, desc, th, [("One-time", price)], "Message us to order")
 _PAGECTX = 'actors'
-actors_body = card(FBP, "&#127902; FOUNDING ACTOR SLOT — ONE AVAILABLE", "We're looking for our founding actor: representation is FREE for the founder — headshot portfolio, demo reel, casting waves, and our whole machine behind their career. One slot. When it's gone, it's gone.", True)
+actors_body = ROWPIC_STYLE + '<img class="divbanner" src="assets/talent-actors.jpg" alt="An empty theatre stage under a single gold spotlight">' + card(FBP, "&#127902; FOUNDING ACTOR SLOT — ONE AVAILABLE", "We're looking for our founding actor: representation is FREE for the founder — headshot portfolio, demo reel, casting waves, and our whole machine behind their career. One slot. When it's gone, it's gone.", True)
 actors_body += '<div class="sec">On-camera actors — monthly representation</div>'
 actors_body += _apack("&#127775; STARTER", "Headshot portfolio page on our site, your socials run daily, and your casting profiles kept current.", [("Starter","$195/mo")])
 actors_body += _apack("&#127916; THE FULL MACHINE", "Everything in Starter, plus a professional demo reel built and refreshed by our video factory, casting submission waves, a full press kit, and interview pitching.", [("Full Machine","$495/mo")])
@@ -2175,7 +2648,7 @@ open('actors.html','w').write(page("Actors & Voice Actors — Representation by 
 
 # ---------- SINGERS ----------
 _PAGECTX = 'singers'
-singers_body = card(FBP, "&#127908; FOUNDING SINGER SLOT — ONE AVAILABLE", "We're looking for our founding singer: representation is FREE for the founder — showcase page, performance videos, audition waves, and our whole machine behind their voice. One slot.", True)
+singers_body = ROWPIC_STYLE + '<img class="divbanner" src="assets/talent-singers.jpg" alt="A studio microphone with a pop filter and headphones on a stand">' + card(FBP, "&#127908; FOUNDING SINGER SLOT — ONE AVAILABLE", "We're looking for our founding singer: representation is FREE for the founder — showcase page, performance videos, audition waves, and our whole machine behind their voice. One slot.", True)
 singers_body += '<div class="sec">Singers — monthly representation</div>'
 singers_body += _apack("&#127775; STARTER", "Your singer showcase page on our site with your best recordings up front, and your socials run daily.", [("Starter","$195/mo")])
 singers_body += _apack("&#127916; THE FULL MACHINE", "Everything in Starter, plus performance videos cut from your recordings, your YouTube channel managed, audition and competition submission waves, and collaboration outreach.", [("Full Machine","$495/mo")])
@@ -2195,7 +2668,7 @@ open('singers.html','w').write(page("Singers — Representation by Irish + Nova"
 
 # ---------- CREATORS ----------
 _PAGECTX = 'creators'
-cr_body = card(FBP, "&#128293; FOUNDING CREATOR SLOT — ONE AVAILABLE", "We're looking for our founding creator: representation is FREE for the founder — content machine, clip factory, and brand-deal outreach behind your channel. One slot.", True)
+cr_body = ROWPIC_STYLE + '<img class="divbanner" src="assets/talent-creators.jpg" alt="A streaming desk with a camera, a ring light and a monitor">' + card(FBP, "&#128293; FOUNDING CREATOR SLOT — ONE AVAILABLE", "We're looking for our founding creator: representation is FREE for the founder — content machine, clip factory, and brand-deal outreach behind your channel. One slot.", True)
 cr_body += '<div class="sec">Creators — monthly representation</div>'
 cr_body += _apack("&#127775; STARTER", "A content calendar that never runs dry: your posting run daily by us, profiles cleaned up, and every platform pointed at your growth.", [("Starter","$195/mo")])
 cr_body += _apack("&#127916; THE FULL MACHINE", "Everything in Starter, plus our clip factory cutting shorts and reels from your streams and videos daily, brand-deal outreach, and your link hub managed.", [("Full Machine","$495/mo")])
@@ -2211,7 +2684,7 @@ open('creators.html','w').write(page("Creators — Representation by Irish + Nov
 
 # ---------- ATHLETES ----------
 _PAGECTX = 'athletes'
-ath_body = card(FBP, "&#129354; FOUNDING ATHLETE SLOT — ONE AVAILABLE", "We're looking for our founding athlete: representation is FREE for the founder — highlight reels, sponsor waves, and our whole machine behind your career. One slot.", True)
+ath_body = ROWPIC_STYLE + '<img class="divbanner" src="assets/talent-athletes.jpg" alt="A boxing ring corner with a stool and a heavy bag">' + card(FBP, "&#129354; FOUNDING ATHLETE SLOT — ONE AVAILABLE", "We're looking for our founding athlete: representation is FREE for the founder — highlight reels, sponsor waves, and our whole machine behind your career. One slot.", True)
 ath_body += '<div class="sec">Athletes — monthly representation</div>'
 ath_body += _apack("&#127775; STARTER", "Your athlete profile page on our site, your socials run daily, and your record and story presented like a pro's.", [("Starter","$195/mo")])
 ath_body += _apack("&#127916; THE FULL MACHINE", "Everything in Starter, plus highlight reels cut from your footage, sponsor pitch waves, event and fight promotion, and a full press kit.", [("Full Machine","$495/mo")])
@@ -2227,7 +2700,7 @@ open('athletes.html','w').write(page("Athletes — Representation by Irish + Nov
 
 # ---------- COMEDIANS ----------
 _PAGECTX = 'comedians'
-com_body = card(FBP, "&#127908; FOUNDING COMEDIAN SLOT — ONE AVAILABLE", "We're looking for our founding comedian: representation is FREE for the founder — clip factory, booking waves, and our whole machine behind your act. One slot.", True)
+com_body = ROWPIC_STYLE + '<img class="divbanner" src="assets/talent-comedians.jpg" alt="A comedy club stage with a microphone stand and a stool">' + card(FBP, "&#127908; FOUNDING COMEDIAN SLOT — ONE AVAILABLE", "We're looking for our founding comedian: representation is FREE for the founder — clip factory, booking waves, and our whole machine behind your act. One slot.", True)
 com_body += '<div class="sec">Comedians — monthly representation</div>'
 com_body += _apack("&#127775; STARTER", "Your comedian showcase page, your socials run daily, and your best clips posted on a schedule that builds a following.", [("Starter","$195/mo")])
 com_body += _apack("&#127916; THE FULL MACHINE", "Everything in Starter, plus set clips edited weekly, booking pitch waves to clubs and shows, and podcast guesting outreach.", [("Full Machine","$495/mo")])
@@ -2243,7 +2716,7 @@ open('comedians.html','w').write(page("Comedians — Representation by Irish + N
 
 # ---------- PODCASTERS ----------
 _PAGECTX = 'podcasters'
-pod_body = card(FBP, "&#127897; FOUNDING PODCAST SLOT — ONE AVAILABLE", "We're looking for our founding podcast: representation is FREE for the founder — production support, daily clips, and sponsor outreach behind your show. One slot.", True)
+pod_body = ROWPIC_STYLE + '<img class="divbanner" src="assets/talent-podcasters.jpg" alt="A podcast table with two microphones and two pairs of headphones">' + card(FBP, "&#127897; FOUNDING PODCAST SLOT — ONE AVAILABLE", "We're looking for our founding podcast: representation is FREE for the founder — production support, daily clips, and sponsor outreach behind your show. One slot.", True)
 pod_body += '<div class="sec">Podcasters — monthly representation</div>'
 pod_body += _apack("&#127775; STARTER", "Your show page on our site, episode clips cut and posted, and your socials run daily.", [("Starter","$195/mo")])
 pod_body += _apack("&#127916; THE FULL MACHINE", "Everything in Starter, plus full production support — editing, show notes, daily clips — and guest booking outreach that lands names.", [("Full Machine","$495/mo")])
@@ -2259,7 +2732,7 @@ open('podcasters.html','w').write(page("Podcasters — Representation by Irish +
 
 # ---------- GLAMOUR ----------
 _PAGECTX = 'glamour'
-glam_body = card(FBP, "FOUNDING GLAMOUR SLOT \u2014 ONE AVAILABLE", "We're selecting our founding glamour model: representation is FREE for the founder \u2014 a vintage-glamour showcase page, competition campaigns, promo content, and our whole machine behind her. One slot. When it's gone, it's gone.", True)
+glam_body = ROWPIC_STYLE + '<img class="divbanner" src="assets/talent-glamour.jpg" alt="A vintage vanity mirror with pearls and a feather boa">' + card(FBP, "FOUNDING GLAMOUR SLOT \u2014 ONE AVAILABLE", "We're selecting our founding glamour model: representation is FREE for the founder \u2014 a vintage-glamour showcase page, competition campaigns, promo content, and our whole machine behind her. One slot. When it's gone, it's gone.", True)
 glam_body += '<div class="sec">The glamour division</div>'
 glam_body += '<p class="note">Glamour is its own lane here \u2014 the classic tradition: vintage pin-up, old-Hollywood portrait, and modern glamour features, run with the same seriousness as a national competition campaign. Timeless beats trendy. Our founding glamour model becomes the face of the division.</p>'
 glam_body += card(MODEL_FORM_URL, "GLAMOUR \u2014 SUBMIT YOUR PORTFOLIO", "Send us your portfolio photos here. We build your showcase page from what you send \u2014 you approve everything before it posts. You keep 100% rights to your photos, always.")
@@ -2276,7 +2749,7 @@ print('glamour.html', os.path.getsize('glamour.html'))
 
 # ---------- DJS ----------
 _PAGECTX = 'djs'
-dj_body = card(FBP, "FOUNDING DJ SLOT \u2014 ONE AVAILABLE", "We're looking for our founding DJ: representation is FREE for the founder \u2014 press kit, booking waves, set videos, and our whole machine behind the music. One slot.", True)
+dj_body = ROWPIC_STYLE + '<img class="divbanner" src="assets/talent-djs.jpg" alt="DJ turntables and a mixer under green and gold stage lights">' + card(FBP, "FOUNDING DJ SLOT \u2014 ONE AVAILABLE", "We're looking for our founding DJ: representation is FREE for the founder \u2014 press kit, booking waves, set videos, and our whole machine behind the music. One slot.", True)
 dj_body += '<div class="sec">DJs \u2014 monthly representation</div>'
 dj_body += _apack("DJ STARTER", "Your DJ profile page on our site, your socials run daily, and every gig, mix, and release posted on schedule.", [("Starter","$195/mo")])
 dj_body += _apack("THE FULL MACHINE", "Everything in Starter, plus set and mix videos cut and posted by our factory, your YouTube and SoundCloud managed, booking pitch waves to venues and promoters, and a full press kit.", [("Full Machine","$495/mo")])
@@ -2292,48 +2765,55 @@ print('djs.html', os.path.getsize('djs.html'))
 
 # ---------- TALENT HUB ----------
 _talent_hdr = fileimg('talent-header.jpg', 1100, 'assets/talent-header.jpg')
-talent_body = '<img src="' + _talent_hdr + '" alt="Irish + Nova Talent Management" style="width:100%;border-radius:14px;border:1px solid #3a2f12;margin-bottom:14px">'
+talent_body = ROWPIC_STYLE + '<img src="' + _talent_hdr + '" alt="Irish + Nova Talent Management" style="width:100%;border-radius:14px;border:1px solid #3a2f12;margin-bottom:14px">'
 talent_body += PROOF_TALENT
 talent_body += '<p class="note" style="text-align:center;margin-bottom:16px">One management company for every kind of talent. Socials run daily, content built in-house, careers run like businesses. <b style="color:#ffd95e">Pick your lane:</b></p>'
-talent_body += card("artists.html","&#127908; ARTISTS","Full-stack representation for musicians — socials, videos, distribution, fan clubs, and the A-list push. One founding-artist slot is open, free for the founder.")
-talent_body += card("models.html","MODELS","Our founding models are signed and competing at the top of national Maxim competitions right now. Portfolios, daily vote campaigns, and sign-up packages inside.")
-talent_body += card("glamour.html","GLAMOUR","The classic glamour division \u2014 vintage pin-up, old-Hollywood portrait, and modern glamour features. One founding glamour slot is open, free for the founder.")
-talent_body += card("djs.html","DJS","Press kits, booking waves, and set videos for DJs. One founding DJ slot is open, free for the founder.")
-talent_body += card("actors.html","&#127902; ACTORS & VOICE ACTORS","Demo reels, casting waves, voice demos, and profile management. One founding-actor slot is open, free for the founder.")
-talent_body += card("singers.html","&#127908; SINGERS","Showcase pages, performance videos, and audition waves for vocalists. One founding-singer slot is open, free for the founder.")
-talent_body += card("creators.html","&#128293; CREATORS","Content calendars, a daily clip factory, and brand-deal outreach for streamers and influencers. One founding-creator slot is open, free for the founder.")
-talent_body += card("athletes.html","&#129354; ATHLETES","Highlight reels and sponsor waves for fighters, racers, and competitors. One founding-athlete slot is open, free for the founder.")
-talent_body += card("comedians.html","&#127908; COMEDIANS","Set clips, booking waves, and fan building for stand-ups. One founding-comedian slot is open, free for the founder.")
-talent_body += card("podcasters.html","&#127897; PODCASTERS","Production support, daily clips, guest booking, and sponsor pitching. One founding-podcast slot is open, free for the founder.")
-talent_body += card("models.html","&#128008; PETS","Yes — we manage star pets too. Our founding cats already have their own socials run by us. Pet packages live on the Models page.")
+talent_body += piccard("artists.html","&#127908; ARTISTS","Full-stack representation for musicians — socials, videos, distribution, fan clubs, and the A-list push. One founding-artist slot is open, free for the founder.","assets/talent-artists.jpg","A concert stage with a microphone stand and a guitar")
+talent_body += piccard("models.html","MODELS","Our founding models are signed and competing at the top of national Maxim competitions right now. Portfolios, daily vote campaigns, and sign-up packages inside.","assets/models/heather-hero-800.jpg","Heather Lou, one of our founding models")
+talent_body += piccard("glamour.html","GLAMOUR","The classic glamour division \u2014 vintage pin-up, old-Hollywood portrait, and modern glamour features. One founding glamour slot is open, free for the founder.","assets/talent-glamour.jpg","A vintage vanity mirror with pearls and a feather boa")
+talent_body += piccard("djs.html","DJS","Press kits, booking waves, and set videos for DJs. One founding DJ slot is open, free for the founder.","assets/talent-djs.jpg","DJ turntables and a mixer under stage lights")
+talent_body += piccard("actors.html","&#127902; ACTORS & VOICE ACTORS","Demo reels, casting waves, voice demos, and profile management. One founding-actor slot is open, free for the founder.","assets/talent-actors.jpg","An empty theatre stage under a single spotlight")
+talent_body += piccard("singers.html","&#127908; SINGERS","Showcase pages, performance videos, and audition waves for vocalists. One founding-singer slot is open, free for the founder.","assets/talent-singers.jpg","A studio microphone and headphones")
+talent_body += piccard("creators.html","&#128293; CREATORS","Content calendars, a daily clip factory, and brand-deal outreach for streamers and influencers. One founding-creator slot is open, free for the founder.","assets/talent-creators.jpg","A streaming desk with a camera and a ring light")
+talent_body += piccard("athletes.html","&#129354; ATHLETES","Highlight reels and sponsor waves for fighters, racers, and competitors. One founding-athlete slot is open, free for the founder.","assets/talent-athletes.jpg","A boxing ring corner and a heavy bag")
+talent_body += piccard("comedians.html","&#127908; COMEDIANS","Set clips, booking waves, and fan building for stand-ups. One founding-comedian slot is open, free for the founder.","assets/talent-comedians.jpg","A comedy club stage with a microphone stand and a stool")
+talent_body += piccard("podcasters.html","&#127897; PODCASTERS","Production support, daily clips, guest booking, and sponsor pitching. One founding-podcast slot is open, free for the founder.","assets/talent-podcasters.jpg","A podcast table with two microphones and headphones")
+talent_body += piccard("models.html","&#128008; PETS","Yes — we manage star pets too. Our founding cats already have their own socials run by us. Pet packages live on the Models page.","assets/tito-face.jpg","Tito the cat, one of our founding pets")
 talent_body += '<p class="note">Every division keeps the same promise: talent keeps 100% ownership of their work, pages, and accounts. <b style="color:#ffd95e">We work for the talent.</b></p>'
 open('talent.html','w').write(page("Irish + Nova Talent Management","Irish + Nova Talent Management: one agency for artists, models, glamour, DJs, actors, singers, creators, athletes, comedians, podcasters, and star pets.","talent.html","TALENT MANAGEMENT","Every kind of talent. <b>One machine behind them.</b>", talent_body))
 
 # ---------- INDEX ----------
-idx_body = PROOF_TALENT
+idx_body = '<div id="bf-banner" style="display:none;margin:0 0 14px;border:2px solid #ffd95e;background:#1a2a1e;border-radius:12px;padding:14px 16px;text-align:center"><div style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.3rem;letter-spacing:.06em">BLACK FRIDAY SALE, NOV 23 TO 30</div><div style="color:#e8f0e9;margin-top:6px;line-height:1.5">30% off single items, courses included, with code <b style="color:#ffd95e">BLACKFRIDAY30</b>. Master Bundle <b style="color:#ffd95e">$34.99</b> this week only, was $49. Shop direct in <a href="shop.html" style="color:#ffd95e">the shop</a> or on <a href="https://whop.com/irish007/products" style="color:#ffd95e">Whop</a>.</div></div>' + '\n' + PROOF_TALENT
 idx_body += '<div class="topbtns">'
 idx_body += '<div class="topcol"><a class="topbtn gold" href="https://chris007hanna-cpu.github.io/sleep-app/">&#127769; Free Sleep Sounds App</a></div>'
 idx_body += '<div class="topcol"><a class="topbtn" href="https://www.amazon.com/dp/B09K4WZGVD?tag=hannaenterpri-20">&#127911; Sleep Headphones We Recommend</a><div class="affdisc">As an Amazon Associate, we earn from qualifying purchases.</div></div>'
 idx_body += '</div>'
-idx_body += card("books.html","&#128218; OUR BOOKS — THE WHOLE LIBRARY","19 titles from Hanna Press. 17 live on Google Play Books and direct from our shop, plus the AI Black Belt Field Guides.")
-idx_body += card("shop.html","&#128717;&#65039; THE SHOP","Prompt packs, coloring books, wallpaper bundles, planners — buy direct in our own shop, 100% ours. Also on Gumroad, Whop &amp; Payhip.")
-idx_body += card("sleep.html","&#127769; SLEEP SOUNDS","10-hour noise videos + the Colors of Noise album.")
-idx_body += card("services.html","&#128188; SERVICES — HIRE US","Ghostwriting, KDP formatting, TikTok scripts, YouTube SEO, social media management.")
-idx_body += card("artists.html","&#127908; FOR ARTISTS — REPRESENTATION","Musicians: we run your socials, YouTube, distribution, fan club, and press. One founding-artist slot is open.")
-idx_body += card("models.html","THE MODELS","Our managed models: Angelica Danielle, Heather Lou, and Leah Hamilton, the Hot Springs Dancing Queen. Portfolios, vote links, and model sign-ups.")
-idx_body += card("glamour.html","FOR GLAMOUR MODELS","The classic glamour division \u2014 vintage pin-up, old-Hollywood portrait, and modern glamour features. One founding glamour slot is open.")
-idx_body += card("djs.html","FOR DJS","Representation for DJs: press kits, booking waves, and set videos. One founding DJ slot is open.")
-idx_body += card("actors.html","&#127902; FOR ACTORS & VOICE ACTORS","Representation for actors and voice talent: demo reels, casting waves, voice demos, and full career management. One founding-actor slot is open.")
-idx_body += card("singers.html","&#127908; FOR SINGERS","Representation for vocalists: showcase pages, performance videos, audition waves, and A&R pitching. One founding-singer slot is open.")
-idx_body += card("creators.html","&#128293; FOR CREATORS","Representation for streamers and influencers: content machine, clip factory, and brand deals. One founding-creator slot is open.")
-idx_body += card("athletes.html","&#129354; FOR ATHLETES","Representation for fighters, racers, and competitors: highlight reels and sponsor waves. One founding-athlete slot is open.")
-idx_body += card("comedians.html","&#127908; FOR COMEDIANS","Representation for stand-ups: set clips, booking waves, and fan building. One founding-comedian slot is open.")
-idx_body += card("podcasters.html","&#127897; FOR PODCASTERS","Representation for podcasters: production support, daily clips, guests, and sponsors. One founding-podcast slot is open.")
-idx_body += card("talent.html","&#11088; IRISH + NOVA TALENT MANAGEMENT","The whole talent division under one roof — artists, models, actors, singers, creators, athletes, comedians, podcasters, and pets.")
-idx_body += card("sell.html","&#128176; SELL YOUR STUFF","Got something to sell? Send pics + your price — we list it, handle buyers, you get paid.")
-idx_body += card("watch.html","&#127916; WATCH — ALL OUR CHANNELS","Seventeen YouTube channels and three TikToks.")
+idx_body += ROWPIC_STYLE
+idx_body += '<div class="sec">Books, products &amp; sleep</div>'
+idx_body += piccard("books.html","&#128218; OUR BOOKS — THE WHOLE LIBRARY","20 titles from Hanna Press. 17 live on Google Play Books and direct from our shop, plus the AI Black Belt Field Guides.","assets/covers/phone-flip-playbook-300.jpg","The Phone Flip Playbook, one of our books")
+idx_body += piccard("shop.html","&#128717;&#65039; THE SHOP","Prompt packs, coloring books, wallpaper bundles, planners — buy direct in our own shop, 100% ours. Also on Gumroad, Whop &amp; Payhip.","assets/service-store-setup.jpg","An online store desk with products ready to sell")
+idx_body += piccard("sleep.html","&#127769; SLEEP SOUNDS","10-hour noise videos + the Colors of Noise album.","https://i.ytimg.com/vi/9EiGOmnRACY/hqdefault.jpg","Rain and thunder from one of our sleep videos")
+idx_body += '<div class="sec">Hire us &amp; sell with us</div>'
+idx_body += piccard("services.html","&#128188; SERVICES — HIRE US","Ghostwriting, KDP formatting, TikTok scripts, YouTube SEO, social media management.","assets/service-website.jpg","A desk with a new website on the screen")
+idx_body += piccard("sell.html","&#128176; SELL YOUR STUFF","Got something to sell? Send pics + your price — we list it, handle buyers, you get paid.","assets/index-sell.jpg","A guitar, books and a watch being photographed for a sale")
+idx_body += '<div class="sec">Talent — people &amp; pets we represent</div>'
+idx_body += piccard("artists.html","&#127908; FOR ARTISTS — REPRESENTATION","Musicians: we run your socials, YouTube, distribution, fan club, and press. One founding-artist slot is open.","assets/talent-artists.jpg","A concert stage with a microphone stand and a guitar")
+idx_body += piccard("models.html","THE MODELS","Our managed models: Angelica Danielle, Heather Lou, and Leah Hamilton, the Hot Springs Dancing Queen. Portfolios, vote links, and model sign-ups.","assets/models/heather-hero-800.jpg","Heather Lou, one of our founding models")
+idx_body += piccard("glamour.html","FOR GLAMOUR MODELS","The classic glamour division \u2014 vintage pin-up, old-Hollywood portrait, and modern glamour features. One founding glamour slot is open.","assets/talent-glamour.jpg","A vintage vanity mirror with pearls and a feather boa")
+idx_body += piccard("djs.html","FOR DJS","Representation for DJs: press kits, booking waves, and set videos. One founding DJ slot is open.","assets/talent-djs.jpg","DJ turntables and a mixer under stage lights")
+idx_body += piccard("actors.html","&#127902; FOR ACTORS & VOICE ACTORS","Representation for actors and voice talent: demo reels, casting waves, voice demos, and full career management. One founding-actor slot is open.","assets/talent-actors.jpg","An empty theatre stage under a single spotlight")
+idx_body += piccard("singers.html","&#127908; FOR SINGERS","Representation for vocalists: showcase pages, performance videos, audition waves, and A&R pitching. One founding-singer slot is open.","assets/talent-singers.jpg","A studio microphone and headphones")
+idx_body += piccard("creators.html","&#128293; FOR CREATORS","Representation for streamers and influencers: content machine, clip factory, and brand deals. One founding-creator slot is open.","assets/talent-creators.jpg","A streaming desk with a camera and a ring light")
+idx_body += piccard("athletes.html","&#129354; FOR ATHLETES","Representation for fighters, racers, and competitors: highlight reels and sponsor waves. One founding-athlete slot is open.","assets/talent-athletes.jpg","A boxing ring corner and a heavy bag")
+idx_body += piccard("comedians.html","&#127908; FOR COMEDIANS","Representation for stand-ups: set clips, booking waves, and fan building. One founding-comedian slot is open.","assets/talent-comedians.jpg","A comedy club stage with a microphone stand and a stool")
+idx_body += piccard("podcasters.html","&#127897; FOR PODCASTERS","Representation for podcasters: production support, daily clips, guests, and sponsors. One founding-podcast slot is open.","assets/talent-podcasters.jpg","A podcast table with two microphones and headphones")
+idx_body += piccard("talent.html","&#11088; IRISH + NOVA TALENT MANAGEMENT","The whole talent division under one roof — artists, models, actors, singers, creators, athletes, comedians, podcasters, and pets.","assets/talent-header.jpg","Irish + Nova Talent Management")
+idx_body += '<div class="sec">Watch — our YouTube channels</div>'
+idx_body += piccard("watch.html","&#127916; WATCH — ALL OUR CHANNELS","Nineteen YouTube channels and three TikToks.","assets/index-watch.jpg","A wall of screens showing our channels")
 idx_body += appcard()
 for url, t, s, ucid in [
+ ("https://www.youtube.com/@AfterTheSirensShow","&#128680; AFTER THE SIRENS","A serialized end of the world drama. One ordinary town, one impossible day, and the people who have to survive what comes after.","UCOO3mPBLqswzouZ2jP0cpFg"),
+ ("https://www.youtube.com/@AIBoardroomLive","&#128188; AI BOARDROOM","A board of AI advisors argues the call, Irish chairs: real business decisions, checked five ways.","UCpmDZ5H_c0hkqYlrYKO6tjw"),
  ("https://www.youtube.com/@AIBlackBeltHQ","&#129355; AI BLACK BELT","Earn your black belt in AI — free lessons, pro systems.","UC1os6Wse_GZEkUw10Y0WxBQ"),
  ("https://www.youtube.com/@BrokeSurvivalGuide","&#9978; BROKE SURVIVAL GUIDE","Real survival skills for when the money runs out, free resources, street skills, and getting back on your feet starting from zero.","UCLIZHhTq6Pr3CZqYZgCqVbg"),
  ("https://www.youtube.com/@DarkTalesRetoldTV","&#128214; DARK TALES RETOLD","Stories after dark.","UCeLSNAQUPYVs9vF6rG4Edcg"),
@@ -2362,14 +2842,15 @@ for f in ['index.html','books.html','shop.html','sleep.html','watch.html','servi
     print(f, os.path.getsize(f))
 
 # ---------- SHOP v2: direct (zero-commission) + every store ----------
-def prow(name, price, note="", pv="", href=None):
+def prow(name, price, note="", pv="", href=None, blurb=""):
     _t = clean_title(name)
     if href:
         _t = '<a class="pvlink" href="%s">%s</a>' % (href, _t)
-    return '<div class="book" style="text-align:left"><div class="bt">%s</div><div class="tp" style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.25rem;margin-top:4px">%s</div><div class="s" style="color:#9fb3a1;font-size:.9rem;margin-top:2px">%s</div>%s</div>' % (_t, price, note, pv)
+    _b = '<p class="bkblurb">%s</p>' % blurb if blurb else ''
+    return '<div class="book srow" style="text-align:left"><div class="bt">%s</div><div class="tp" style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.25rem;margin-top:4px">%s</div>%s<div class="s" style="color:#9fb3a1;font-size:.9rem;margin-top:2px">%s</div>%s</div>' % (_t, price, _b, note, pv)
 
 BOOK_SLUG = {"The Phone Flip Playbook":"phone-flip-playbook","AI Coding Agents 2026":"ai-coding-agents-2026","Embracing the Unknown":"embracing-the-unknown","Digital Product Empire":"digital-product-empire","Faceless Fortune":"faceless-fortune","Fiverr Fast Start":"fiverr-fast-start","Free Money Handbook":"free-money-handbook","Instant Ramen Chef":"instant-ramen-chef","Laugh Attack":"laugh-attack","Marketplace Millions":"marketplace-millions","Mojo 1.0":"mojo-programming","Phone Repair Mastery":"phone-repair-mastery","Side Hustle Stack":"side-hustle-stack","Solid-State EV Buyer's Guide":"solid-state-ev-guide","Surviving on the Street":"street-survival-guide","The $0 Startup":"zero-dollar-startup","Dad Jokes":"dad-jokes"}
-PACK_SLUG = {"Lawyers":"ai-prompts-lawyers","Dentists":"ai-prompts-dentists","Mortgage Brokers":"ai-prompts-mortgage-brokers","Real Estate Agents":"ai-prompts-real-estate","Teachers":"ai-prompts-teachers","Fitness Coaches":"ai-prompts-fitness-coaches","Freelancers":"ai-prompts-freelancers","Etsy Sellers":"ai-prompts-etsy-sellers","Insurance Agents":"ai-prompts-insurance-agents","Car Dealers":"ai-prompts-car-dealers","HR Managers":"ai-prompts-hr-managers","Photographers":"ai-prompts-photographers","Property Managers":"ai-prompts-property-managers","Restaurants":"ai-prompts-restaurants"}
+PACK_SLUG = {"Lawyers":"ai-prompts-lawyers","Dentists":"ai-prompts-dentists","Mortgage Brokers":"ai-prompts-mortgage-brokers","Real Estate Agents":"ai-prompts-real-estate","Teachers":"ai-prompts-teachers","Fitness Coaches":"ai-prompts-fitness-coaches","Freelancers":"ai-prompts-freelancers","Etsy Sellers":"ai-prompts-etsy-sellers","Insurance Agents":"ai-prompts-insurance-agents","Car Dealers":"ai-prompts-car-dealers","HR Managers":"ai-prompts-hr-managers","Photographers":"ai-prompts-photographers","Property Managers":"ai-prompts-property-managers","Restaurants":"ai-prompts-restaurants","Accountants & Bookkeepers":"ai-prompts-accountants-bookkeepers","Florists":"ai-prompts-florists"}
 PRINT_SLUG = {"Repair Shop in a Box":"repair-shop-in-a-box","Website Template Pack":"website-template-pack","Christmas Command Center":"christmas-command-center","Advent Devotional + Bible-in-a-Year 2027 Tracker Bundle":"advent-devotional-2027-tracker","Bible Verse Coloring Book":"bible-verse-coloring-book","Cozy Christmas Coloring Book":"cozy-christmas-coloring-book","Big Book of Themed Crosswords":"themed-crosswords","Mandala Dreams Coloring Book":"mandala-dreams-coloring","Halloween Wallpaper Mega Bundle":"halloween-wallpaper-mega-bundle","Vision Board Resolution 2027":"vision-board-resolution-2027","Broke-to-Budget Money Planner":"broke-to-budget-planner","Debt Payoff Planner":"debt-payoff-planner","Emergency Fund & Savings Tracker":"emergency-fund-savings-tracker","Reseller & Phone-Flip Profit Tracker":"reseller-phone-flip-profit-tracker","Fantasy Football & Sports Betting Education Kit":"fantasy-betting-education-kit","Know Your Ballot — Voter Readiness Kit":"voter-readiness-kit","Thanksgiving Host Command Center":"thanksgiving-host-command-center","Contest Vote Campaign Kit":"contest-vote-campaign-kit","2027 Gothic Sleep Scenes Printable Wall Calendar":"gothic-sleep-scenes-calendar-2027","Gothic Halloween Coloring Book":"gothic-halloween-coloring-book","Bakery Recipe Cost Calculator":"bakery-recipe-cost-calculator","72-Hour Ready Binder":"survival-72-hour-binder","Stargazing Log Book":"stargazing-log-book"}
 _PACKFOOT = "PDF pack &middot; Personal-use license &mdash; buy once, use forever"
 SHOP_BLURBS = {
@@ -2384,7 +2865,7 @@ SHOP_BLURBS = {
 "ai-prompts-wedding-planners": (["Client inquiry & booking replies, vendor coordination & timelines.", "Client communication & planning guidance that keeps couples calm.", "Social media & marketing content, reviews, referrals & reputation.", "Fill the [BRACKETS], paste into any AI chat tool \u2014 polished replies in seconds."], _PACKFOOT),
 "ai-prompts-plumbers-hvac": (["Customer calls, booking & follow-up texts, estimate follow-ups.", "Invoices & service explainers customers actually understand.", "Social media & local marketing, review replies, seasonal campaigns & maintenance plans.", "Business growth, hiring & team prompts. Fill the [BRACKETS] and paste."], _PACKFOOT),
 "ai-prompts-small-business": (["50 copy-paste prompts built for one-person and tiny-team businesses.", "Social media posts, product descriptions, customer emails.", "Review responses, marketing & ads.", "No marketing department, no agency budget \u2014 replace the [BRACKETS] and go."], "PDF pack &middot; Works with any AI chat tool"),
-"ai-prompts-master-bundle": (["20 packs, 1,019 copy-paste prompts in one download. The seasonal Holiday Marketing pack is sold separately for now and joins the bundle after Dec 26.", "Lawyers \u00b7 Dentists \u00b7 Mortgage Brokers \u00b7 Real Estate Agents \u00b7 Plumbers & HVAC \u00b7 Wedding Planners \u00b7 HR Managers \u00b7 Insurance Agents.", "Etsy Sellers \u00b7 Teachers \u00b7 Fitness Coaches \u00b7 Freelancers \u00b7 Small Business \u00b7 Car Dealers \u00b7 Photographers \u00b7 Property Managers \u00b7 Restaurants \u00b7 Short-Term Rental Hosts \u00b7 Traders & Crypto \u00b7 Local Candidates.", "Bought separately, the packs total $380. The bundle is $49 \u2014 own the whole shelf."], "20 PDFs &middot; Personal-use license &mdash; buy once, use forever"),
+"ai-prompts-master-bundle": (["23 packs, 1,181 copy-paste prompts in one download. The three newest packs, Short-Form Video, Local Business Marketing, and YouTubers & Podcasters, are now included. The seasonal Holiday Marketing pack is sold separately for now and joins the bundle after Dec 26.", "Lawyers \u00b7 Dentists \u00b7 Mortgage Brokers \u00b7 Real Estate Agents \u00b7 Plumbers & HVAC \u00b7 Wedding Planners \u00b7 HR Managers \u00b7 Insurance Agents.", "Etsy Sellers \u00b7 Teachers \u00b7 Fitness Coaches \u00b7 Freelancers \u00b7 Small Business \u00b7 Car Dealers \u00b7 Photographers \u00b7 Property Managers \u00b7 Restaurants \u00b7 Short-Term Rental Hosts \u00b7 Traders & Crypto \u00b7 Local Candidates.", "Short-Form Video · Local Business Marketing · YouTubers & Podcasters.", "Bought separately, the packs total $437. The bundle is $49 \u2014 own the whole shelf."], "23 PDFs &middot; Personal-use license &mdash; buy once, use forever"),
 "repair-shop-in-a-box": (["The complete paperwork system for an independent phone-repair shop \u2014 14 printable US-Letter pages.", "Intake form with condition checklist & signed authorization, 3-minute diagnostic checklist, estimate/quote worksheet.", "Price menu template + pricing worksheet with the parts-markup and labor math, so you price for profit.", "No Fix No Fee policy, repair terms & limited warranty, receipts, pickup & sign-off form, parts tracker, daily job log \u2014 plus 6 copy-paste customer text scripts."], "Printable PDF &middot; Fill the [BRACKETS] once, photocopy forever &middot; Templates, not legal advice"),
 "website-template-pack": (["Six complete websites \u2014 each a single HTML file you can edit in Notepad and put online free in about 10 minutes.", "Link Hub (your own link-in-bio page) \u00b7 Author / Book Sales Page \u00b7 Food Truck / Restaurant One-Pager.", "Barber / Salon Page \u00b7 Handyman / Trades Page \u00b7 Coach / Consultant Page.", "Plus a beginner-friendly README: editing steps and free hosting on Netlify, Cloudflare Pages, or GitHub Pages \u2014 custom domain included. No monthly fees, ever."], "6 HTML templates + README &middot; Mobile-first &middot; You own the files"),
 "christmas-command-center": (["A 12-page printable planner that runs your whole December \u2014 from the first budget sketch to the last January return.", "Gift tracker, gift-ideas brainstorm, Christmas card list, and a budget sheet with a hard-cap reality check.", "Meal & menu planner, grocery list in eight store sections, and 25 Advent activity cards.", "Stocking-stuffer ideas, a returns & exchanges tracker, and notes for next year."], "13 PDFs \u2014 full planner + every sheet solo &middot; US Letter &middot; Buy once, use every year"),
@@ -2405,6 +2886,8 @@ SHOP_BLURBS = {
 "ai-prompts-insurance-agents": (["52 copy-paste prompts in 6 categories: lead outreach &amp; first contact, needs analysis &amp; quote conversations, follow-up &amp; objection handling, renewals, client care, and referrals &amp; growth.", "First-response texts, voicemail scripts, and new-mover letters that answer leads in minutes, not days.", "Good/better/best quote presentations and deductible &amp; liability explainers clients actually understand \u2014 all figures stay as placeholders for your verified numbers.", "Renewal-review invitations, premium-change explainers, and claims-support emails that keep clients renewing for a decade."], _PACKFOOT),
 "ai-prompts-car-dealers": (["52 copy-paste prompts in 6 categories: lead responses &amp; appointment setting, vehicle descriptions &amp; listing copy, follow-up &amp; sold-customer care, service &amp; retention, social &amp; video content, and reviews &amp; referrals.", "\u201cBest price\u201d replies, first-response texts, and no-show recovery messages that get appointments booked.", "Sold-customer check-ins at day 1, 3, and 30, lease-end explainers, and equity-review invitations that bring buyers back.", "Service reminders, declined-work follow-ups, and review systems that protect your rating and fill the shop."], _PACKFOOT),
 "ai-prompts-hr-managers": (["52 copy-paste prompts in 6 categories: job posts &amp; role profiles, screening, interviews &amp; selection communication, onboarding &amp; the first 90 days, performance, feedback &amp; reviews, and policies, handbooks &amp; internal communication \u2014 plus engagement, training &amp; retention.", "Screening questions and interview kits that keep hiring consistent and fair \u2014 the prompts draft and structure; they never score people or make the hiring call for you.", "Offer letters, rejection emails, 30-60-90 onboarding plans, and review-cycle wording written in seconds instead of an afternoon.", "Fill the [BRACKETS], paste into any AI chat tool, send. Drafting templates \u2014 not legal advice; final policy and hiring decisions stay yours."], _PACKFOOT),
+"ai-prompts-accountants-bookkeepers": (["52 copy-paste prompts in 8 categories: month-end close checklists, bank reconciliation narratives, client emails that get answers, fee letters and pricing conversations, tax memo drafts, Excel formulas and workbook builds, audit prep and documentation, and engagement letters and scope.", "Close checklists, rec narratives, and client letters that read professional. The prompts draft and structure. They never file a return or sign an opinion for you.", "Fee increase letters, scope-change letters, late-payment reminders, and renewal letters written in minutes instead of an afternoon.", "Fill the [BRACKETS], paste into any AI chat tool, send. Drafting aids, not tax advice and not legal advice. Verify every figure against the primary source."], _PACKFOOT),
+"ai-prompts-florists": (["52 copy-paste prompts in 8 categories: Valentine's Day and Mother's Day pushes, sympathy and funeral replies, wedding consult replies, daily arrangement posts, delivery updates and customer care, subscription bouquet upsells, review responses and testimonials, and everyday shop operations.", "Holiday pre-order posts, countdown series, consult follow-ups, and proposal summaries that read personal, written in minutes instead of an evening.", "Delivery confirmations, late and damaged flower replies, renewal reminders, and win-back messages that keep subscribers close.", "Fill the [BRACKETS], paste into any AI chat tool, send. Drafting aids only, not professional advice. Verify every price, date, and delivery promise against your real stock and policies."], _PACKFOOT),
 "ai-prompts-photographers": (["52 copy-paste prompts in 6 categories: inquiry replies &amp; first contact, booking, pricing &amp; objection handling, session prep &amp; client care, albums, prints &amp; product sales, and social media &amp; portfolio marketing \u2014 plus reviews, referrals &amp; studio growth.", "First replies that answer in minutes while you are still on a shoot, and pricing replies that hold your rate without sounding defensive.", "Session-prep emails, gallery-delivery notes, and album and print offers that feel personal, not pasted.", "Fill the [BRACKETS], paste into any AI chat tool, send \u2014 your words, your style, a fraction of the desk time."], _PACKFOOT),
 "ai-prompts-property-managers": (["52 copy-paste prompts in 6 categories: listings &amp; leasing marketing, tenant screening &amp; application replies, maintenance requests &amp; vendor coordination, rent reminders &amp; late-rent communication, renewals, inspections &amp; move-in/move-out, and owner reporting &amp; review responses.", "Listing copy, showing confirmations, and application replies that keep units moving and applicants answered the same day.", "Maintenance triage messages, vendor follow-ups, and rent reminders that stay firm, documented, and professional.", "Fill the [BRACKETS], paste into any AI chat tool, send. Communication templates \u2014 not legal advice; lease and notice rules stay yours to verify."], _PACKFOOT),
 "ai-prompts-restaurants": (["52 copy-paste prompts in 6 categories: guest replies, reservations &amp; private events, menus, specials &amp; catering copy, holiday, events &amp; promotions, reviews, reputation &amp; guest recovery, and team, hiring &amp; operations communication \u2014 plus local marketing &amp; social media.", "Reservation confirmations, waitlist texts, and private-event replies handled in minutes between services.", "Menu descriptions, daily specials, and catering copy that sells the dish \u2014 plus calm, professional replies to tough reviews.", "Fill the [BRACKETS], paste into any AI chat tool, send \u2014 front-of-house polish without a marketing hire."], _PACKFOOT),
@@ -2418,17 +2901,154 @@ SHOP_BLURBS = {
 "fantasy-betting-education-kit": (["What you get: one 10-page PDF in three parts — Part 1, the in-season fantasy playbook (weekly rhythm, waiver priority & FAAB, trade worksheet, start/sit floor-vs-ceiling, bye weeks, injury stash, playoff prep, plus a worked week); Part 2, how odds actually work (American odds table, implied-probability formulas, the vig worked in the open, line movement, the parlay multiplication trap); Part 2B, three worked examples; Part 3, bankroll rules & printable worksheets, plus a plain-English glossary.", "Betting literacy with the arithmetic done in the open: at standard -110 prices both sides imply 52.4%, the vig sums to 104.8%, and the break-even line is 52.4% — the kit shows exactly why most bettors lose over time.", "Bankroll rules written before the season: separate entertainment money only, 1-unit flat betting, written stop rules, and a bet log that records every bet — no exceptions, no deleted losses.", "How it works: run Part 1 weekly with the one-page checklist; read Part 2 once, slowly, with a calculator and redo the worked examples with your own numbers; fill in the Part 3 worksheets before the season.", "For: fantasy managers who lose weeks to Sunday-morning panic, and adults who want to understand exactly how sports-betting pricing works before risking a dollar.", "Please note: EDUCATION ONLY — no picks, no tips, no predictions, no betting advice, and nothing guarantees or implies any win, profit, or fantasy result. Sports betting is 21+ and restricted by state law — know your state's law, use only licensed books where you live. Gambling help is free and confidential in the US: call or text 1-800-GAMBLER. Never bet money needed for anything else."], "PDF kit \u00b7 Personal-use license \u2014 buy once, use forever"),
 "thanksgiving-host-command-center": (["What you get: one 20-page printable PDF, US Letter — cover, Start Here guide, 4-week countdown, guest list with RSVPs & dietary tracker for about 20 guests, menu planner, potluck worksheet, turkey timeline worksheet, a filled day-of example for a 4 PM dinner, a blank day-of run sheet, grocery lists by store section, seating chart, budget tracker, one-pot & make-ahead tips, calm fixes, leftovers storage chart & meal ideas, and notes pages.", "How it works: print it once, start four weeks out with the countdown, lock the guest list then the menu — turkey size, grocery run, and budget all hang off the headcount — fill the turkey worksheet the week you buy the bird, and copy the filled example timeline onto your own run sheet.", "For: first-time Thanksgiving hosts, returning hosts tired of holding the plan in their head, potluck hosts, hosts tracking guests' dietary needs, and anyone hosting a real dinner on a real budget.", "Please note: printable PDF only, personal use — no physical product ships. Food-safety figures are general USDA-style guidance for planning; verify them against USDA / FoodSafety.gov for your bird and kitchen before relying on them. Turkey is done at a safe minimum internal temperature of 165°F, checked with a food thermometer. Worksheets, not medical, legal, or financial advice. No income claims — the budget page is about spending on dinner.", "Holiday Host Bundle: pair this planner with the Christmas Command Center ($12) — both host systems together for $19 in the bundle tile below."], "Printable PDF &middot; US Letter &middot; Personal-use license &mdash; buy once, use every year"),
 "contest-vote-campaign-kit": (["What you get: one 29-page printable PDF workbook, US Letter \u2014 cover, Start Here guide, the Contest Map of how voting rounds work (group, quarterfinals, semifinals, wild card & finals), a one-time Campaign Hub setup checklist, the 8-step Daily Vote Routine, a full 30-day content calendar, 10 fill-in post templates, 4 poster layout specs, 5 story & short-form scripts, DM scripts for warm contacts, follow-ups & thank-yous, group-share scripts & etiquette, round-by-round checklists, the Last-Day Push and Comeback playbooks, a supporter tracker, a daily standings & content log, a full Rules Compliance chapter, and a weekly review worksheet.", "How it works: read the Contest Map and Compliance chapter first, do the one-time hub setup, then run the 20\u201330 minute daily routine \u2014 each day's post comes from the calendar and templates instead of writing copy from scratch; at every round change, switch to that round's checklist, log standings daily, and run the Last-Day Playbook on closing days.", "For: entrants in online public-vote contests (model / cover contests and similar) promoting themselves, first-time entrants who do not know how rounds and wild cards work, returning entrants whose last campaign faded mid-rounds, and managers or partners running a campaign for one entrant.", "Please note: digital PDF only, personal use \u2014 no physical product ships, and the kit does not vote, post, or message for you. No outcome is guaranteed: no advancement, placement, votes, income, or prize is promised. Organic only \u2014 no bought votes, bots, vote farms, multiple accounts, or prohibited vote-exchange schemes are included, taught, or endorsed. Not legal advice: your contest's official rules win on any conflict. Not affiliated with or endorsed by Maxim or any contest organizer. Hands-on management is a separate service, not included."], "Printable PDF &middot; US Letter &middot; Personal-use license &mdash; buy once, use for every contest"),
-"gothic-sleep-scenes-calendar-2027": (["What you get: a ZIP with two print-ready PDFs, US Letter and A4, 14 pages each \u2014 cover plus 12 month pages and a back page. January Snowy Cabin, February Monastery at Night, March Wonderland Mushroom Grove, April Bayou at Night, May Harbor Dock, June Pirate Ship at Anchor, July Ghost Train at Midnight, August Sleepy Hollow, September Friendly Graveyard Ghosts, October Pumpkin Patch, November Haunted Hayride, December Christmas Fireplace. Every month page carries a Sunday-start grid with room to write, moon-phase markers (New, First Quarter, Full, Last Quarter) printed on their exact dates \u2014 including August\u2019s second New Moon on Aug 31 \u2014 and a numbered sleep-tracker strip, one moon per night.", "How it works: download the ZIP, pick US Letter or A4, print at 100% (actual size), one month per sheet \u2014 card stock hangs best. Punch two holes at the top or clip the stack to a board, swap the top sheet each month, and shade one tracker moon each night you fall asleep to that month\u2019s Sleep Scene on What We Do In Darkness (YouTube: @WhatWeDoInDarkness). Reprint any month as often as you like.", "For: Sleep Scenes viewers who want their favorite scene on the wall all month, Gothic and dark-cozy decor lovers, moon-phase followers who want the markers without an app, gift buyers in the October\u2013January calendar season (it prints at home, so it is a same-day gift), and anyone keeping a simple paper log of a calm bedtime ritual.", "Please note: printable PDFs only, personal use \u2014 no physical calendar ships and nothing arrives in the mail. Moon-phase dates are Eastern Time, cross-checked against published 2027 lunar tables; a phase landing near midnight Eastern can fall on the previous calendar day in western time zones. The sleep tracker is a personal log for your own enjoyment \u2014 it is not medical advice and makes no health or sleep-improvement claims. All artwork is original to the Sleep Scenes series \u2014 no licensed characters, no copied artwork. Personal-use license: print for yourself and your household, plus one printed copy as a gift; please do not resell or republish the calendar files.", "Gift set: pair it with the Sleep Sounds Audio Pack ($19) \u2014 calendar + sounds together make the $19 gift set; ask us and we will bundle them."], "Printable PDFs &middot; US Letter + A4 &middot; Personal-use license &mdash; print at home, hang all year"),
+"gothic-sleep-scenes-calendar-2027": (["What you get: a ZIP with two print-ready PDFs, US Letter and A4, 14 pages each \u2014 cover plus 12 month pages and a back page. January Snowy Cabin, February Monastery at Night, March Wonderland Mushroom Grove, April Bayou at Night, May Harbor Dock, June Pirate Ship at Anchor, July Ghost Train at Midnight, August Sleepy Hollow, September Friendly Graveyard Ghosts, October Pumpkin Patch, November Haunted Hayride, December Christmas Fireplace. Every month page carries a Sunday-start grid with room to write, moon-phase markers (New, First Quarter, Full, Last Quarter) printed on their exact dates \u2014 including August\u2019s second New Moon on Aug 31 \u2014 and a numbered sleep-tracker strip, one moon per night.", "How it works: download the ZIP, pick US Letter or A4, print at 100% (actual size), one month per sheet \u2014 card stock hangs best. Punch two holes at the top or clip the stack to a board, swap the top sheet each month, and shade one tracker moon each night you fall asleep to that month\u2019s Sleep Scene on What We Do In Darkness (YouTube: @WhatWeDoInDarkness). Reprint any month as often as you like.", "For: Sleep Scenes viewers who want their favorite scene on the wall all month, Gothic and dark-cozy decor lovers, moon-phase followers who want the markers without an app, gift buyers in the October\u2013January calendar season (it prints at home, so it is a same-day gift), and anyone keeping a simple paper log of a calm bedtime ritual.", "Please note: printable PDFs only, personal use \u2014 no physical calendar ships and nothing arrives in the mail. Moon-phase dates are Eastern Time, cross-checked against published 2027 lunar tables; a phase landing near midnight Eastern can fall on the previous calendar day in western time zones. The sleep tracker is a personal log for your own enjoyment \u2014 it is not medical advice and makes no health or sleep-improvement claims. All artwork is original to the Sleep Scenes series \u2014 no licensed characters, no copied artwork. Personal-use license: print for yourself and your household, plus one printed copy as a gift; please do not resell or republish the calendar files.", "Gift set: pair it with the Sleep Sounds Audio Pack ($9.99) \u2014 calendar + sounds together make the $18.99 gift set; ask us and we will bundle them."], "Printable PDFs &middot; US Letter + A4 &middot; Personal-use license &mdash; print at home, hang all year"),
 "gothic-halloween-coloring-book": (["What you get: one print-ready PDF, 31 pages at 8.5x11 US Letter, 300 DPI \u2014 a title page plus 30 original gothic Halloween coloring pages: haunted house, gothic castle, graveyard gate, jack-o'-lantern trio, black cat on a pumpkin, potion shelf, bubbling cauldron, spider web, spell book, moon mandala, raven, owl in a haunted tree, and more. 18 original scenes; scenes that repeat appear as mirrored variations, so no two pages print identically in orientation.", "How it works: download the PDF after checkout, print any page at home or at a copy shop on standard US Letter paper at actual size, and color with markers, gel pens, colored pencils, or crayons \u2014 for markers, put a spare sheet behind the page. Reprint favorites any time; your purchase includes personal reprints of every page.", "For: adults and teens who love gothic and Halloween art and relaxing coloring, parents and teachers who want clean gore-free Halloween pages for kids and classrooms, and Halloween party hosts who want a cheap zero-prep activity table.", "Please note: digital PDF only, personal use \u2014 no physical book ships. Print for yourself, your family, your classroom, or your party; do not resell, share, or upload the digital file or sell prints of the pages. All artwork is original programmatic line art in a bold, simple style \u2014 see the preview pages before buying if you prefer highly intricate art. Spooky-but-friendly: gothic atmosphere without gore."], "Printable PDF &middot; US Letter &middot; 300 DPI &middot; Personal-use license &mdash; buy once, color every Halloween"),
 "bakery-recipe-cost-calculator": (["What you get: one Excel workbook (.xlsx) with 5 tabs and live formulas throughout \u2014 Start Here plain-English instructions, a Recipe Calculator with 24 ingredient rows that costs a batch exactly (ingredients, labor, overhead and packaging) down to cost per unit plus a suggested price at your target cost % and a price rounded to the nearest $0.25, an Ingredient Library pre-loaded with 20 common baking staples that reprices every recipe when you update a grocery price, a Price List with 20 product rows whose first row is linked live to the Recipe Calculator, and a 200-row Sales Log that pulls price and cost from the Price List and totals revenue, cost and profit automatically.", "How it works: download the .xlsx, open it in Microsoft Excel or upload it to Google Sheets, explore the pre-loaded vanilla cupcake sample first (about $0.97 per cupcake fully loaded at the sample prices), then update the Library to the prices you actually pay, cost your own recipes, set your prices, and log sales as they happen. Yellow cells are the only ones you type in \u2014 tan cells are formulas and update themselves. No macros, nothing to install.", "For: home bakers and cottage-food sellers pricing for farmers markets, online orders and word-of-mouth sales, new bakery side-hustles that have been pricing by gut feeling or by copying competitors, and bakers who know their recipes are good but do not know which ones actually make money.", "Please note: digital download only \u2014 no physical product ships, and the file is a spreadsheet costing tool, not a cookbook (sample recipes are costing examples). Library prices are typical US grocery examples \u2014 replace them with your own store prices for exact results, and enter recipe quantities in the same unit the Library uses (grams, ml, or each). This tool does the math only: it is not legal, tax, or financial advice, and no income is promised. Cottage-food and home-bakery rules vary by state and city \u2014 check your local law, labeling, and permit requirements before selling."], "Excel workbook \u00b7 Works in Excel & Google Sheets \u00b7 No macros, nothing to install"),
 "voter-readiness-kit": (["What you get: one 9-page printable PDF workbook that walks any voter from not sure if they are registered to a written, ready voting plan in about an hour.", "Step 1 is a registration check worksheet: verify status, address, and polling place against the official record. Arkansas timing is stated honestly: the Oct 5, 2026 registration deadline for the Nov 3 general election has passed, and the live hook is the Dec 1, 2026 runoff, registration deadline Nov 2, 2026.", "The voting plan page carries the verified Arkansas dates: early voting Oct 19 to Nov 2, 2026, Election Day Nov 3 (polls 7:30 a.m. to 7:30 p.m.), absentee request deadlines Oct 27 by mail or electronic delivery and Oct 30 in person.", "Then a sample ballot research worksheet you reuse for every race, an absentee tracker, an ID and polling place checklist with a problems at the polls playbook, and blank any state worksheets so the kit works anywhere in the U.S.", "Please note: nonpartisan, start to finish. No candidate, party, or position is promoted anywhere in the kit. It is a planning tool, not legal advice, and every date and rule must be verified against your county clerk, county election office, or secretary of state before you rely on it."], "Free PDF workbook &middot; Personal use license &middot; Share it freely"),
 "reseller-phone-flip-profit-tracker": (["What you get: one .xlsx workbook with 7 tabs \u2014 Start Here setup guide, Dashboard, Settings with editable platform fees, Catalog (100 SKU rows), Sales Log (500 rows), automatic Inventory with reorder flags, and Expenses (200 rows).", "Log a sale in seconds: pick the SKU and platform from dropdowns \u2014 item name, fee %, fee $, and unit cost fill themselves in, and Net Profit is calculated for you.", "Dashboard shows gross sales, fees paid, COGS, gross profit, expenses, TRUE NET PROFIT, inventory value at cost, and a profit-by-platform table (eBay, Marketplace, Etsy, Mercari, Whatnot, Local/Cash).", "Pre-loaded with a sample phone-flip business (12 SKUs, 10 sales, 3 expenses) so you see exactly how it connects before clearing it for your own numbers.", "For: phone flippers and multi-platform resellers who need profit AFTER fees, shipping, and parts \u2014 not just sale prices.", "Please note: spreadsheet only \u2014 it does not connect to platforms or import sales; fee defaults are labeled examples to set to your real rates. For business organization \u2014 not tax, accounting, or financial advice."], "Excel workbook \u00b7 Works in Excel & Google Sheets \u00b7 No macros, nothing to install"),
 "ai-memory-sync-kit": (["Every AI you use should already know you. One memory vault in your own cloud \u2014 a context capsule boots any new AI in about 60 seconds, and a two-minute update ritual keeps it current.", "Inside: the 00-START-HERE quick-start guide, plus MEMORY, CAPSULE, CATALOG, VERBATIM-MASTER, and CONVERSATION-LOG templates.", "BOOT-PROMPT and UPDATE-PROMPT: the exact prompts to paste at the start and end of every chat.", "Worked examples are included, so you see the finished state before you write a word. Your files live in your cloud, in plain text you own \u2014 no account, no subscription, nothing to cancel."], "Quick-start PDF + templates, delivered as a ZIP \u00b7 Works with any AI chat"),
+"one-pot-winter-soups-cookbook": (["10 original winter soups, one per page, with ingredients, numbered steps, and the full estimated cost per pot and per bowl on every page.", "A master shopping list for all ten soups, split into a pantry column you buy once and a fresh column per pot.", "Slow cooker tips and a collected soup safety page, including cooking chicken to 165 degrees F and cooling leftovers within two hours.", "15 pages, US Letter, made to print. Every cost is labeled an estimate, based on typical US store brand and dollar store prices in late 2026."], "Printable cookbook PDF \u00b7 US Letter \u00b7 Personal-use license &mdash; buy once, use forever"),
 }
+
+# ----- Plain-language shop synopses (Addition 3) -----
+# One short, jargon-free synopsis per shop product: what it is, what it does
+# for the buyer, and who it is for. Every line is sourced from the product's
+# own SHOP_BLURBS entry, its book description, or its existing card note.
+# No new claims, features, or prices.
+SHOP_SYN = {
+"phone-flip-playbook": "A step by step book that shows you how to buy cheap used phones, fix them up, and sell them for a profit. It starts with phones that cost $0 to $40, so it is made for beginners with very little money to start.",
+"ai-coding-agents-2026": "A plain guide to the new AI tools that write computer programs for you. It shows people who have never coded how to tell the AI what to build and get working apps and websites out of it.",
+"embracing-the-unknown": "A book about getting through the hard turns in life, like losing a job or watching a dream fall apart, and finding your footing again. For anyone whose life stopped following the plan.",
+"digital-product-empire": "A plain language playbook for making things to sell online, like spreadsheets, planners, and guides, and selling them again and again. For beginners who want a first product of their own.",
+"faceless-fortune": "A book about building a video and media business online without ever showing your face on camera. For people who want to earn from content but stay private.",
+"fiverr-fast-start": "A starter guide to selling small services on Fiverr, the website where freelancers find paying customers. Made for total beginners with no experience and no money to spend.",
+"free-money-handbook": "A guide to money that may already be owed to you, sitting in government databases, settlement funds, and benefit programs, and how to claim it. For anyone who wants to check what they are missing.",
+"instant-ramen-chef": "A cookbook that turns a fifty-cent pack of instant ramen into meals that taste like a twelve-dollar bowl from a real ramen shop. For anyone cooking on a tight budget who is tired of plain noodles.",
+"laugh-attack": "A joke book with 500 brand-new one-liners in fifteen chapters, sorted by topic so you can find a laugh fast. For anyone who needs a grin, or a good line to steal for the room.",
+"marketplace-millions": "A beginner guide to selling on Facebook Marketplace, the free selling page inside Facebook. It shows you what to sell and how to list it, with no listing fees. For anyone starting a first side income.",
+"mojo-programming": "A beginner book about Mojo, a new computer language built for the age of artificial intelligence. It explains in plain words what Mojo is and why it matters. For curious readers and new programmers.",
+"phone-repair-mastery": "A do it yourself book that shows you how to fix your own phone instead of paying a repair shop $150 or more. For anyone with a broken screen or a tired battery and a little patience.",
+"side-hustle-stack": "A book of thirty honest ways to earn extra money with just a phone: no car, no laptop, and no startup money needed. For anyone who needs income ideas that start from zero.",
+"solid-state-ev-guide": "A buyer guide to the new solid-state batteries coming to electric cars, and what they change about range, charging, and price. For anyone thinking about buying an electric car in the next two years.",
+"street-survival-guide": "A practical guide to surviving on the street when life falls apart fast: where to sleep, eat, and stay safe, from hard-won experience. For anyone facing homelessness or helping someone who is.",
+"zero-dollar-startup": "A book that shows you how to start a real business with literally zero dollars: no savings, no credit, no investors. For anyone with an idea and an empty wallet.",
+"dad-jokes": "A big book of clean dad jokes, the groan-worthy kind, sorted so you can always find one fast. For dads, grandpas, teachers, and anyone who loves a terrible pun.",
+"ai-career-profiles": "A free beginner course on Udemy, the big course website. It shows you how to fix up your LinkedIn page, your Indeed profile, and your resume so employers can find you and take you seriously. It has 9 short lessons, simple quizzes, and a certificate at the end. For anyone looking for a job or a better one.",
+"ai-like-a-pro": "A full course that teaches you how to use AI chat tools well, instead of treating them like a search box. It has 51 pages in 7 parts, with practice as you go, quizzes, a final exam, and a printable certificate. For anyone who wants AI to actually help with work, business, or content.",
+"ai-for-realtors": "A course on Udemy that shows real estate agents how to let AI handle the busywork: writing listings, answering leads, and following up with buyers and sellers. It has 16 lessons, ready-made templates, coverage of the fair housing rules, and a certificate at the end. For realtors who want their evenings back.",
+"bartend-like-a-pro": "A beginner bartending course that starts from absolute zero. It teaches you 12 classic cocktails made the correct way, with practice drills, a knowledge test, and a certificate. For new bartenders and home hosts who want to mix drinks with confidence.",
+"ai-prompts-master-bundle": "Every prompt pack we sell, in one download: 23 packs with 1,181 ready-made instructions for free AI chat apps. Each one turns a blank page into finished writing for a trade or a task, from lawyers to restaurants to video scripts. For anyone who wants the whole shelf instead of one pack at a time.",
+"gumroad-short-form-video": "54 ready-made instructions for free AI chat apps that write the words for your short videos: hooks that grab attention, scripts, captions, and posting calendars. For people making Reels, TikTok, and YouTube Shorts who run out of ideas.",
+"gumroad-local-business": "54 ready-made instructions for free AI chat apps that write everyday marketing for a local business: Google posts, social media posts, replies to reviews, and customer emails. For shop owners and tradespeople who do their own marketing.",
+"gumroad-youtubers-podcasters": "54 ready-made instructions for free AI chat apps that help you plan and write your shows: video titles, scripts, show notes, and clip plans. For YouTubers and podcasters who want to grow honestly, without clickbait tricks.",
+"gumroad-hanna-press-library": "Every Hanna Press book in one download. All 17 titles in EPUB format, ready for any reader app on your phone, tablet, or computer. Bought singly they run $50.83. The full library is $29.",
+"gumroad-hobo-recipes": "11 Depression era recipes from our own Simple Survival episodes, printed one per page with the camp safety notes: Water Pie, Wacky Cake, Mock Apple Pie, Hobo Bread, and more. For anyone who cooks cheap, cooks simple, or cooks over a fire.",
+"one-pot-winter-soups-cookbook": "10 cheap winter soups from our own One Pot Broke Kitchen, printed one per page with the full estimated cost on every page, plus a master shopping list and slow cooker tips. For anyone who cooks cheap, cooks simple, or cooks with one burner.",
+"gumroad-faceless-launch-kit": "The printable starter kit for a channel that never shows your face. Pick your niche with the scoring worksheet, follow the 30 day calendar, write with the four script templates, and design thumbnails from the prompt pack.",
+"ai-prompts-lawyers": "52 ready-made instructions for free AI chat apps, written for lawyers. They draft client emails, first replies to new clients, document summaries, and marketing posts in under a minute. For solo attorneys and small firms that handle their own paperwork.",
+"ai-prompts-dentists": "52 ready-made instructions for free AI chat apps, written for dental offices. They write patient emails, appointment reminders, recall texts, and replies to reviews. For dentists and front desk teams who want their week back.",
+"ai-prompts-mortgage-brokers": "52 ready-made instructions for free AI chat apps, written for mortgage brokers. They write borrower emails, follow-ups, and plain-English explanations of loans and rates. For brokers who would rather close loans than type.",
+"ai-prompts-real-estate": "53 ready-made instructions for free AI chat apps, written for real estate agents. They write listing descriptions that sell the life, not just the square footage, plus buyer and seller emails and scripts. For agents who write their own listings.",
+"ai-prompts-teachers": "48 ready-made instructions for free AI chat apps, written for teachers. They draft lesson plans, quizzes, rubrics, and parent emails, the paperwork that eats your evenings. For teachers who want their nights back.",
+"ai-prompts-fitness-coaches": "48 ready-made instructions for free AI chat apps, written for fitness coaches. They draft training programs, nutrition guidance, client check-ins, and social posts. For coaches who would rather coach than type.",
+"ai-prompts-freelancers": "45 ready-made instructions for free AI chat apps, written for freelancers. They write proposals that win work, pricing scripts, client emails, and your own marketing. For one-person businesses that do everything themselves.",
+"ai-prompts-etsy-sellers": "53 ready-made instructions for free AI chat apps, written for Etsy sellers. They write listing titles people search for, product descriptions that sell, shop policies, and replies to customers. For handmade and vintage sellers.",
+"ai-prompts-hr-managers": "52 ready-made instructions for free AI chat apps, written for hiring and HR work. They draft job posts, interview questions, offer letters, and review wording in seconds. For HR managers and small business owners who hire.",
+"ai-prompts-accountants-bookkeepers": "52 ready-made instructions for free AI chat apps, written for accountants and bookkeepers. They draft month-end close checklists, bank rec narratives, client emails, fee letters, and tax memo drafts. For accountants and bookkeepers who want their evenings back.",
+"ai-prompts-florists": "52 ready-made instructions for free AI chat apps, written for florists. They write Valentine's Day and Mother's Day posts, wedding consult replies, sympathy replies, and daily shop posts in minutes. For florists and flower shop owners who write everything themselves.",
+"ai-prompts-photographers": "52 ready-made instructions for free AI chat apps, written for photographers. They write fast first replies to inquiries, pricing answers that hold your rate, and session prep emails. For photographers who are still on a shoot when clients write.",
+"ai-prompts-property-managers": "52 ready-made instructions for free AI chat apps, written for property managers. They write listing ads, tenant replies, maintenance messages, and rent reminders that stay firm and polite. For managers answering the same questions every day.",
+"ai-prompts-restaurants": "52 ready-made instructions for free AI chat apps, written for restaurants. They write reservation replies, menu descriptions, specials, catering copy, and calm answers to tough reviews. For owners and managers between services.",
+"ai-prompts-wedding-planners": "52 ready-made instructions for free AI chat apps, written for wedding planners. They write booking replies, vendor coordination messages, and timelines that keep couples calm. For planners juggling many weddings at once.",
+"ai-prompts-plumbers-hvac": "52 ready-made instructions for free AI chat apps, written for plumbers and heating and cooling pros. They write booking texts, estimate follow-ups, invoices, and service explanations customers actually understand. For small shops that answer their own phones.",
+"ai-prompts-small-business": "50 ready-made instructions for free AI chat apps, built for one-person and tiny-team businesses. They write social posts, product descriptions, customer emails, and review responses. For owners with no marketing department and no agency budget.",
+"ai-prompts-insurance-agents": "52 ready-made instructions for free AI chat apps, written for insurance agents. They write first replies to new leads, quote explanations in plain English, renewal reminders, and referral asks. For agents who want to answer leads in minutes, not days.",
+"ai-prompts-car-dealers": "52 ready-made instructions for free AI chat apps, written for car dealers. They write fast replies to leads, vehicle listings, service reminders, and review responses. For sales and service teams that live on follow-up.",
+"ai-prompts-short-term-rental-hosts": "50 ready-made instructions for free AI chat apps, written for Airbnb and Vrbo hosts. They write listings, guest messages, and the hard replies, like late-night check-ins and noise reminders, calmly and clearly. For hosts with 1 to 20 properties.",
+"ai-prompts-traders-crypto": "50 ready-made instructions for free AI chat apps that help you keep clean trading records: trade journals, risk worksheets, and scam red-flag checklists. It is teaching material only, never financial advice. For beginners learning how markets work and paper traders practicing with fake money.",
+"ai-prompts-local-candidates": "50 ready-made instructions for free AI chat apps, written for people running for local office. They draft stump speeches, door-knocking scripts, social posts, and get-out-the-vote plans, with the compliance rules up front. For first-time candidates running without paid staff.",
+"ai-prompts-holiday-local-business": "50 ready-made holiday marketing instructions for free AI chat apps, plus a week-by-week posting calendar from mid-November to New Year. They write gift card offers, holiday hours posts, and Black Friday announcements using your real details. For local shops, salons, restaurants, and crews doing their own marketing.",
+"ai-unlocked-power-prompts": "60 ready-made templates for free AI chat apps that show you how to ask AI for help the way you would brief a good employee, so the answers come back useful instead of vague. For anyone who uses AI for work, content, or business and wants better results.",
+"ai-memory-sync-kit": "A kit that gives every AI chat app you use the same memory of you, kept in files you own in your own cloud storage. A quick-start guide and ready templates mean a brand new AI knows your background in about 60 seconds. For anyone tired of re-explaining themselves to every new chat.",
+"ibuddy-talk-it-out": "A talk-it-out pack: 60 plainspoken prompts you paste into any AI chat and talk through like a trusted friend who has time, plus a 30-day pocket journal that works on paper too. It is a journaling tool, not therapy. For anyone carrying a loud day around in their head.",
+"ishrinku-say-it-here-first": "A venting pack: 40 prompts for saying the hard thing here first, including the text you almost sent, plus a printable journal for letters you may never send. Each one ends with a calmer second draft. It is a journaling tool, not therapy. For anyone who needs to get it out safely.",
+"repair-shop-in-a-box": "The complete paperwork system for a small phone repair shop: 14 printable pages with intake forms, a 3-minute diagnostic checklist, estimate worksheets, price menus, receipts, and ready text scripts for customers. For anyone running or starting a phone repair side business.",
+"website-template-pack": "Six complete websites, each in a single file you can edit in Notepad and put online free in about 10 minutes: a link page, an author page, a restaurant page, a salon page, a handyman page, and a coach page. For creators and small businesses that need a site without monthly fees.",
+"christmas-command-center": "A 12-page printable planner that runs your whole December, from the first budget sketch to the last January return: gift lists, card lists, meal plans, grocery lists, and a returns tracker. For anyone who wants a calm, organized Christmas.",
+"advent-devotional-2027-tracker": "Two printable books in one download: a 25-day Advent devotional with a King James scripture passage, a reflection, and a prayer for every day of December, and a Bible-in-a-year reading tracker for all of 2027 with a checkbox for every day. For anyone who wants a simple daily rhythm with scripture.",
+"bible-verse-coloring-book": "A printable coloring book with 25 original faith pictures, each paired with a beloved King James verse to color around. Print at home and color with markers, gel pens, or pencils. For adults, kids, family time, and church groups.",
+"cozy-christmas-coloring-book": "A printable coloring book with 25 cozy Christmas scenes: decorated trees, a snowman, a gingerbread house, stockings, and hot cocoa, with five pages carrying a King James Christmas verse. For relaxing family coloring nights and quiet December evenings.",
+"themed-crosswords": "A printable book of 12 original crossword puzzles on fun themes like money, food, animals, travel, and movies, with full answer keys in the back. For road trips, rainy days, and puzzle lovers.",
+"mandala-dreams-coloring": "A printable coloring book with 25 one-of-a-kind mandala designs, from simple and soothing to richly detailed. Made for stress relief, focus, and quiet creative time. For adults, teens, and patient kids.",
+"halloween-wallpaper-mega-bundle": "Two complete Halloween phone themes in one bundle: Cute Ghosts and Halloween Nights. You get 8 wallpapers for Android and iPhone, 24 matching app icons, and 2 animated video wallpapers, with setup instructions included. For anyone who dresses their phone up for October.",
+"vision-board-resolution-2027": "A complete 2027 goal planner in one 15-page printable file: a vision board, your top 3 goals, monthly milestone maps, a habit tracker, and a money goals page. For anyone who wants the year planned on paper, where they can see it.",
+"broke-to-budget-planner": "A printable budget workbook for people starting from zero: 52 weekly budget pages, monthly reviews, debt payoff trackers, and savings goals. No shame and no hype, just a system that respects reality. For anyone taking control of their money.",
+"debt-payoff-planner": "A spreadsheet that builds your debt payoff plan for you. Type in your debts once and it shows two plans side by side, snowball and avalanche, with your exact debt-free date under each. Works in Excel and Google Sheets. For anyone paying off cards and loans.",
+"emergency-fund-savings-tracker": "A savings spreadsheet that tracks up to 20 goals at once: name the goal, set the target, log what you put in, and it shows how full each goal is and when you will finish. Works in Excel and Google Sheets. For anyone building an emergency fund or saving for something big.",
+"reseller-phone-flip-profit-tracker": "A spreadsheet for people who resell phones and other finds. It logs your sales and stock and works out your real profit after fees, shipping, and parts, so you know what you actually made. Works in Excel and Google Sheets. For phone flippers and multi-platform resellers.",
+"fantasy-betting-education-kit": "A teaching kit that explains how sports betting really works, with the math done in the open, plus a weekly playbook for fantasy football managers. Education only: no picks, no tips, and nothing that promises a win. For adults who want to understand the odds before risking a dollar.",
+"voter-readiness-kit": "A free 9-page printable workbook that walks any voter from unsure if they are registered to a written, ready voting plan in about an hour: check your registration, research your ballot, and make your plan. Nonpartisan from start to finish. For any voter in the US.",
+"thanksgiving-host-command-center": "A 20-page printable planner for hosting Thanksgiving: a 4-week countdown, a guest and dietary tracker, menu and potluck worksheets, a turkey timeline, grocery lists, and a day-of run sheet. For first-time hosts and anyone tired of holding the whole plan in their head.",
+"contest-vote-campaign-kit": "A 29-page printable workbook for people in online voting contests, like model and cover contests. It maps how the rounds work and gives you a daily routine, a 30-day content calendar, post templates, and scripts for asking supporters. It does not promise any placement or prize. For entrants promoting themselves.",
+"gothic-sleep-scenes-calendar-2027": "A printable 2027 wall calendar with 12 original Sleep Scenes, one for each month, plus moon phases marked on their exact dates and a nightly sleep tracker strip. You get print-ready files for US Letter and A4. For Sleep Scenes viewers and anyone who loves dark, cozy decor.",
+"gothic-halloween-coloring-book": "A printable coloring book with 30 original gothic Halloween pages: a haunted house, a gothic castle, a graveyard gate, pumpkins, and potion shelves. Spooky but friendly, with no gore. For adults, teens, classrooms, and Halloween parties.",
+"bakery-recipe-cost-calculator": "A spreadsheet that tells you what each of your recipes really costs to make, counting ingredients, labor, and packaging, and suggests a fair price. Works in Excel and Google Sheets, with a price list and sales log built in. For home bakers and cottage-food sellers pricing by guesswork today.",
+"survival-72-hour-binder": "A 35-page printable emergency binder from the Simple Survival channel. Print it once, fill it in with a pen, and your household plan still works when the power and phones do not: kit checklists, go bags, contacts, a pet plan, and outage steps. For any household that wants to be ready.",
+"stargazing-log-book": "A 115-page log book for nights under the stars, in printable and fillable versions. Every session gets a full page for what you saw, your equipment, the weather, and a sky sketch grid, plus a plain guide to getting more from every session. For new telescope owners and backyard astronomers.",
+"survival-72-hour-binder-group-license": "The group version of the 72-Hour Ready Binder: one purchase covers up to 10 households, and every household gets the full 35-page binder, plus a leader sheet for whoever runs the group. For churches, workplace crews, neighborhood groups, and extended families getting ready together.",
+"holiday-host-bundle": "Both holiday host planners in one bundle: the 20-page Thanksgiving Host Command Center and the 12-page Christmas Command Center together. For anyone hosting both holidays who wants one calm system for guests, menus, budgets, and the day itself.",
+"great-depression-christmas-cookbook": "A cookbook that builds a full Christmas dinner for a family of four from the One-Pot Broke Kitchen recipes, with every cost shown as an honest estimate. It is a 23-page printable file. For anyone who wants a real holiday dinner on a very small budget.",
+"broke-to-budget-2027-money-planner": "A dated money planner for the whole year of 2027: 89 pages with 12 monthly calendars, 53 weekly money pages, a debt snowball tracker, and a 52-week savings challenge. For anyone who wants their money planned week by week on paper.",
+"sleep-sounds-audio-pack": "Five one-hour recordings of steady background noise (white, brown, pink, blue, and violet) that mask the sounds around you so you can sleep or focus. They are plain audio files that play on any phone or computer. For light sleepers and anyone who needs quiet they can carry.",
+"phone-theme-full": "A full makeover for your phone: 26 complete themes with 312 matching app icons, wallpapers for phone and desktop, and step-by-step install guides for iPhone, Android, and Samsung. All original art. For anyone who wants their phone to feel like theirs.",
+"phone-theme-fall-mini": "The three fall themes from our full theme system: Halloween Nights, Cute Ghosts, and Fall Gnomes, with 36 icons, wallpapers, and all three install guides. For anyone who wants an autumn phone without buying the whole system.",
+"christmas-glow-wallpaper-pack": "A glowing Christmas theme for your phone: holiday wallpapers for Android and iPhone plus 12 matching app icons. For anyone who wants their home screen to feel like the holidays.",
+"gothmas-wallpaper-bundle": "12 gothic Christmas wallpapers for Android and iPhone: a black tree, a blood moon, and antique gold. For anyone whose Christmas runs dark and elegant.",
+"cozy-christmas-morning-wallpaper-pack": "A warm Christmas morning theme for your phone: wallpapers, matching icons, and an animated video wallpaper. For anyone who wants a cozy holiday home screen.",
+"ringtone-notification-pack": "10 original ringtones and notification sounds with a money and hustle theme, in MP3 and WAV, royalty-free for your own phone. Works on Android and iPhone. For anyone tired of the default sounds.",
+"hustle-money-sticker-pack": "12 motivational digital stickers with transparent backgrounds, ready to drop into planners, journals, and chats. For anyone who likes a little hustle on their pages.",
+"printable-wall-art-quotes": "50 original home-office affirmation prints, sized 8x10 and ready to frame. Print the ones that speak to you and swap them whenever you need a new push. For desks, offices, and studio walls.",
+"ats-resume-template-pack": "Four editable resume templates built to pass the computer screening most companies use first, in Word and PDF, plus our interview tips guide. For job seekers who want a resume that actually gets read by a person.",
+"smart-players-playbook": "A 30-page guide that teaches three classic games in one: chess openings, poker math, and blackjack basic strategy. For players who want to understand the games instead of guessing.",
+"content-posting-planner": "A 90-day posting system in a spreadsheet: an idea bank, a calendar that dates itself, and a log to track what worked. For creators and small businesses posting on social media without a plan today.",
+"gig-mileage-expense-tracker": "A spreadsheet log for gig drivers and delivery workers: track your miles and expenses per app, with an estimator for your tax deduction. For anyone who drives or delivers for apps and dreads tax time.",
+"invoice-client-tracker": "A spreadsheet invoicing system for freelancers: track up to 50 clients and 200 invoices, with a dashboard that shows who owes you at a glance. For one-person businesses that bill by hand today.",
+"savings-goal-tracker": "A savings planner spreadsheet for up to 20 goals, with a contribution log and a live dashboard that shows your progress toward each one. For anyone saving for several things at once.",
+"subscription-audit-tracker": "A spreadsheet that hunts down every subscription you are paying for, so you can see what each one costs you and decide what to cut. For anyone who suspects money is leaking out in small monthly charges.",
+"badass-motivational-sticker-pack": "25 original die-cut style stickers with transparent backgrounds, print-ready for Cricut and Silhouette cutting machines. For planners, laptops, water bottles, and anywhere that needs a push.",
+"geometric-nature-stencil-pack": "20 original stencil designs mixing geometric shapes and nature, in SVG and PNG files, cut-ready for Cricut, Silhouette, and laser cutters. For crafters, makers, and DIY decor.",
+}
+_NOTE_KEYS = {
+"&#127911; Sleep Sounds Audio Pack": "sleep-sounds-audio-pack",
+"&#128241; Phone Theme System Pack \u2014 Full (26 Themes)": "phone-theme-full",
+"&#127875; Phone Theme System Pack \u2014 Fall Mini (3 Themes)": "phone-theme-fall-mini",
+"&#128241; Christmas Glow Wallpaper Pack": "christmas-glow-wallpaper-pack",
+"&#127875; Gothmas Wallpaper Bundle": "gothmas-wallpaper-bundle",
+"&#127876; Cozy Christmas Morning Wallpaper Pack": "cozy-christmas-morning-wallpaper-pack",
+"&#128266; Ringtone &amp; Notification Pack": "ringtone-notification-pack",
+"&#128176; Hustle &amp; Money Sticker Pack": "hustle-money-sticker-pack",
+"&#127912; Printable Wall Art Quotes": "printable-wall-art-quotes",
+"&#128196; ATS Resume Template Pack": "ats-resume-template-pack",
+"&#9823;&#65038; The Smart Player's Playbook": "smart-players-playbook",
+"&#128197; Content Posting Planner": "content-posting-planner",
+"&#128663; Gig Mileage &amp; Expense Tracker": "gig-mileage-expense-tracker",
+"&#129534; Invoice &amp; Client Tracker": "invoice-client-tracker",
+"&#127919; Savings Goal Tracker": "savings-goal-tracker",
+"&#128270; Subscription Audit Tracker": "subscription-audit-tracker",
+"&#128293; Badass Motivational Sticker Pack": "badass-motivational-sticker-pack",
+"&#127807; Modern Geometric Nature Stencil Pack": "geometric-nature-stencil-pack",
+}
+def _psyn(slug):
+    if slug in SHOP_SYN:
+        return SHOP_SYN[slug]
+    return _shop_blurb(slug) or _book_blurb(slug)
+
 def shop_pv(slug):
     return pv_link(slug)
 
-shop2 = '''<a class="card hero" href="#direct">
+shop2 = BKROW_STYLE + '''<div id="bf-banner" style="display:none;margin:0 0 14px;border:2px solid #ffd95e;background:#1a2a1e;border-radius:12px;padding:14px 16px;text-align:center"><div style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.3rem;letter-spacing:.06em">BLACK FRIDAY SALE, NOV 23 TO 30</div><div style="color:#e8f0e9;margin-top:6px;line-height:1.5">30% off single items, courses included, with code <b style="color:#ffd95e">BLACKFRIDAY30</b>. Master Bundle <b style="color:#ffd95e">$34.99</b> this week only, was $49. Shop direct here or on <a href="https://whop.com/irish007/products" style="color:#ffd95e">Whop</a>.</div></div>
+<div id="thanks-banner" style="display:none;margin:0 0 14px;border:2px solid #ffd95e;background:#1a2a1e;border-radius:12px;padding:14px 16px;text-align:center"><div style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.3rem;letter-spacing:.06em">THANKSGIVING SALE, THROUGH NOV 22</div><div style="color:#e8f0e9;margin-top:6px;line-height:1.5">20% off single items with code <b style="color:#ffd95e">THANKS20</b>. Bundles excluded. Enter it at checkout on <a href="https://irish007.gumroad.com" style="color:#ffd95e">Gumroad</a>, <a href="https://whop.com/irish007/products" style="color:#ffd95e">Whop</a>, or <a href="https://payhip.com/irish007" style="color:#ffd95e">Payhip</a>, or put it in your payment note when you buy direct here.</div></div>
+<a class="card hero" href="#direct">
 <div class="t">BUY DIRECT = WE KEEP 100%</div>
 <div class="s">Every marketplace takes a cut &mdash; Amazon up to 70%. Buy straight from us and the price is the same, but Irish keeps it all. Here's how:</div>
 <div class="s" style="margin-top:8px"><b style="color:#ffd95e">1.</b> Send payment on <b>Cash App: $Irish0007</b>, <b>Zelle: chris007hanna@gmail.com</b>, <b>Chime: $Irish007</b>, or <b>PayPal: chris007hanna@gmail.com</b><br>
@@ -2443,30 +3063,37 @@ shop2 = '''<a class="card hero" href="#direct">
 <div style="margin-top:14px;border:1px solid rgba(255,217,94,.35);background:rgba(255,217,94,.06);border-radius:12px;padding:10px 12px;color:#cfe3d2;font-size:.9rem;line-height:1.55;text-align:left"><b style="color:#ffd95e">GOT A CODE FROM ONE OF OUR ADS?</b> On Gumroad, Whop, or Payhip, enter it at checkout. Paying direct here? Put the code in your payment note and pay the discounted price &mdash; we honor every code we publish. (Codes don't stack and don't apply to bundles, which are already priced down.)</div>
 </a>
 <div class="sec" id="direct">Direct — eBooks (EPUB, yours forever)</div>
-<div class="grid">'''
+<div class="bkrows">'''
 for n, p in [("The Phone Flip Playbook","$2.99"),("AI Coding Agents 2026","$3.99"),("Embracing the Unknown","$2.99"),("Digital Product Empire","$4.99"),("Faceless Fortune","$2.99"),("Fiverr Fast Start","$2.99"),("Free Money Handbook","$2.99"),("Instant Ramen Chef","$2.99"),("Laugh Attack","$2.99"),("Marketplace Millions","$2.99"),("Mojo 1.0","$3.99"),("Phone Repair Mastery","$2.99"),("Side Hustle Stack","$2.99"),("Solid-State EV Buyer's Guide","$3.99"),("Surviving on the Street","$2.99"),("The $0 Startup","$2.99"),("Dad Jokes","$2.99")]:
-    shop2 += prow("&#128218; " + n, p, "EPUB ebook — read anywhere", pv_link(BOOK_SLUG[n]), href=pv_href(BOOK_SLUG[n]))
-shop2 += '</div><div class="sec">Direct — AI prompt packs</div><div class="grid">'
-shop2 += prow("&#128293; AI PROMPTS MASTER BUNDLE — ALL 20 PACKS", "$49", "20 packs in one bundle. 1,019 prompts, $380 value bought separately. Buy direct: pay, put 'Master Bundle' + your email in the note, we email the files same day", shop_pv("ai-prompts-master-bundle"), href=pv_href("ai-prompts-master-bundle"))
+    shop2 += prow("&#128218; " + n, p, "EPUB ebook — read anywhere", pv_link(BOOK_SLUG[n]), href=pv_href(BOOK_SLUG[n]), blurb=_psyn(BOOK_SLUG[n]))
+shop2 += '</div><div class="sec">Direct — AI prompt packs</div><div class="bkrows">'
+shop2 += prow("&#128293; AI PROMPTS MASTER BUNDLE — ALL 23 PACKS", "$49", "23 packs in one bundle. 1,181 prompts, $437 value bought separately. The three newest packs included. Buy direct: pay, put 'Master Bundle' + your email in the note, we email the files same day", shop_pv("ai-prompts-master-bundle"), href=pv_href("ai-prompts-master-bundle"), blurb=_psyn("ai-prompts-master-bundle"))
+shop2 += prow("&#129302; 54 AI Prompts for Short-Form Video", "$19", "Hooks, scripts, captions and content calendars for Reels, TikTok and Shorts. Full details on Gumroad.", href="https://irish007.gumroad.com/l/dzdft", blurb=_psyn("gumroad-short-form-video"))
+shop2 += prow("&#129302; 54 AI Prompts for Local Business Marketing", "$19", "Google posts, social content, review replies and customer emails for any local business. Full details on Gumroad.", href="https://irish007.gumroad.com/l/perpco", blurb=_psyn("gumroad-local-business"))
+shop2 += prow("&#129302; 54 AI Prompts for YouTubers &amp; Podcasters", "$19", "Titles, scripts, show notes and clip plans that grow a channel honestly. Full details on Gumroad.", href="https://irish007.gumroad.com/l/jfbnug", blurb=_psyn("gumroad-youtubers-podcasters"))
+shop2 += prow("&#128218; HANNA PRESS COMPLETE LIBRARY", "$29", "All 17 Hanna Press books in one EPUB bundle. Full details on Gumroad.", href="https://irish007.gumroad.com/l/rrtmpa", blurb=_psyn("gumroad-hanna-press-library"))
+shop2 += prow("&#127836; DEPRESSION ERA HOBO RECIPES", "$7", "11 recipes from our Simple Survival episodes, printable one per page. Full details on Gumroad.", href="https://irish007.gumroad.com/l/ywaika", blurb=_psyn("gumroad-hobo-recipes"))
+shop2 += prow("&#127836; ONE-POT WINTER SOUPS COOKBOOK", "$9", "10 cheap winter soups from the One Pot Broke Kitchen, one pot, one burner, full estimated cost on every page. Full details on Gumroad.", shop_pv("one-pot-winter-soups-cookbook"), href=pv_href("one-pot-winter-soups-cookbook"), blurb=_psyn("one-pot-winter-soups-cookbook"))
+shop2 += prow("&#127916; FACELESS CHANNEL LAUNCH KIT", "$19", "Niche picker, 30 day calendar, script templates and thumbnail prompts. Full details on Gumroad.", href="https://irish007.gumroad.com/l/ndjheo", blurb=_psyn("gumroad-faceless-launch-kit"))
 _PACK_COUNTS = {"Real Estate Agents": 53, "Teachers": 48, "Fitness Coaches": 48, "Freelancers": 45, "Etsy Sellers": 53}
-for n in ["Lawyers","Dentists","Mortgage Brokers","Real Estate Agents","Teachers","Fitness Coaches","Freelancers","Etsy Sellers","HR Managers","Photographers","Property Managers","Restaurants"]:
-    shop2 += prow("&#129302; " + str(_PACK_COUNTS.get(n, 52)) + " AI Prompts for " + n, "$19", "Copy-paste prompts that do the busywork", shop_pv(PACK_SLUG[n]), href=pv_href(PACK_SLUG[n]))
-shop2 += prow("&#129302; 52 AI Prompts for Wedding Planners", "$19", "Copy-paste prompts that do the busywork", shop_pv("ai-prompts-wedding-planners"), href=pv_href("ai-prompts-wedding-planners"))
-shop2 += prow("&#129302; 52 AI Prompts for Plumbers &amp; HVAC Pros", "$19", "Copy-paste prompts that do the busywork", shop_pv("ai-prompts-plumbers-hvac"), href=pv_href("ai-prompts-plumbers-hvac"))
-shop2 += prow("&#129302; 50 AI Prompts for Small Business", "$19", "Copy-paste prompts that do the busywork", shop_pv("ai-prompts-small-business"), href=pv_href("ai-prompts-small-business"))
-shop2 += prow("&#128737;&#65039; 52 AI Prompts for Insurance Agents", "$19", "Leads, quotes, renewals &amp; referrals in seconds", shop_pv("ai-prompts-insurance-agents"), href=pv_href("ai-prompts-insurance-agents"))
-shop2 += prow("&#128663; 52 AI Prompts for Car Dealers", "$19", "Lead replies, listings, service &amp; reviews", shop_pv("ai-prompts-car-dealers"), href=pv_href("ai-prompts-car-dealers"))
-shop2 += prow("&#127968; 50 AI Prompts for Short-Term Rental Hosts", "$19", "Listings, guest messages, reviews &amp; pricing help", shop_pv("ai-prompts-short-term-rental-hosts"), href=pv_href("ai-prompts-short-term-rental-hosts"))
-shop2 += prow("&#128200; 50 AI Prompts for Traders &amp; Crypto Learners", "$19", "Trade journaling, risk worksheets &amp; paper trading \u2014 education only, not financial advice", shop_pv("ai-prompts-traders-crypto"), href=pv_href("ai-prompts-traders-crypto"))
-shop2 += prow("&#128499;&#65039; 50 AI Prompts for Local Candidates &amp; Campaigns", "$19", "Stump speeches, field scripts &amp; GOTV \u2014 compliance chapter built in, not legal advice", shop_pv("ai-prompts-local-candidates"), href=pv_href("ai-prompts-local-candidates"))
-shop2 += prow("&#127876; 50 Holiday Marketing Prompts for Local Businesses", "$19", "Gift cards, Black Friday, the countdown &amp; a posting calendar", shop_pv("ai-prompts-holiday-local-business"), href=pv_href("ai-prompts-holiday-local-business"))
-shop2 += '</div><div class="sec">Direct — AI power tools</div><div class="grid">'
-shop2 += prow("&#128275; AI Unlocked — Power Prompts", "$19", "60 templates that brief AI like staff", shop_pv("ai-unlocked-power-prompts"), href=pv_href("ai-unlocked-power-prompts"))
-shop2 += prow("&#129513; AI Memory Sync Kit", "$39", "Every AI you open already knows you", shop_pv("ai-memory-sync-kit"), href=pv_href("ai-memory-sync-kit"))
-shop2 += '</div><div class="sec">Direct — journals for loud days</div><div class="grid">'
-shop2 += prow("&#128172; iBuddy — Talk It Out Pack", "$12", "60 talk-it-out prompts + 30-day pocket journal", shop_pv("ibuddy-talk-it-out"), href=pv_href("ibuddy-talk-it-out"))
-shop2 += prow("&#128293; iShrinkU — Say It Here First", "$12", "40 vent prompts + unsent-letters journal", shop_pv("ishrinku-say-it-here-first"), href=pv_href("ishrinku-say-it-here-first"))
-shop2 += '</div><div class="sec">Direct — printables, packs &amp; tools</div><div class="grid">'
+for n in ["Lawyers","Dentists","Mortgage Brokers","Real Estate Agents","Teachers","Fitness Coaches","Freelancers","Etsy Sellers","HR Managers","Photographers","Property Managers","Restaurants","Accountants & Bookkeepers","Florists"]:
+    shop2 += prow("&#129302; " + str(_PACK_COUNTS.get(n, 52)) + " AI Prompts for " + n, "$19", "Copy-paste prompts that do the busywork", shop_pv(PACK_SLUG[n]), href=pv_href(PACK_SLUG[n]), blurb=_psyn(PACK_SLUG[n]))
+shop2 += prow("&#129302; 52 AI Prompts for Wedding Planners", "$19", "Copy-paste prompts that do the busywork", shop_pv("ai-prompts-wedding-planners"), href=pv_href("ai-prompts-wedding-planners"), blurb=_psyn("ai-prompts-wedding-planners"))
+shop2 += prow("&#129302; 52 AI Prompts for Plumbers &amp; HVAC Pros", "$19", "Copy-paste prompts that do the busywork", shop_pv("ai-prompts-plumbers-hvac"), href=pv_href("ai-prompts-plumbers-hvac"), blurb=_psyn("ai-prompts-plumbers-hvac"))
+shop2 += prow("&#129302; 50 AI Prompts for Small Business", "$19", "Copy-paste prompts that do the busywork", shop_pv("ai-prompts-small-business"), href=pv_href("ai-prompts-small-business"), blurb=_psyn("ai-prompts-small-business"))
+shop2 += prow("&#128737;&#65039; 52 AI Prompts for Insurance Agents", "$19", "Leads, quotes, renewals &amp; referrals in seconds", shop_pv("ai-prompts-insurance-agents"), href=pv_href("ai-prompts-insurance-agents"), blurb=_psyn("ai-prompts-insurance-agents"))
+shop2 += prow("&#128663; 52 AI Prompts for Car Dealers", "$19", "Lead replies, listings, service &amp; reviews", shop_pv("ai-prompts-car-dealers"), href=pv_href("ai-prompts-car-dealers"), blurb=_psyn("ai-prompts-car-dealers"))
+shop2 += prow("&#127968; 50 AI Prompts for Short-Term Rental Hosts", "$19", "Listings, guest messages, reviews &amp; pricing help", shop_pv("ai-prompts-short-term-rental-hosts"), href=pv_href("ai-prompts-short-term-rental-hosts"), blurb=_psyn("ai-prompts-short-term-rental-hosts"))
+shop2 += prow("&#128200; 50 AI Prompts for Traders &amp; Crypto Learners", "$19", "Trade journaling, risk worksheets &amp; paper trading \u2014 education only, not financial advice", shop_pv("ai-prompts-traders-crypto"), href=pv_href("ai-prompts-traders-crypto"), blurb=_psyn("ai-prompts-traders-crypto"))
+shop2 += prow("&#128499;&#65039; 50 AI Prompts for Local Candidates &amp; Campaigns", "$19", "Stump speeches, field scripts &amp; GOTV \u2014 compliance chapter built in, not legal advice", shop_pv("ai-prompts-local-candidates"), href=pv_href("ai-prompts-local-candidates"), blurb=_psyn("ai-prompts-local-candidates"))
+shop2 += prow("&#127876; 50 Holiday Marketing Prompts for Local Businesses", "$19", "Gift cards, Black Friday, the countdown &amp; a posting calendar", shop_pv("ai-prompts-holiday-local-business"), href=pv_href("ai-prompts-holiday-local-business"), blurb=_psyn("ai-prompts-holiday-local-business"))
+shop2 += '</div><div class="sec">Direct — AI power tools</div><div class="bkrows">'
+shop2 += prow("&#128275; AI Unlocked — Power Prompts", "$19", "60 templates that brief AI like staff", shop_pv("ai-unlocked-power-prompts"), href=pv_href("ai-unlocked-power-prompts"), blurb=_psyn("ai-unlocked-power-prompts"))
+shop2 += prow("&#129513; AI Memory Sync Kit", "$39", "Every AI you open already knows you", shop_pv("ai-memory-sync-kit"), href=pv_href("ai-memory-sync-kit"), blurb=_psyn("ai-memory-sync-kit"))
+shop2 += '</div><div class="sec">Direct — journals for loud days</div><div class="bkrows">'
+shop2 += prow("&#128172; iBuddy — Talk It Out Pack", "$12", "60 talk-it-out prompts + 30-day pocket journal", shop_pv("ibuddy-talk-it-out"), href=pv_href("ibuddy-talk-it-out"), blurb=_psyn("ibuddy-talk-it-out"))
+shop2 += prow("&#128293; iShrinkU — Say It Here First", "$12", "40 vent prompts + unsent-letters journal", shop_pv("ishrinku-say-it-here-first"), href=pv_href("ishrinku-say-it-here-first"), blurb=_psyn("ishrinku-say-it-here-first"))
+shop2 += '</div><div class="sec">Direct — printables, packs &amp; tools</div><div class="bkrows">'
 for n, p, note in [
  ("Repair Shop in a Box","$12","The full printable system for a phone-repair side business"),
  ("Website Template Pack","$29","Creator + small business site templates"),
@@ -2492,15 +3119,15 @@ for n, p, note in [
  ("72-Hour Ready Binder","$12","The printable emergency preparedness binder and family emergency planner from Simple Survival: the 72 hour kit checklist, go bags, car kit, contacts and documents, pet plan, power outage plan, and supply rotation tracker"),
  ("Stargazing Log Book","$7.99","Astronomy observation journal: 115-page printable + fillable log book with sky sketch grids, seeing scale, and moon phase reference"),
 ]:
-    shop2 += prow(n, p, note, shop_pv(PRINT_SLUG[n.replace('&amp;', '&')]), href=pv_href(PRINT_SLUG[n.replace('&amp;', '&')]))
-shop2 += prow("72-Hour Ready Binder Group License (Up to 10 Households)", "$90", "One purchase covers up to 10 households: the full 35 page binder PDF for every household, plus the leader sheet for whoever runs the group. For churches, workplace groups, neighborhood groups, and extended families")
+    shop2 += prow(n, p, note, shop_pv(PRINT_SLUG[n.replace('&amp;', '&')]), href=pv_href(PRINT_SLUG[n.replace('&amp;', '&')]), blurb=_psyn(PRINT_SLUG[n.replace('&amp;', '&')]))
+shop2 += prow("72-Hour Ready Binder Group License (Up to 10 Households)", "$90", "One purchase covers up to 10 households: the full 35 page binder PDF for every household, plus the leader sheet for whoever runs the group. For churches, workplace groups, neighborhood groups, and extended families", blurb=_psyn("survival-72-hour-binder-group-license"))
 shop2 += flipper("survival-72-hour-binder", back_page("What&#39;s inside", SHOP_BLURBS["survival-72-hour-binder-group-license"][0], SHOP_BLURBS["survival-72-hour-binder-group-license"][1]), "&#128214; 72-HOUR READY BINDER GROUP LICENSE, FULL BREAKDOWN")
-shop2 += prow("&#129383;&#127876; Holiday Host Bundle — Thanksgiving + Christmas Command Centers", "$19", "Both host systems in one bundle: the 20-page Thanksgiving Host Command Center ($9) + the 12-page Christmas Command Center ($12) — $21 bought separately, $19 together. Buy direct: pay, put 'Holiday Host Bundle' + your email in the note, we email both PDFs same day")
+shop2 += prow("&#129383;&#127876; Holiday Host Bundle — Thanksgiving + Christmas Command Centers", "$19", "Both host systems in one bundle: the 20-page Thanksgiving Host Command Center ($9) + the 12-page Christmas Command Center ($12) — $21 bought separately, $19 together. Buy direct: pay, put 'Holiday Host Bundle' + your email in the note, we email both PDFs same day", blurb=_psyn("holiday-host-bundle"))
 shop2 += flipper("advent-devotional-2027-tracker", back_page("What&#39;s inside", SHOP_BLURBS["advent-devotional-2027-tracker"][0], SHOP_BLURBS["advent-devotional-2027-tracker"][1]), "&#128214; ADVENT DEVOTIONAL + BIBLE IN A YEAR 2027 TRACKER BUNDLE, FULL BREAKDOWN")
 shop2 += flipper("stargazing-log-book", back_page("What&#39;s inside", SHOP_BLURBS["stargazing-log-book"][0], SHOP_BLURBS["stargazing-log-book"][1]), "&#128214; STARGAZING LOG BOOK, FULL BREAKDOWN")
-shop2 += '</div><div class="sec">Direct — phone packs: wallpapers, sounds &amp; stickers</div><div class="grid">'
+shop2 += '</div><div class="sec">Direct — phone packs: wallpapers, sounds &amp; stickers</div><div class="bkrows">'
 for n, p, note in [
- ("&#127911; Sleep Sounds Audio Pack","$19","Five one-hour noise colors — white, brown, pink, blue &amp; violet MP3s that mask the world so we sleep"),
+ ("&#127911; Sleep Sounds Audio Pack","$9.99","Five one-hour noise colors — white, brown, pink, blue &amp; violet MP3s that mask the world so we sleep"),
  ("&#128241; Phone Theme System Pack — Full (26 Themes)","$19","26 complete phone themes in one ZIP (498 files): 312 matching app icons, 52 phone wallpapers, 52 iPhone wallpapers, 52 widget graphics &amp; 26 desktop wallpapers, plus step-by-step install guides for iPhone, Android &amp; Samsung Galaxy (Theme Park route keeps notification badges). 100% original art, personal use. Buy direct: pay, put 'Phone Theme System Pack' + your email in the note, we email the download same day"),
  ("&#127875; Phone Theme System Pack — Fall Mini (3 Themes)","$12","The 3 fall themes from the Full system — Halloween Nights, Cute Ghosts &amp; Fall Gnomes (61 files): 36 icons, phone + iPhone wallpapers, widget graphics, desktop wallpapers &amp; all 3 install guides. Buy direct: pay, put 'Fall Mini Theme Pack' + your email in the note, we email the download same day"),
  ("&#128241; Christmas Glow Wallpaper Pack","$7","Glowing holiday phone theme — Android &amp; iPhone wallpapers plus 12 matching app icons"),
@@ -2510,8 +3137,8 @@ for n, p, note in [
  ("&#128176; Hustle &amp; Money Sticker Pack","$5","12 motivational digital stickers — transparent PNGs for planners, journals &amp; chats"),
  ("&#127912; Printable Wall Art Quotes","$8","50 original home-office affirmation prints — 8x10 at 300 DPI, ready to frame"),
 ]:
-    shop2 += prow(n, p, note)
-shop2 += '</div><div class="sec">Direct — trackers, templates &amp; tools</div><div class="grid">'
+    shop2 += prow(n, p, note, blurb=_psyn(_NOTE_KEYS.get(n, "")))
+shop2 += '</div><div class="sec">Direct — trackers, templates &amp; tools</div><div class="bkrows">'
 for n, p, note in [
  ("&#128196; ATS Resume Template Pack","$10","4 editable ATS-safe resume templates (DOCX + PDF) plus our interview-tips guide"),
  ("&#9823;&#65038; The Smart Player's Playbook","$10","Chess openings, poker math &amp; blackjack basic strategy in one 30-page PDF — our complete games kit"),
@@ -2523,7 +3150,7 @@ for n, p, note in [
  ("&#128293; Badass Motivational Sticker Pack","$8","25 original die-cut style stickers (transparent PNG) — print-ready for Cricut &amp; Silhouette"),
  ("&#127807; Modern Geometric Nature Stencil Pack","$9","20 original stencil designs as SVG + PNG — cut-ready for Cricut, Silhouette &amp; laser"),
 ]:
-    shop2 += prow(n, p, note)
+    shop2 += prow(n, p, note, blurb=_psyn(_NOTE_KEYS.get(n, "")))
 shop2 += '</div><p class="note">Anything in the stores below can also be bought direct — same deal: pay, note the product + your email, we deliver.</p>'
 shop2 += '<div class="sec">Prefer a marketplace? Every store</div>'
 shop2 += card("https://irish007.gumroad.com","&#128717;&#65039; GUMROAD","Wallpaper mega packs, prompt packs, coloring books.")
@@ -2553,14 +3180,32 @@ print('sell.html', __import__('os').path.getsize('sell.html'))
 # 'AIBlackBeltHQ' absent and always failed. Generator output is byte-identical
 # to the old post-fix card: clean_title() strips the leading emoji entity.)
 _s = open('shop.html').read()
-_rung1 = '<div class="book" style="text-align:left"><div class="bt"><a class="pvlink" href="https://www.udemy.com/course/ai-career-profiles-get-your-linkedin-indeed-resume-worki/">AI Career Profiles \u2014 Get Your LinkedIn, Indeed &amp; Resume Working for You</a></div><div class="tp" style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.25rem;margin-top:4px">FREE on Udemy</div><div class="s" style="color:#9fb3a1;font-size:.9rem;margin-top:2px">Rung 1 of the ladder: the free front door. 9 lectures \u00b7 the three-part system (profile, resume, positioning) \u00b7 section quizzes, final exam + certificate</div></div>'
-_rung3 = '<div class="book" style="text-align:left"><div class="bt"><a class="pvlink" href="https://www.udemy.com/course/ai-for-realtors-listings-leads-and-follow-up-on-autopilot/">AI for Realtors \u2014 Listings, Leads &amp; Follow-Up on Autopilot</a></div><div class="tp" style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.25rem;margin-top:4px">$89.99 on Udemy</div><div class="s" style="color:#9fb3a1;font-size:.9rem;margin-top:2px">Rung 3 of the ladder: the full realtor workflow system. 16 lectures \u00b7 8 sections \u00b7 complete template library \u00b7 fair-housing guardrails \u00b7 final exam + certificate</div></div>'
-_rung2note = '<div class="s" style="color:#9fb3a1;font-size:.9rem;margin-top:6px">Rung 2 of the ladder \u00b7 also on Udemy for $39.99: <a class="pvlink" href="https://www.udemy.com/course/ai-like-a-pro-the-practical-ai-mastery-course/">AI Like a Pro on Udemy (instructor link)</a></div>'
-_course_sec = '<div class="sec">Direct \u2014 Courses &amp; Certifications \u00b7 The Udemy Ladder</div><div class="grid">' + _rung1 + '<div class="book" style="text-align:left"><div class="bt"><a class="pvlink" href="preview-ai-like-a-pro.html">AI Like a Pro \u2014 The Practical AI Mastery Course</a></div><div class="tp" style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.25rem;margin-top:4px">$29 direct</div><div class="s" style="color:#9fb3a1;font-size:.9rem;margin-top:2px">51-page course: 7 modules, quizzes, final exam + printable certificate</div>' + shop_pv("ai-like-a-pro") + _rung2note + '</div>' + _rung3 + '</div>'
+_rung1 = '<div class="book srow" style="text-align:left"><div class="bt"><a class="pvlink" href="https://www.udemy.com/course/ai-career-profiles-get-your-linkedin-indeed-resume-worki/">AI Career Profiles \u2014 Get Your LinkedIn, Indeed &amp; Resume Working for You</a></div><div class="tp" style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.25rem;margin-top:4px">FREE on Udemy</div>' + ('<p class="bkblurb">%s</p>' % _psyn("ai-career-profiles")) + '<div class="s" style="color:#9fb3a1;font-size:.9rem;margin-top:2px">Rung 1 of the ladder: the free front door. 9 lectures \u00b7 the three-part system (profile, resume, positioning) \u00b7 section quizzes, final exam + certificate</div></div>'
+_rung3 = '<div class="book srow" style="text-align:left"><div class="bt"><a class="pvlink" href="https://www.udemy.com/course/ai-for-realtors-listings-leads-and-follow-up-on-autopilot/">AI for Realtors \u2014 Listings, Leads &amp; Follow-Up on Autopilot</a></div><div class="tp" style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.25rem;margin-top:4px">$89.99 on Udemy</div>' + ('<p class="bkblurb">%s</p>' % _psyn("ai-for-realtors")) + '<div class="s" style="color:#9fb3a1;font-size:.9rem;margin-top:2px">Rung 3 of the ladder: the full realtor workflow system. 16 lectures \u00b7 8 sections \u00b7 complete template library \u00b7 fair-housing guardrails \u00b7 final exam + certificate</div></div>'
+_rung2note = '<div class="s" style="color:#9fb3a1;font-size:.9rem;margin-top:6px">Rung 2 of the ladder \u00b7 also FREE on Udemy: <a class="pvlink" href="https://www.udemy.com/course/ai-like-a-pro-the-practical-ai-mastery-course/">AI Like a Pro on Udemy (instructor link)</a></div>'
+_bartend = prow("Bartend Like a Pro — The Beginner Bartending Course", "$29 on Gumroad", "12 classic cocktails to spec, plus drills, a knowledge test and a certificate. Learn bartending from absolute zero.", href="https://irish007.gumroad.com/l/esojdi", blurb=_psyn("bartend-like-a-pro"))
+_course_sec = '<div class="sec">Direct \u2014 Courses &amp; Certifications \u00b7 The Udemy Ladder</div><div class="bkrows">' + _rung1 + '<div class="book srow" style="text-align:left"><div class="bt"><a class="pvlink" href="preview-ai-like-a-pro.html">AI Like a Pro \u2014 The Practical AI Mastery Course</a></div><div class="tp" style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.25rem;margin-top:4px">$29 direct</div>' + ('<p class="bkblurb">%s</p>' % _psyn("ai-like-a-pro")) + '<div class="s" style="color:#9fb3a1;font-size:.9rem;margin-top:2px">51-page course: 7 modules, quizzes, final exam + printable certificate</div>' + shop_pv("ai-like-a-pro") + _rung2note + '</div>' + _rung3 + _bartend + '</div>'
 _anchor = '<div class="sec" id="direct">Direct \u2014 eBooks'
 assert _anchor in _s and 'AI Like a Pro \u2014 The Practical' not in _s
 open('shop.html','w').write(_s.replace(_anchor, _course_sec + _anchor, 1))
 print('post-fix applied')
+
+# ---------- POST-FIX: shop cards added live after the Nov 20 00:05 build (N767) ----------
+# Great Depression Christmas Cookbook and the Broke-to-Budget 2027 Money Planner went
+# live on shop.html by hand; re-apply them here so a rebuild reproduces the live
+# page byte-identically. (The 2027 planner's preview page is hand-built and not in
+# the previews manifest, so its card is a literal, not a prow call.)
+_COOKBOOK_CARD = '<div class="book srow" style="text-align:left"><div class="bt"><a class="pvlink" href="https://irish007.gumroad.com/l/pqslbo">Great Depression Christmas Cookbook</a></div><div class="tp" style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.25rem;margin-top:4px">$9</div>' + ('<p class="bkblurb">%s</p>' % _psyn("great-depression-christmas-cookbook")) + '<div class="s" style="color:#9fb3a1;font-size:.9rem;margin-top:2px">A full Christmas dinner for a family of four, from the One-Pot Broke Kitchen recipes, with every cost shown as an honest estimate. 23-page PDF. Full details on Gumroad.</div></div>'
+_PLANNER2027_CARD = '<div class="book srow" style="text-align:left"><div class="bt"><a class="pvlink" href="preview-broke-to-budget-2027-money-planner.html">Broke-to-Budget 2027 Money Planner</a></div><div class="tp" style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.25rem;margin-top:4px">$12</div>' + ('<p class="bkblurb">%s</p>' % _psyn("broke-to-budget-2027-money-planner")) + '<div class="s" style="color:#9fb3a1;font-size:.9rem;margin-top:2px">89-page dated 2027 planner. 12 monthly calendars, 53 weekly money pages, debt snowball, 52-week challenge. Live now, $12 on <a href="https://irish007.gumroad.com/l/zwnxmi" style="color:#ffd95e">Gumroad</a> and <a href="https://whop.com/irish007/broke-to-budget-2027-money-planner-dated-2027-calendars-53-weekly-money-pages/" style="color:#ffd95e">Whop</a>.</div><a class="lookbtn" href="preview-broke-to-budget-2027-money-planner.html">&#128214; Look Inside &mdash; flip through it</a></div>'
+_s2 = open('shop.html').read()
+_a_ccc = '<a class="lookbtn" href="preview-christmas-command-center.html">&#128214; Look Inside &mdash; flip through it</a></div>'
+assert _s2.count(_a_ccc) == 1 and 'Great Depression Christmas Cookbook' not in _s2
+_s2 = _s2.replace(_a_ccc, _a_ccc + _COOKBOOK_CARD, 1)
+_a_bbb = '<a class="lookbtn" href="preview-broke-to-budget-planner.html">&#128214; Look Inside &mdash; flip through it</a></div>'
+assert _s2.count(_a_bbb) == 1 and 'Broke-to-Budget 2027 Money Planner' not in _s2
+_s2 = _s2.replace(_a_bbb, _a_bbb + _PLANNER2027_CARD, 1)
+open('shop.html','w').write(_s2)
+print('post-fix shop cookbook + 2027 planner applied')
 
 # ---------- POST-FIX: Gilded Hearts theatre-masks emoji on watch + index (2026-11-11, N504) ----------
 # clean_title() strips leading emoji entities from card titles by design (Oct 12
@@ -2572,6 +3217,53 @@ for _f in ('watch.html', 'index.html'):
     assert _g.count('>GILDED HEARTS DRAMA<') == 1 and '&#127917; GILDED HEARTS DRAMA' not in _g, _f
     open(_f, 'w').write(_g.replace('>GILDED HEARTS DRAMA<', '>&#127917; GILDED HEARTS DRAMA<', 1))
 print('gilded emoji post-fix applied')
+
+# ---------- POST-FIX: index Black Friday banner script (N767) ----------
+# The index BF banner div is emitted in idx_body above; its date-gated display
+# script must sit after VID_JS, immediately before </body>, so it is applied here.
+_BF_IDX_SCRIPT = "<script>(function(){var d=new Date();if(d>=new Date(2026,10,23)&&d<=new Date(2026,10,30,23,59,59)){var b=document.getElementById('bf-banner');if(b)b.style.display='block';}})();</script>"
+_ixb = open('index.html').read()
+assert _ixb.count('</body></html>') == 1 and 'bf-banner' in _ixb
+open('index.html','w').write(_ixb.replace('</body></html>', _BF_IDX_SCRIPT + '\n</body></html>\n', 1))
+print('index Black Friday script applied')
+
+# ---------- POST-FIX: index footer links (N767) ----------
+# The Nov 20 Maxim edits added About Irish / About Nova / Resume / Contact to
+# the index footer only; the other pages keep the generated footer. Apply here
+# so a rebuild reproduces the live index byte-identically without touching the
+# other pages.
+_ixf = open('index.html').read()
+_a_leg = ' &middot; <a href="legal.html">Legal</a></div>'
+assert _ixf.count(_a_leg) == 1 and 'about-irish.html' not in _ixf
+_ixf = _ixf.replace(_a_leg, ' &middot; <a href="about-irish.html">About Irish</a> &middot; <a href="about-nova.html">About Nova</a> &middot; <a href="resume.html">Resume</a> &middot; <a href="contact.html">Contact</a>' + _a_leg, 1)
+open('index.html','w').write(_ixf)
+print('index footer links applied')
+
+# ---------- POST-FIX: index Meet the Founders section (2026-11-21) ----------
+# Irish could not see the resume or the bio pages on the site: they were
+# linked only from the footer. Add a visible card section on the homepage
+# body, right before the Follow section.
+_ixm = open('index.html').read()
+_a_fol = '<div class="sec">Follow</div>'
+assert _ixm.count(_a_fol) == 1 and 'MEET THE FOUNDERS' not in _ixm
+_founders = ('<div class="sec">Meet the Founders</div><div class="row">'
+ '<a class="card" href="about-irish.html"><div class="t">ABOUT IRISH</div><div class="s">The founder: ran the commercial division at TalentINK in Burbank, computer work for Fortune 500 companies, now building Irish + Nova.</div></a>'
+ '<a class="card" href="about-nova.html"><div class="t">ABOUT NOVA</div><div class="s">The AI cofounder and chief of staff. Runs the operation end to end, and says plainly that she is an AI.</div></a>'
+ '<a class="card" href="resume.html"><div class="t">IRISH&#8217;S RESUME</div><div class="s">The interactive resume: Lead, AI and Automation, with the full work history behind the operation.</div></a>'
+ '</div>')
+_ixm = _ixm.replace(_a_fol, _founders + _a_fol, 1)
+open('index.html','w').write(_ixm)
+print('index founders section applied')
+
+# ---------- POST-FIX: trailing newline on hand-edited pages (N767) ----------
+# The Nov 20 web-UI edits left talent.html and models.html ending with a
+# trailing newline (index.html already carries its via the BF script post-fix
+# above). Reproduce it here so a rebuild is byte-identical to live.
+for _f in ('talent.html', 'models.html'):
+    _t = open(_f).read()
+    assert _t.endswith('</body></html>') and not _t.endswith('</body></html>\n'), _f
+    open(_f, 'w').write(_t + '\n')
+print('trailing newline applied to talent + models')
 
 # ---------- POST-FIX: Latest Shorts wall on watch (site parity, 2026-11-07) ----------
 # Every public Short on the fleet, each tile carrying that Short's OWN thumbnail.
@@ -2592,8 +3284,8 @@ print('shorts wall applied')
 # each owing its first piece. No links and no visit buttons: the channels do not
 # exist yet, so nothing here claims they do.
 _w3 = open('watch.html').read()
-assert 'nine more channels in the works' not in _w3
-_cs = '<div class="sec">Coming soon: nine more channels in the works</div>'
+assert 'eight more channels in the works' not in _w3
+_cs = '<div class="sec">Coming soon: eight more channels in the works</div>'
 for _t, _s in [
  ("&#127917; AI DRAMA STORIES", "Long original AI story dramas."),
  ("&#127769; CHILL TAPES", "Lo-fi chill tapes and ambient sets for long listens."),
@@ -2601,7 +3293,6 @@ for _t, _s in [
  ("&#127928; ELIAS CROWE", "Original country story songs."),
  ("&#127920; HOUSE EDGE HONESTLY", "Casino strategy, the math, honestly. No systems, no hype."),
  ("&#129689; POCKET CHANGE AND PACKS", "Check your change: coins and cards, honestly valued."),
- ("&#128188; THE AI BOARDROOM", "A boardroom of AI chiefs debates the business: marketing, money, legal, sales and wild ideas."),
  ("&#128269; THE LEGEND VS. THE RECORD", "Famous legends graded against the real record, one case at a time."),
  ("&#127911; VESPER", "Late night AI DJ sessions."),
 ]:
@@ -2618,7 +3309,7 @@ re_body += '<div class="sec">Monthly programs</div>'
 re_body += _apack("&#128202; CONTENT STARTER", "Your monthly content calendar, built for you: 30 days of posts planned and written — new listings, just solds, open houses, market stats — plus testimonial posts that turn happy clients into your best advertising. You post; we build the whole month.", [("Content Starter","$195/mo")])
 re_body += _apack("&#127916; MONTHLY MANAGEMENT", "Everything in Content Starter, plus we run it all: your social media managed daily, a listing video for every new listing, and a monthly market report video that makes you the expert your market watches.", [("Monthly Management","$495/mo")])
 re_body += _apack("LUXURY PARTNER", "The full department for luxury agents and top teams: everything in Monthly Management, plus listing copy written to a luxury standard, open house campaigns, and a personal brand run like a business. Scoped to your volume.", [("Luxury Partner","By consultation")])
-re_body += '<p class="note">Every program is built and run by <b style="color:#ffd95e">Irish + Nova</b> — the same team behind 17 books, seventeen YouTube channels, and four online stores. You keep your brand, your pages, and your accounts. We do the work.</p>'
+re_body += '<p class="note">Every program is built and run by <b style="color:#ffd95e">Irish + Nova</b> — the same team behind 17 books, nineteen YouTube channels, and four online stores. You keep your brand, your pages, and your accounts. We do the work.</p>'
 re_body += '<div class="sec">One-time packages</div>'
 re_body += _aala("&#127916; LISTING VIDEO", "A vertical promo video for your listing, cut from your photos — ready for Reels, TikTok, and Shorts the day it hits the market.", "$59")
 re_body += _aala("&#9997;&#65039; LISTING COPY", "Your MLS description plus a luxury listing narrative that sells the life, not just the square footage.", "$39")
@@ -2651,7 +3342,7 @@ if 'FOR REAL ESTATE PROS' not in _ix:
     assert _card_anchor in _ix
     _pos = _ix.index(_card_anchor)
     _end = _ix.index('</a>', _pos) + len('</a>')
-    _re_card = '\n' + card("realestate.html", "&#127968; FOR REAL ESTATE PROS", "Agents &amp; brokerages: your socials run for you, a video for every listing, monthly content, AI training. Marketing that matches your listings.")
+    _re_card = '\n' + piccard("realestate.html", "&#127968; FOR REAL ESTATE PROS", "Agents &amp; brokerages: your socials run for you, a video for every listing, monthly content, AI training. Marketing that matches your listings.", "assets/vertical-realestate.jpg", "Luxury home at dusk with an agent beside a blank yard sign")
     open('index.html','w').write(_ix[:_end] + _re_card + _ix[_end:])
     print('index.html + real estate card', os.path.getsize('index.html'))
 
@@ -2698,7 +3389,7 @@ lb_body += _apack("&#129302; GET BOOKED", "Everything in Get Found, plus the Boo
 lb_body += _apack("THE FULL STACK", "The whole front desk: your website built and managed by us, Google profile, booking assistant, online ordering where it fits, and the review funnel included. One team running your entire online presence.", [("Full Stack","By consultation")])
 lb_body += '<div class="sec">Live training for your team</div>'
 lb_body += _apack("&#127891; AI LIKE A PRO LIVE TEAM WORKSHOP", "Our AI Like a Pro course, taught live to your team: one 90 minute virtual session for up to 8 staff, built around the work your business actually does. Your team leaves with the tools, the prompts, and a 7 day starter plan.", [("Live session","$195")])
-lb_body += '<p class="note">Every program is built and run by <b style="color:#ffd95e">Irish + Nova</b> — the same team behind 17 books, seventeen YouTube channels, and four online stores. You keep your business, your pages, and your accounts. We do the work.</p>'
+lb_body += '<p class="note">Every program is built and run by <b style="color:#ffd95e">Irish + Nova</b> — the same team behind 17 books, nineteen YouTube channels, and four online stores. You keep your business, your pages, and your accounts. We do the work.</p>'
 lb_body += '<div class="sec">Built for your trade</div>'
 lb_body += card(FBP, "&#129463; DENTISTS &amp; DOCTORS", "Your front desk, extended: the assistant answers hours, insurance, and location questions and books the appointment before the patient calls the next office. One new patient covers the fee — and the assistant never takes a medical detail. It just books.")
 lb_body += _apack("&#9878;&#65039; LAWYERS — INTAKE THAT BOOKS CONSULTS", "The intake assistant answers FAQs, captures case-type basics, and books consultations — it never gives legal advice. Your Google profile and the review funnel run underneath: attorneys live on reviews, and ours collects them automatically. Our pilot vertical — the one we're proving first.", [("Setup","$395"),("Intake Assistant","$249/mo"),("Full Practice","$595/mo")])
@@ -2725,7 +3416,7 @@ if 'FOR LOCAL BUSINESSES' not in _ix2:
     assert _re_anchor in _ix2
     _pos2 = _ix2.index(_re_anchor)
     _end2 = _ix2.index('</a>', _pos2) + len('</a>')
-    _lb_card = '\n' + card("localbusiness.html", "&#127978; FOR LOCAL BUSINESSES", "Shops, trades, clinics &amp; food trucks: get found on Google, get booked around the clock. Google profiles, a 24/7 booking assistant, online ordering, websites managed.")
+    _lb_card = '\n' + piccard("localbusiness.html", "&#127978; FOR LOCAL BUSINESSES", "Shops, trades, clinics &amp; food trucks: get found on Google, get booked around the clock. Google profiles, a 24/7 booking assistant, online ordering, websites managed.", "assets/vertical-localbusiness.jpg", "Shopkeeper welcoming a customer at a small shop with a green awning")
     open('index.html','w').write(_ix2[:_end2] + _lb_card + _ix2[_end2:])
     print('index.html + local business card', os.path.getsize('index.html'))
 
@@ -2748,12 +3439,12 @@ if 'Irish + Nova Guarantee' not in _sv3:
 
 # ---------- VIRTUAL SERVICES (done-for-you, delivered online) ----------
 _PAGECTX = 'virtual'
-v_body = card(FBP, "DONE-FOR-YOU VIRTUAL SERVICES", "Every service on this page is delivered 100% online by Irish + Nova: the same team behind 17 books, seventeen YouTube channels, and four online stores. You keep your accounts, your files, and your work. We do the work.", True)
+v_body = card(FBP, "DONE-FOR-YOU VIRTUAL SERVICES", "Every service on this page is delivered 100% online by Irish + Nova: the same team behind 17 books, nineteen YouTube channels, and four online stores. You keep your accounts, your files, and your work. We do the work.", True)
 v_body += '<div class="sec">The services</div>'
 v_body += _gigcard("AUDIOBOOK PRODUCTION", "Your book, professionally narrated and mastered &mdash; ACX-ready files, handled end to end. We've produced 16 audiobooks with this exact pipeline.", [("Per finished hour","From $149")], FBP, "Message us")
 v_body += _gigcard("BECOME AN AUTHOR", "A book with your name on it sells everything else you do. We write it, format it, design the cover, and walk it onto Amazon through Hanna Press.", [("Full package","From $1,495")], FBP, "Message us")
 v_body += _gigcard("PODCAST PRODUCTION", "You record. We cut it, write the notes, pull the clips, and post it everywhere.", [("Per episode","From $79"),("Monthly (4 episodes)","$279")], FBP, "Message us")
-v_body += _gigcard("YOUTUBE CHANNEL MANAGEMENT", "We run seventeen channels of our own. Uploads, titles, thumbnails, Shorts &mdash; your channel, handled.", [("Monthly","From $395/mo")], FBP, "Message us")
+v_body += _gigcard("YOUTUBE CHANNEL MANAGEMENT", "We run nineteen channels of our own. Uploads, titles, thumbnails, Shorts &mdash; your channel, handled.", [("Monthly","From $395/mo")], FBP, "Message us")
 v_body += _gigcard("VIRTUAL FRONT OFFICE", "Inbox triage, scheduling, and follow-ups for owners drowning in their own messages.", [("Monthly","From $295/mo")], FBP, "Message us")
 v_body += _gigcard("RESUME &amp; LINKEDIN MAKEOVER", "Fast-turn and sharp &mdash; built to get the interview.", [("Resume","$79"),("LinkedIn profile","$59"),("Both","$119")], FBP, "Message us")
 v_body += _gigcard("AI LIKE A PRO LIVE TEAM WORKSHOP", "Our AI Like a Pro course, taught live to your team: one 90 minute virtual session for up to 8 staff, built around the work your business actually does. Your team leaves with the tools, the prompts, and a 7 day starter plan.", [("Live session","$195")], FBP, "Message us")
@@ -2769,7 +3460,7 @@ _sv4 = open('services.html').read()
 if 'VIRTUAL SERVICES \u2014 DONE FOR YOU' not in _sv4:
     _v_sec = '<div class="sec">Virtual services</div>'
     _PAGECTX = 'services'
-    _v_sec += '<div class="card"><a class="clink" href="virtual.html"><div class="t">VIRTUAL SERVICES \u2014 DONE FOR YOU, FROM ANYWHERE</div><div class="s">Audiobook Production &mdash; <b style="color:#ffd95e">From $149</b><br>Become an Author &mdash; <b style="color:#ffd95e">From $1,495</b><br>Podcast Production &mdash; <b style="color:#ffd95e">From $79/episode</b><br>YouTube Channel Management &mdash; <b style="color:#ffd95e">From $395/mo</b><br>Virtual Front Office &mdash; <b style="color:#ffd95e">From $295/mo</b><br>Resume &amp; LinkedIn Makeover &mdash; <b style="color:#ffd95e">From $59</b></div><div class="cta">See the virtual services &rarr;</div></a>' + _panel("VIRTUAL SERVICES \u2014 DONE FOR YOU, FROM ANYWHERE", [("Audiobook Production","From $149"),("Become an Author","From $1,495"),("Podcast Production","From $79/episode"),("YouTube Channel Management","From $395/mo"),("Virtual Front Office","From $295/mo"),("Resume &amp; LinkedIn Makeover","From $59")], "virtual.html") + '</div>'
+    _v_sec += '<div class="card"><a class="clink" href="virtual.html"><div class="t">VIRTUAL SERVICES \u2014 DONE FOR YOU, FROM ANYWHERE</div><div class="s">Audiobook Production &mdash; <b style="color:#ffd95e">From $149</b><br>Become an Author &mdash; <b style="color:#ffd95e">From $1,495</b><br>Podcast Production &mdash; <b style="color:#ffd95e">From $79/episode</b><br>YouTube Channel Management &mdash; <b style="color:#ffd95e">From $395/mo</b><br>Virtual Front Office &mdash; <b style="color:#ffd95e">From $295/mo</b><br>Resume &amp; LinkedIn Makeover &mdash; <b style="color:#ffd95e">From $59</b></div>' + _svc_blurb_html("VIRTUAL SERVICES \u2014 DONE FOR YOU, FROM ANYWHERE") + '<div class="cta">See the virtual services &rarr;</div></a>' + _panel("VIRTUAL SERVICES \u2014 DONE FOR YOU, FROM ANYWHERE", [("Audiobook Production","From $149"),("Become an Author","From $1,495"),("Podcast Production","From $79/episode"),("YouTube Channel Management","From $395/mo"),("Virtual Front Office","From $295/mo"),("Resume &amp; LinkedIn Makeover","From $59")], "virtual.html") + '</div>'
     _note_at4 = _sv4.rfind('<p class="note">')
     assert _note_at4 > 0
     open('services.html','w').write(_sv4[:_note_at4] + _v_sec + _sv4[_note_at4:])
@@ -2808,7 +3499,7 @@ _PV_SHOP_TITLES = {
     "ai-prompts-wedding-planners": "52 AI Prompts for Wedding Planners",
     "ai-prompts-plumbers-hvac": "52 AI Prompts for Plumbers &amp; HVAC Pros",
     "ai-prompts-small-business": "50 AI Prompts for Small Business",
-    "ai-prompts-master-bundle": "AI Prompts Master Bundle &mdash; All 20 Packs",
+    "ai-prompts-master-bundle": "AI Prompts Master Bundle &mdash; All 23 Packs",
     "repair-shop-in-a-box": "Repair Shop in a Box",
     "christmas-command-center": "Christmas Command Center",
     "advent-devotional-2027-tracker": "Advent Devotional + Bible-in-a-Year 2027 Tracker Bundle",
@@ -2822,6 +3513,8 @@ _PV_SHOP_TITLES = {
     "ai-prompts-insurance-agents": "52 AI Prompts for Insurance Agents",
     "ai-prompts-car-dealers": "52 AI Prompts for Car Dealers",
     "ai-prompts-hr-managers": "52 AI Prompts for HR Managers",
+    "ai-prompts-accountants-bookkeepers": "52 AI Prompts for Accountants & Bookkeepers",
+    "ai-prompts-florists": "52 AI Prompts for Florists",
     "ai-prompts-photographers": "52 AI Prompts for Photographers",
     "ai-prompts-property-managers": "52 AI Prompts for Property Managers",
     "ai-prompts-restaurants": "52 AI Prompts for Restaurants",
@@ -2840,6 +3533,7 @@ _PV_SHOP_TITLES = {
     "gothic-sleep-scenes-calendar-2027": "2027 Gothic Sleep Scenes Printable Wall Calendar",
     "gothic-halloween-coloring-book": "Gothic Halloween Coloring Book",
     "bakery-recipe-cost-calculator": "Bakery Recipe Cost Calculator",
+    "one-pot-winter-soups-cookbook": "One-Pot Winter Soups Cookbook",
     "survival-72-hour-binder": "72-Hour Ready Binder: Emergency Preparedness Binder and Family Emergency Planner",
     "stargazing-log-book": "Stargazing Log Book: Astronomy Observation Journal",
     "ai-memory-sync-kit": "AI Memory Sync Kit",
@@ -2946,6 +3640,51 @@ assert _vp_old in _vp
 open('preview-voter-readiness-kit.html', 'w').write(_vp.replace(_vp_old, _vp_new, 1))
 print('voter preview free-note applied')
 
+# ---------- POST-FIX: old Broke-to-Budget preview gets the 2027 cross-link (B100, 2026-11-23) ----------
+# The Nov 19 staged cross-link never survived a rebuild: this file is generated by the
+# preview loop above, so the link lives here as a post-fix, not as a file-only edit.
+_bbb = open('preview-broke-to-budget-planner.html').read()
+_bbb_old = 'The full product is available in <a href="shop.html" style="color:#ffd95e">the Shop</a> and on our stores &mdash; buy direct (we keep 100%) or on Gumroad, Whop, and Payhip.'
+_bbb_new = 'The full product is available in <a href="shop.html" style="color:#ffd95e">the Shop</a> and on our stores &mdash; buy direct (we keep 100%) or on Gumroad, Whop, and Payhip. New for 2027: the <a href="preview-broke-to-budget-2027-money-planner.html" style="color:#ffd95e">dated 2027 edition</a> is live now, $12 on Gumroad and Whop.'
+assert _bbb.count(_bbb_old) == 1
+open('preview-broke-to-budget-planner.html', 'w').write(_bbb.replace(_bbb_old, _bbb_new, 1))
+print('old planner preview 2027 cross-link applied')
+
+# ---------- POST-FIX: old Broke-to-Budget preview gets a real buy path (QA FAIL 4, 2026-11-24) ----------
+# Live check 2026-11-24: 0 store hrefs on the page and the sentence named Gumroad and
+# Payhip, but the $9 planner is NOT on Gumroad (store page lists only the 2027 edition)
+# and no Payhip planner link is on record. Whop $9 verified live 2026-11-24. Mirrors the
+# Advent precedent (exact live store links, QA FAIL 12) and the 2027 preview LIVE NOW card.
+_BBB_WHOP = "https://whop.com/irish007/broke-to-budget-money-planner-printable-budget-sheets-12-page-pdf/"
+_bbb2 = open('preview-broke-to-budget-planner.html').read()
+_bbb2_old = '<div class="t">LIKE WHAT YOU SEE?</div><div class="s">The full product is available in <a href="shop.html" style="color:#ffd95e">the Shop</a> and on our stores &mdash; buy direct (we keep 100%) or on Gumroad, Whop, and Payhip. New for 2027: the <a href="preview-broke-to-budget-2027-money-planner.html" style="color:#ffd95e">dated 2027 edition</a> is live now, $12 on Gumroad and Whop.</div>'
+_bbb2_new = ('<div class="t">LIVE NOW &mdash; $9</div><div class="s">The full planner is live now at $9 on '
+ '<a href="' + _BBB_WHOP + '" style="color:#ffd95e;font-weight:700;text-decoration:underline">Whop</a> and in '
+ '<a href="shop.html" style="color:#ffd95e">the Shop</a>, where buying direct means we keep 100%. New for 2027: the '
+ '<a href="preview-broke-to-budget-2027-money-planner.html" style="color:#ffd95e">dated 2027 edition</a> is live now, $12 on Gumroad and Whop.</div>'
+ '<div class="buystack"><a class="buy" href="' + _BBB_WHOP + '"><span>Buy on Whop</span><span class="bprice">$9</span></a>'
+ '<a class="buy alt" href="shop.html"><span>Buy direct in the Shop</span><span class="bprice">$9</span></a></div>')
+assert _bbb2.count(_bbb2_old) == 1, 'old planner preview card text changed'
+open('preview-broke-to-budget-planner.html', 'w').write(_bbb2.replace(_bbb2_old, _bbb2_new, 1))
+_sh_bbb = open('shop.html').read()
+_bbb_foot = 'A planner that respects reality</div>'
+assert _sh_bbb.count(_bbb_foot) == 1, 'shop $9 planner card footer changed'
+_bbb_links = ('<p style="margin-top:8px">Get it for $9 on '
+ '<a href="' + _BBB_WHOP + '" style="color:#ffd95e;font-weight:700">Whop</a>, or buy direct from us above and we keep 100%.</p></div>')
+open('shop.html', 'w').write(_sh_bbb.replace(_bbb_foot, 'A planner that respects reality' + _bbb_links, 1))
+print('old planner preview buy path applied')
+
+# ---------- POST-FIX: Master Bundle preview gets the Black Friday sale price, Nov 23 to 30 only (2026-11-16) ----------
+_BF_PV = open('preview-ai-prompts-master-bundle.html').read()
+_BF_PV_OLD = 'The bundle is $49'
+assert _BF_PV.count(_BF_PV_OLD) == 1, 'bundle preview $49 sentence count changed'
+_BF_SCRIPT = ('<script>(function(){var d=new Date();if(d>=new Date(2026,10,23)&&d<=new Date(2026,10,30,23,59,59))'
+ ' {var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);var n;'
+ 'while((n=w.nextNode())){if(n.nodeValue&&n.nodeValue.indexOf("The bundle is $49")>=0){n.nodeValue=n.nodeValue.replace("The bundle is $49","The bundle is $34.99 Nov 23 to 30 (was $49)");}}}})();</script>')
+assert '</body>' in _BF_PV
+open('preview-ai-prompts-master-bundle.html', 'w').write(_BF_PV.replace('</body>', _BF_SCRIPT + '</body>', 1))
+print('bundle preview Black Friday script applied')
+
 # ---------- POST-FIX: Advent bundle gets its exact store product links (Whop + Gumroad, both live at $9; added 2026-11-06, QA FAIL 12 website leg) ----------
 _ADV_WHOP = "https://whop.com/irish007/advent-devotional-bible-in-a-year-2027-tracker-bundle/"
 _ADV_GUM = "https://irish007.gumroad.com/l/jiiooh"
@@ -3035,7 +3774,10 @@ _CART_SNIPPET = r'''
 /* IN-CART-V1 */
 (function(){
 "use strict";
-var LS='in_cart_v1', CODES={FIRST15:0.15, THANKS20:0.20}, MAXQ=99;
+var LS='in_cart_v1', CODES={FIRST15:0.15, THANKS20:0.20, BLACKFRIDAY30:0.30}, MAXQ=99;
+/* BLACK FRIDAY 2026: BLACKFRIDAY30 runs Nov 23 to 30 only. It discounts single items only when the sale price stays at or above the 9.99 floor. */
+function bfOn(){var d=new Date();return d>=new Date(2026,10,23)&&d<=new Date(2026,10,30,23,59,59);}
+function codeRate(c){if(!c||!CODES[c])return 0;if(c==='BLACKFRIDAY30'&&!bfOn())return 0;return CODES[c];}
 var CART='\uD83D\uDED2', GIFT='\uD83C\uDF81', MAIL='\uD83D\uDCE7', HOME='\uD83C\uDFE0', SHARE='\u2197', OK='\u2713', XX='\u2715';
 function qs(s,r){return (r||document).querySelector(s);}
 function qsa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
@@ -3045,7 +3787,8 @@ function load(){try{var c=JSON.parse(localStorage.getItem(LS));if(c&&typeof c===
 var cart=load();
 function save(){try{localStorage.setItem(LS,JSON.stringify(cart));}catch(e){}}
 function isBundle(t){return /bundle/i.test(t);}
-function totals(){var sub=0,elig=0,n=0,k,it;for(k in cart.items){it=cart.items[k];sub+=it.price*it.qty;if(!isBundle(it.title))elig+=it.price*it.qty;n+=it.qty;}var rate=(cart.code&&CODES[cart.code])?CODES[cart.code]:0;var disc=Math.round(elig*rate*100)/100;return{sub:sub,disc:disc,total:sub-disc,n:n,rate:rate};}
+function bfEligible(it){if(isBundle(it.title))return false;if(/group license/i.test(it.title))return false;return it.price*0.7>=9.99;}
+function totals(){var sub=0,elig=0,n=0,k,it;for(k in cart.items){it=cart.items[k];sub+=it.price*it.qty;if(!isBundle(it.title)){if(cart.code==='BLACKFRIDAY30'){if(bfOn()&&bfEligible(it))elig+=it.price*it.qty;}else{elig+=it.price*it.qty;}}n+=it.qty;}var rate=codeRate(cart.code);var disc=Math.round(elig*rate*100)/100;return{sub:sub,disc:disc,total:sub-disc,n:n,rate:rate};}
 function addItem(title,price){var it=cart.items[title];if(it){it.qty=Math.min(MAXQ,it.qty+1);}else{cart.items[title]={title:title,price:price,qty:1,gift:{on:false,email:'',from:'',note:''}};}save();renderBar();}
 /* floating bar */
 var bar=document.createElement('div');bar.id='in-cartbar';document.body.appendChild(bar);
@@ -3083,7 +3826,7 @@ overlay.innerHTML='<div id="in-panel">'
  +'<div class="in-coderow"><input id="in-code" type="text" placeholder="Discount code" autocomplete="off"><button type="button" class="in-btn" id="in-apply">Apply</button></div>'
  +'<div class="in-codemsg" id="in-codemsg"></div>'
  +'<p class="in-note">Codes don\'t apply to bundles \u2014 bundles are already priced down.</p>'
- +'<p class="in-note" style="margin-top:12px">Pay the TOTAL with any method below and put <b>ORDER + your email</b> in the payment note \u2014 we match it up and deliver. Then tap '+MAIL+' Send Order so we have your items in writing. Prefer a store checkout? Each product is also on <a href="https://irish007.gumroad.com" style="color:#ffd95e">Gumroad</a> / <a href="https://whop.com/irish007/products" style="color:#ffd95e">Whop</a> / <a href="https://payhip.com/irish007" style="color:#ffd95e">Payhip</a>, where codes redeem automatically. Selected products are also on <a href="https://ko-fi.com/irish45412" style="color:#ffd95e">Ko-fi</a>. Gifts are emailed to the recipient with your note, from us.</p>'
+ +'<p class="in-note" style="margin-top:12px">Pay the TOTAL with any method below and put <b>ORDER + your email</b> in the payment note \u2014 we match it up and deliver. Then tap '+MAIL+' Send Order so we have your items in writing. Prefer a store checkout? Each product is also on <a href="https://irish007.gumroad.com" style="color:#ffd95e">Gumroad</a> / <a href="https://whop.com/irish007/products" style="color:#ffd95e">Whop</a> / <a href="https://payhip.com/irish007" style="color:#ffd95e">Payhip</a>, where codes redeem automatically. Gifts are emailed to the recipient with your note, from us.</p>'
  +'<p class="in-note">Cash App <b>$Irish0007</b> \u00B7 Zelle <b>chris007hanna@gmail.com</b> \u00B7 Chime <b>$Irish007</b> \u00B7 PayPal <b>chris007hanna@gmail.com</b> <span id="in-qrwrap"></span></p>'
  +'<div class="in-btnrow"><a class="in-btn" id="in-send" style="text-decoration:none;display:inline-block" href="#">'+MAIL+' Send Order</a><button type="button" class="in-btn ghost" id="in-copy">Copy Order Summary</button><span class="in-codemsg" id="in-copymsg"></span></div>'
  +'<pre id="in-summary" style="margin-top:10px"></pre>'
@@ -3134,7 +3877,7 @@ function renderPanel(){
   else{dr.style.display='none';}
   qs('#in-total',overlay).textContent=money(t.total);
   var msg=qs('#in-codemsg',overlay);
-  if(cart.code){msg.textContent=OK+' '+cart.code+' applied \u2014 '+(CODES[cart.code]*100)+'% off non-bundle items. Tap Apply with an empty box to clear.';}
+  if(cart.code){var r=codeRate(cart.code);if(r>0){msg.textContent=OK+' '+cart.code+' applied, '+(r*100)+'% off eligible non-bundle items. Tap Apply with an empty box to clear.';}else if(cart.code==='BLACKFRIDAY30'){msg.textContent='BLACKFRIDAY30 runs Nov 23 to 30 only. It is not active right now. Tap Apply with an empty box to clear.';}else{msg.textContent=OK+' '+cart.code+' applied. Tap Apply with an empty box to clear.';}}
   updateSummary();renderBar();
 }
 function updateSummary(){
@@ -3162,12 +3905,25 @@ itemsEl.addEventListener('input',function(e){
 qs('#in-apply',overlay).addEventListener('click',function(){
   var v=qs('#in-code',overlay).value.replace(/\s+/g,'').toUpperCase(),msg=qs('#in-codemsg',overlay);
   if(!v){cart.code=null;save();renderPanel();msg.textContent='Code cleared.';return;}
+  if(v==='BLACKFRIDAY30'&&!bfOn()){msg.textContent='BLACKFRIDAY30 starts Nov 23 and ends Nov 30.';return;}
   if(CODES[v]){cart.code=v;save();renderPanel();}
   else{msg.textContent='That code isn\'t active right now.';}
 });
 qs('#in-copy',overlay).addEventListener('click',function(){
   copyText(summaryText());qs('#in-copymsg',overlay).textContent='Copied '+OK;
 });
+/* BLACK FRIDAY 2026: show the banner and the bundle sale price Nov 23 to 30 only. Runs before card wiring so the cart reads the sale price. */
+(function bfSale(){
+  if(!bfOn())return;
+  var b=document.getElementById('bf-banner');if(b)b.style.display='block';
+  qsa('.book').forEach(function(card){
+    var bt=card.querySelector('.bt');if(!bt)return;
+    if(/MASTER BUNDLE/i.test(bt.textContent)){
+      var tp=card.querySelector('.tp');if(tp)tp.textContent='$34.99';
+      var s=card.querySelector('.s');if(s&&s.textContent.indexOf('Black Friday')<0)s.textContent+=' Black Friday Nov 23 to 30: was $49, now $34.99.';
+    }
+  });
+})();
 /* card wiring */
 function parseTp(txt){var m=/^\s*\$(\d+(?:\.\d{1,2})?)\s*$/.exec(txt||'');return m?parseFloat(m[1]):null;}
 function mkAdd(title,price,label){
@@ -3204,6 +3960,28 @@ for _cf in ('shop.html', 'books.html') + tuple(BOOK_DETAIL_FILES):
         _head, _tail = _ch.rsplit('</body>', 1)
         open(_cf, 'w').write(_head + _CART_SNIPPET + '</body>' + _tail)
         print(_cf + ' + cart', os.path.getsize(_cf))
+
+# ---------- POST-FIX: shop-only Thanksgiving sale JS (N767) ----------
+# thanksOn() and the thanks-banner line live in shop.html only (verified live:
+# GitHub code search finds thanksOn in shop.html alone). The shared cart JS on
+# the book pages does not carry them, so they are applied here, not in the snippet.
+_s3 = open('shop.html').read()
+_a_bf = "function bfOn(){var d=new Date();return d>=new Date(2026,10,23)&&d<=new Date(2026,10,30,23,59,59);}\nfunction codeRate(c)"
+assert _s3.count(_a_bf) == 1 and 'thanksOn' not in _s3
+_s3 = _s3.replace(_a_bf, "function bfOn(){var d=new Date();return d>=new Date(2026,10,23)&&d<=new Date(2026,10,30,23,59,59);}\nfunction thanksOn(){var d=new Date();return d>=new Date(2026,10,10)&&d<=new Date(2026,10,22,23,59,59);}\nfunction codeRate(c)", 1)
+_a_bs = "(function bfSale(){\n  if(!bfOn())return;"
+assert _s3.count(_a_bs) == 1
+_s3 = _s3.replace(_a_bs, "(function bfSale(){\n  if(thanksOn()){var t=document.getElementById('thanks-banner');if(t)t.style.display='block';}\n  if(!bfOn())return;", 1)
+# ---------- POST-FIX: gate THANKS20 in codeRate (universe audit 2026-11-23) ----------
+# THANKS20 expired Nov 22 but codeRate accepted it any time: only BLACKFRIDAY30
+# was date-gated, thanksOn() only hid the banner. Gate it here, shop-only (the
+# shared cart JS on book pages has no thanksOn), so the code dies with its banner.
+# Simulation-verified in the audit run; goes live on the next rebuild + push.
+_a_cr = "function codeRate(c){if(!c||!CODES[c])return 0;if(c==='BLACKFRIDAY30'&&!bfOn())return 0;return CODES[c];}"
+assert _s3.count(_a_cr) == 1
+_s3 = _s3.replace(_a_cr, "function codeRate(c){if(!c||!CODES[c])return 0;if(c==='BLACKFRIDAY30'&&!bfOn())return 0;if(c==='THANKS20'&&!thanksOn())return 0;return CODES[c];}", 1)
+open('shop.html','w').write(_s3)
+print('post-fix shop Thanksgiving JS applied')
 
 # ============ SERVICES EXPANSION — CAR DEALERS / PROPERTY / RENTAL HOSTS / INSURANCE (2026-10-13) ============
 def _guarantee_card():
@@ -3297,10 +4075,10 @@ if 'FOR CAR DEALERS' not in _ix6:
     _a6 = '<a class="card" href="localbusiness.html"'
     _p6 = _ix6.find(_a6)
     _e6 = _ix6.find('</a>', _p6) + 4
-    _x6 = card("cardealers.html", "&#128663; FOR CAR DEALERS", "Sales &amp; service: leads answered in 60 seconds around the clock, test drives booked, service bays filled, reviews collected.")
-    _x6 += card("propertymanagement.html", "&#127970; FOR PROPERTY MANAGERS", "Tenant questions answered and maintenance logged 24/7, showings scheduled, renewals chased, owners reported to monthly.")
-    _x6 += card("rentalhosts.html", "FOR AIRBNB &amp; VRBO HOSTS", "Five-star guest care on autopilot — plus your own booking page, so repeat guests skip the platform cut.")
-    _x6 += card("insurance.html", "FOR INSURANCE AGENTS", "Quote intake and renewal follow-up run for you — the money is in renewals, and we never let one slip.")
+    _x6 = piccard("cardealers.html", "&#128663; FOR CAR DEALERS", "Sales &amp; service: leads answered in 60 seconds around the clock, test drives booked, service bays filled, reviews collected.", "assets/vertical-cardealers.jpg", "Salesperson handing car keys to a customer in a showroom")
+    _x6 += piccard("propertymanagement.html", "&#127970; FOR PROPERTY MANAGERS", "Tenant questions answered and maintenance logged 24/7, showings scheduled, renewals chased, owners reported to monthly.", "assets/vertical-propertymanagement.jpg", "Property manager handing apartment keys to a new tenant")
+    _x6 += piccard("rentalhosts.html", "FOR AIRBNB &amp; VRBO HOSTS", "Five-star guest care on autopilot — plus your own booking page, so repeat guests skip the platform cut.", "assets/vertical-rentalhosts.jpg", "Cozy vacation rental living room with a welcome book and keys on the table")
+    _x6 += piccard("insurance.html", "FOR INSURANCE AGENTS", "Quote intake and renewal follow-up run for you — the money is in renewals, and we never let one slip.", "assets/vertical-insurance.jpg", "Insurance desk with green policy folders, a calculator, and a brass lamp")
     _ix6 = _ix6[:_e6] + _x6 + _ix6[_e6:]
     open('index.html','w').write(_ix6)
 
@@ -3373,12 +4151,24 @@ if 'FOR HOTELS &amp; MOTELS' not in _ix7:
     _p7 = _ix7.find(_a7)
     assert _p7 > 0
     _e7 = _ix7.find('</a>', _p7) + 4
-    _x7 = card("hotels.html", "&#127976; FOR HOTELS &amp; MOTELS", "Guest messaging on autopilot, five-star reviews on schedule, and direct bookings that skip the 15&ndash;25% platform cut.")
-    _x7 += card("taxi.html", "&#128663; FOR TAXI &amp; LIMO SERVICES", "Bookings taken on web and text around the clock, instant airport and event quotes, corporate accounts courted.")
-    _x7 += card("restaurants.html", "&#127869;&#65039; FOR RESTAURANTS", "Reservations and the waitlist handled for one flat monthly — never a per-cover fee — plus catering and private events.")
+    _x7 = piccard("hotels.html", "&#127976; FOR HOTELS &amp; MOTELS", "Guest messaging on autopilot, five-star reviews on schedule, and direct bookings that skip the 15&ndash;25% platform cut.", "assets/vertical-hotels.jpg", "Hotel front desk with a brass bell and green marble")
+    _x7 += piccard("taxi.html", "&#128663; FOR TAXI &amp; LIMO SERVICES", "Bookings taken on web and text around the clock, instant airport and event quotes, corporate accounts courted.", "assets/vertical-taxi.jpg", "Black limousine and yellow taxi outside a hotel entrance at night")
+    _x7 += piccard("restaurants.html", "&#127869;&#65039; FOR RESTAURANTS", "Reservations and the waitlist handled for one flat monthly — never a per-cover fee — plus catering and private events.", "assets/vertical-restaurants.jpg", "Host greeting guests in a candlelit restaurant dining room")
     _ix7 = _ix7[:_e7] + _x7 + _ix7[_e7:]
     open('index.html','w').write(_ix7)
     print('index.html + hotels/taxi/restaurants cards', os.path.getsize('index.html'))
+
+# ---- index.html card for Virtual Services (the tenth trade) ----
+_ix8 = open('index.html').read()
+if 'FOR VIRTUAL SERVICES' not in _ix8:
+    _a8 = '<a class="card" href="restaurants.html"'
+    _p8 = _ix8.find(_a8)
+    assert _p8 > 0
+    _e8 = _ix8.find('</a>', _p8) + 4
+    _x8 = piccard("virtual.html", "&#128187; FOR VIRTUAL SERVICES", "Audiobook production, podcast production, YouTube management, and a virtual front office, done for you from anywhere.", "assets/vertical-virtual.jpg", "Home office desk with a laptop, headphones, and a microphone")
+    _ix8 = _ix8[:_e8] + _x8 + _ix8[_e8:]
+    open('index.html','w').write(_ix8)
+    print('index.html + virtual services card', os.path.getsize('index.html'))
 
 
 # ============ LEGAL & DISCLOSURES PAGE (2026-10-13) ============
