@@ -1,12 +1,12 @@
 {
-  "updated_iso": "2026-12-05T10:52:20.897510-06:00",
-  "updated_display": "Dec 5, 2026, 10:52 AM CT",
+  "updated_iso": "2026-12-05T11:52:16.575077-06:00",
+  "updated_display": "Dec 5, 2026, 11:52 AM CT",
   "source": "live pull",
   "totals": {
     "channels": 19,
     "subs": 1591,
-    "views": 534442,
-    "likes": 12172,
+    "views": 534590,
+    "likes": 12177,
     "videos": 380,
     "comments": 435
   },
@@ -53,7 +53,7 @@
       "name": "Simple Survival",
       "subs": 1390,
       "views": 481479,
-      "likes": 10701,
+      "likes": 10706,
       "videos": 52,
       "comments": 307,
       "shorts": 31,
@@ -61,8 +61,8 @@
       "breakout": {
         "id": "PW7aRa9qBk4",
         "title": "Water Pie 1932: The Pie Made From Almost Nothing #shorts",
-        "views": 296305,
-        "likes": 7125
+        "views": 296588,
+        "likes": 7130
       },
       "engagement_pct": 2.22,
       "handle": "@simplesurvivalhq",
@@ -242,7 +242,7 @@
     "UCr4Chp7whht_UR9syZJ-1Ww": {
       "name": "Micro Farmer",
       "subs": 72,
-      "views": 16714,
+      "views": 16862,
       "likes": 516,
       "videos": 28,
       "comments": 47,
@@ -254,7 +254,7 @@
         "views": 2489,
         "likes": 71
       },
-      "engagement_pct": 3.09,
+      "engagement_pct": 3.06,
       "handle": "@microfarmerofficial",
       "avatar": "https://yt3.ggpht.com/CSwmSqRmgTz_MtJqW06RjB88hQ2vyUK14zIMdTGJsTbTnQewh56tYNKTrVOWOJ4txSxCu-YUtQ=s800-c-k-c0x00ffffff-no-rj"
     },
