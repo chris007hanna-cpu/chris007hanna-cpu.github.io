@@ -3578,9 +3578,9 @@ def _pv_head(t):
     _d = _html.escape(_pv_desc(t), quote=True)
     return ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="UTF-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
-            '<title>' + t + ' &mdash; Look Inside | Irish + Nova</title>\n'
+            '<title>' + t + ': Look Inside | Irish + Nova</title>\n'
             '<meta name="description" content="' + _d + '">\n'
-            '<meta property="og:type" content="website"><meta property="og:title" content="' + t + ' &mdash; Look Inside | Irish + Nova"><meta property="og:description" content="' + _d + '">\n'
+            '<meta property="og:type" content="website"><meta property="og:title" content="' + t + ': Look Inside | Irish + Nova"><meta property="og:description" content="' + _d + '">\n'
             '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
             '<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">\n'
             '<style>' + CSS + '\n'
