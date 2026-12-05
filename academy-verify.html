@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify a Certificate | Irish + Nova Academy</title><meta name="description" content="Verify an Irish + Nova Academy certificate of completion. Enter a certificate ID to confirm the student, the course, and the completion date on record.">
+<meta property="og:type" content="website"><meta property="og:title" content="Verify a Certificate | Irish + Nova Academy"><meta property="og:description" content="Verify an Irish + Nova Academy certificate of completion. Enter a certificate ID to confirm the student, the course, and the completion date on record.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}
+::selection{background:#d4af37;color:#111}
+body{background:#090b09;color:#ece9e0;font-family:'Barlow',sans-serif;min-height:100vh;
+background-image:radial-gradient(ellipse at 50% -10%,rgba(34,197,94,.14),transparent 60%),radial-gradient(ellipse at 85% 110%,rgba(212,175,55,.08),transparent 55%)}
+.wrap{max-width:760px;margin:0 auto;padding:26px 20px 52px}
+nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:26px}
+nav a{color:#a3b5a4;text-decoration:none;font-family:'Oswald',sans-serif;font-size:.84rem;letter-spacing:.1em;
+padding:7px 13px;border:1px solid #2c352a;border-radius:999px;background:#10130f;text-transform:uppercase;white-space:nowrap}
+nav a:hover{border-color:#d4af37;color:#ffd95e}
+nav a.on{color:#ffd95e;border-color:#d4af37;background:#171c12}
+header{text-align:center;margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid #232a20}
+header img{width:108px;height:108px;border-radius:50%;border:3px solid #d4af37;box-shadow:0 0 34px rgba(212,175,55,.32);object-fit:cover}
+h1{font-family:'Oswald',sans-serif;font-size:2.2rem;font-weight:600;letter-spacing:.05em;margin-top:14px;color:#fff}
+.tag{color:#a3b5a4;font-size:1.02rem;margin-top:5px}
+.tag b{color:#d4af37}
+.card{display:block;color:#ece9e0;background:linear-gradient(165deg,#151a13,#0f120e);
+border:1px solid #2c352a;border-radius:14px;padding:19px;margin:12px 0}
+.card .t{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.03em;color:#fff;margin-bottom:8px}
+.card p{color:#c9cfc0;line-height:1.55;margin:6px 0}
+label{display:block;font-family:'Oswald',sans-serif;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:#a3b5a4;margin:14px 0 6px}
+input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #37402f;background:#0b0f0b;color:#fff;font-size:1rem;font-family:'Barlow',sans-serif}
+input:focus{outline:2px solid #ffd95e;outline-offset:1px}
+button{margin-top:18px;width:100%;padding:15px 12px;border-radius:12px;border:1px solid #d4af37;cursor:pointer;
+background:#d4af37;color:#111;font-family:'Oswald',sans-serif;font-weight:700;font-size:1.02rem;letter-spacing:.05em;text-transform:uppercase}
+button:hover{background:#ffd95e}
+#result{margin-top:16px;display:none}
+#result.ok{display:block;border-color:#d4af37}
+#result.bad{display:block;border-color:#a33}
+#result .big{font-family:'Oswald',sans-serif;font-size:1.25rem;color:#ffd95e}
+#result.bad .big{color:#f08a8a}
+.small{color:#8b9c8d;font-size:.86rem;line-height:1.5}
+a{color:#ffd95e}
+footer{text-align:center;color:#8b9c8d;font-size:.85rem;margin-top:30px;line-height:1.6}
+</style></head>
+<body><div class="wrap">
+<nav>
+<a href="index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="books.html">Books</a>
+<a href="academy-verify.html" class="on">Verify a Certificate</a>
+<a href="legal.html">Legal</a>
+</nav>
+<header>
+<img src="assets/logo.jpg" alt="Irish + Nova coin">
+<h1>Verify a Certificate of Completion</h1>
+<p class="tag">Every certificate we issue carries a unique ID. <b>Check it against our record here.</b></p>
+</header>
+
+<div class="card">
+<div class="t">Certificate lookup</div>
+<p>Enter the certificate ID exactly as it is printed on the certificate, for example INA-BART-202612-0007. Adding the student's last name is optional and narrows the match.</p>
+<label for="certid">Certificate ID</label>
+<input id="certid" type="text" autocomplete="off" placeholder="INA-____-______-____">
+<label for="lastname">Student last name (optional)</label>
+<input id="lastname" type="text" autocomplete="off" placeholder="Last name">
+<button id="go" type="button">Verify</button>
+<div id="result" class="card"></div>
+</div>
+
+<div class="card">
+<div class="t">How our verification works</div>
+<p>When a student completes one of our courses and passes its graded test at the required mark, we log the certificate in our registry with a unique ID and issue the certificate from that record. This page checks the ID you enter against that registry and answers with what the record shows: the student's name, the course, the completion date, and whether the certificate is valid or has been revoked.</p>
+<p>The registry on this page holds only what a verifier needs: the ID, the name, the course, the date, and the status. It never holds scores, email addresses, or order details.</p>
+<p class="small">One honest limit: verification confirms that we issued the certificate and that it is in good standing. It cannot prove that the person showing you a printed copy is the person named on it. If a certificate matters for a job or a contract, ask the holder for ID that matches the name on the certificate.</p>
+</div>
+
+<div class="card">
+<div class="t">What our certificates are</div>
+<p>Our certificates are certificates of completion from Irish + Nova Academy, a private training school. They record that a named student finished a named course and passed its final test. They are not accredited credentials, they carry no university credit, and they are not a government license or a substitute for any legally required certification. Our full terms are on our <a href="legal.html">Legal and Disclosures</a> page.</p>
+</div>
+
+<footer>Irish + Nova Academy. Certificates of completion, issued on the record and verifiable here.<br>
+<a href="legal.html">Legal and Disclosures</a></footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('go'), box=document.getElementById('result');
+  function show(ok, html){ box.className='card '+(ok?'ok':'bad'); box.style.display='block'; box.innerHTML=html; }
+  btn.addEventListener('click', function(){
+    var id=document.getElementById('certid').value.trim().toUpperCase();
+    var ln=document.getElementById('lastname').value.trim().toLowerCase();
+    if(!id){ show(false,'<p class="big">Enter a certificate ID</p><p>The ID is printed on the certificate, under the score.</p>'); return; }
+    fetch('academy-certs.json').then(function(r){ return r.json(); }).then(function(data){
+      var rows=(data.certificates||[]).filter(function(c){ return c.cert_id.toUpperCase()===id; });
+      if(ln){ rows=rows.filter(function(c){ return c.student_name.toLowerCase().indexOf(ln)>-1; }); }
+      if(!rows.length){ show(false,'<p class="big">No certificate on record</p><p>No certificate with ID <b>'+id+'</b> appears in our registry. Check the ID for typos, or contact us through the website if you believe this is an error.</p>'); return; }
+      var c=rows[0];
+      if((c.status||'').toUpperCase()==='REVOKED'){
+        show(false,'<p class="big">Certificate revoked</p><p>Certificate <b>'+c.cert_id+'</b> was issued to <b>'+c.student_name+'</b> for <b>'+c.course+'</b> and was revoked on '+c.revocation_date+'. It is not in good standing.</p>');
+      } else {
+        show(true,'<p class="big">Certificate valid</p><p>Certificate <b>'+c.cert_id+'</b><br>Student: <b>'+c.student_name+'</b><br>Course: <b>'+c.course+'</b><br>Completion date: <b>'+c.completion_date+'</b></p>');
+      }
+    }).catch(function(){ show(false,'<p class="big">Registry unavailable</p><p>We could not load the registry just now. Try again in a moment.</p>'); });
+  });
+})();
+</script>
+</body></html>
