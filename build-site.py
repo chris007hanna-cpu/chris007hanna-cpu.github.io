@@ -661,7 +661,7 @@ def linkify(html, self_href=None):
 def page(title, desc, active, h1, tag, body, script=""):
     primary = [("index.html","HOME"),("books.html","BOOKS"),("shop.html","SHOP")]
     groups = [
-        ("services.html","SERVICES",[("services.html","Services Overview"),("realestate.html","Real Estate"),("localbusiness.html","Local Business"),("cardealers.html","Car Dealers"),("propertymanagement.html","Property Management"),("rentalhosts.html","Airbnb &amp; VRBO Hosts"),("insurance.html","Insurance Agents"),("hotels.html","Hotels &amp; Motels"),("taxi.html","Taxi &amp; Limo Services"),("restaurants.html","Restaurants &amp; Hospitality"),("virtual.html","Virtual Services"),("sell.html","Sell With Us")]),
+        ("services.html","SERVICES",[("services.html","Services Overview"),("realestate.html","Real Estate"),("localbusiness.html","Local Business"),("cardealers.html","Car Dealers"),("propertymanagement.html","Property Management"),("rentalhosts.html","Airbnb &amp; VRBO Hosts"),("insurance.html","Insurance Agents"),("hotels.html","Hotels &amp; Motels"),("taxi.html","Taxi &amp; Limo Services"),("restaurants.html","Restaurants &amp; Hospitality"),("virtual.html","Virtual Services"),("sell.html","Sell With Us"),("we-sell-for-you.html","We Sell For You")]),
         ("talent.html","TALENT",[("talent.html","Talent Hub"),("artists.html","Artists"),("models.html","Models"),("glamour.html","Glamour"),("djs.html","DJs"),("actors.html","Actors &amp; Voice"),("singers.html","Singers"),("creators.html","Creators"),("athletes.html","Athletes"),("comedians.html","Comedians"),("podcasters.html","Podcasters")]),
     ]
     tail = [("watch.html","WATCH"),("sleep.html","SLEEP"),("apps.html","APPS"),("christmas-list.html","CHRISTMAS LIST")]
@@ -671,7 +671,7 @@ def page(title, desc, active, h1, tag, body, script=""):
         drop = "".join('<a href="%s"%s>%s</a>' % (u, ' class="on"' if u == active else '', n) for u, n in kids)
         nav += '<span class="ngrp"><a href="%s"%s>%s</a><span class="drop">%s</span></span>' % (hub, on, label, drop)
     nav += "".join('<a href="%s"%s>%s</a>' % (u, ' class="on"' if u == active else '', n) for u, n in tail)
-    fmap_items = [("index.html","Home"),("books.html","Books"),("shop.html","Shop"),("sell.html","Sell"),("sleep.html","Sleep"),("watch.html","Watch"),("apps.html","Apps"),("christmas-list.html","Christmas List"),("services.html","Services"),("realestate.html","Real Estate"),("localbusiness.html","Local Business"),("cardealers.html","Car Dealers"),("propertymanagement.html","Property Management"),("rentalhosts.html","Airbnb &amp; VRBO"),("insurance.html","Insurance"),("hotels.html","Hotels &amp; Motels"),("taxi.html","Taxi &amp; Limo"),("restaurants.html","Restaurants"),("virtual.html","Virtual Services"),("talent.html","Talent"),("artists.html","Artists"),("models.html","Models"),("glamour.html","Glamour"),("djs.html","DJs"),("actors.html","Actors"),("singers.html","Singers"),("creators.html","Creators"),("athletes.html","Athletes"),("comedians.html","Comedians"),("podcasters.html","Podcasters"),("legal.html","Legal")]
+    fmap_items = [("index.html","Home"),("books.html","Books"),("shop.html","Shop"),("sell.html","Sell"),("we-sell-for-you.html","We Sell For You"),("sleep.html","Sleep"),("watch.html","Watch"),("apps.html","Apps"),("christmas-list.html","Christmas List"),("services.html","Services"),("realestate.html","Real Estate"),("localbusiness.html","Local Business"),("cardealers.html","Car Dealers"),("propertymanagement.html","Property Management"),("rentalhosts.html","Airbnb &amp; VRBO"),("insurance.html","Insurance"),("hotels.html","Hotels &amp; Motels"),("taxi.html","Taxi &amp; Limo"),("restaurants.html","Restaurants"),("virtual.html","Virtual Services"),("talent.html","Talent"),("artists.html","Artists"),("models.html","Models"),("glamour.html","Glamour"),("djs.html","DJs"),("actors.html","Actors"),("singers.html","Singers"),("creators.html","Creators"),("athletes.html","Athletes"),("comedians.html","Comedians"),("podcasters.html","Podcasters"),("legal.html","Legal")]
     fmap = " &middot; ".join('<a href="%s">%s</a>' % (u, n) for u, n in fmap_items)
     _pg = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
@@ -3073,11 +3073,13 @@ shop2 += prow("&#129302; 54 AI Prompts for Local Business Marketing", "$19", "Go
 shop2 += prow("&#129302; 54 AI Prompts for YouTubers &amp; Podcasters", "$19", "Titles, scripts, show notes and clip plans that grow a channel honestly. Full details on Gumroad.", href="https://irish007.gumroad.com/l/jfbnug", blurb=_psyn("gumroad-youtubers-podcasters"))
 shop2 += prow("&#128218; HANNA PRESS COMPLETE LIBRARY", "$29", "All 17 Hanna Press books in one EPUB bundle. Full details on Gumroad.", href="https://irish007.gumroad.com/l/rrtmpa", blurb=_psyn("gumroad-hanna-press-library"))
 shop2 += prow("&#127836; DEPRESSION ERA HOBO RECIPES", "$7", "11 recipes from our Simple Survival episodes, printable one per page. Full details on Gumroad.", href="https://irish007.gumroad.com/l/ywaika", blurb=_psyn("gumroad-hobo-recipes"))
-shop2 += prow("&#127836; ONE-POT WINTER SOUPS COOKBOOK", "$9", "10 cheap winter soups from the One Pot Broke Kitchen, one pot, one burner, full estimated cost on every page. Full details on Gumroad.", shop_pv("one-pot-winter-soups-cookbook"), href=pv_href("one-pot-winter-soups-cookbook"), blurb=_psyn("one-pot-winter-soups-cookbook"))
+shop2 += prow("&#127836; ONE-POT WINTER SOUPS COOKBOOK", "$9", "10 cheap winter soups from the One Pot Broke Kitchen, one pot, one burner, full estimated cost on every page. Full details on Gumroad.", shop_pv("one-pot-winter-soups-cookbook"), href="https://irish007.gumroad.com/l/fiyei", blurb=_psyn("one-pot-winter-soups-cookbook"))  # B130 (2026-12-07): title links direct to Gumroad like the other standalone Gumroad rows; Look Inside button still reaches the preview
 shop2 += prow("&#127916; FACELESS CHANNEL LAUNCH KIT", "$19", "Niche picker, 30 day calendar, script templates and thumbnail prompts. Full details on Gumroad.", href="https://irish007.gumroad.com/l/ndjheo", blurb=_psyn("gumroad-faceless-launch-kit"))
 _PACK_COUNTS = {"Real Estate Agents": 53, "Teachers": 48, "Fitness Coaches": 48, "Freelancers": 45, "Etsy Sellers": 53}
 for n in ["Lawyers","Dentists","Mortgage Brokers","Real Estate Agents","Teachers","Fitness Coaches","Freelancers","Etsy Sellers","HR Managers","Photographers","Property Managers","Restaurants","Accountants & Bookkeepers","Florists"]:
-    shop2 += prow("&#129302; " + str(_PACK_COUNTS.get(n, 52)) + " AI Prompts for " + n, "$19", "Copy-paste prompts that do the busywork", shop_pv(PACK_SLUG[n]), href=pv_href(PACK_SLUG[n]), blurb=_psyn(PACK_SLUG[n]))
+    # B130 (2026-12-07): the Accountants pack is one of the two newest products with no buy path; its title links direct to Gumroad like the other standalone Gumroad rows. The Look Inside button still reaches the preview.
+    _pack_href = "https://irish007.gumroad.com/l/mkwygb" if n == "Accountants & Bookkeepers" else pv_href(PACK_SLUG[n])
+    shop2 += prow("&#129302; " + str(_PACK_COUNTS.get(n, 52)) + " AI Prompts for " + n, "$19", "Copy-paste prompts that do the busywork", shop_pv(PACK_SLUG[n]), href=_pack_href, blurb=_psyn(PACK_SLUG[n]))
 shop2 += prow("&#129302; 52 AI Prompts for Wedding Planners", "$19", "Copy-paste prompts that do the busywork", shop_pv("ai-prompts-wedding-planners"), href=pv_href("ai-prompts-wedding-planners"), blurb=_psyn("ai-prompts-wedding-planners"))
 shop2 += prow("&#129302; 52 AI Prompts for Plumbers &amp; HVAC Pros", "$19", "Copy-paste prompts that do the busywork", shop_pv("ai-prompts-plumbers-hvac"), href=pv_href("ai-prompts-plumbers-hvac"), blurb=_psyn("ai-prompts-plumbers-hvac"))
 shop2 += prow("&#129302; 50 AI Prompts for Small Business", "$19", "Copy-paste prompts that do the busywork", shop_pv("ai-prompts-small-business"), href=pv_href("ai-prompts-small-business"), blurb=_psyn("ai-prompts-small-business"))
@@ -3169,10 +3171,107 @@ sell_body += card("#", "2&#65039;&#8419; WE SELL IT", "We create the sales posts
 sell_body += card("#", "3&#65039;&#8419; YOU GET PAID", "You handle only the pickup. When it sells, we collect a percentage: the split is agreed with you BEFORE anything lists. No sale, no cost to you. Ever.")
 sell_body += '<div class="sec">Rather just message us?</div>'
 sell_body += card("https://www.facebook.com/Irish00007", "&#128216; MESSAGE ON FACEBOOK", "Send your pics and price in a message instead: same deal, nationwide.")
+sell_body += card("we-sell-for-you.html", "&#128176; SELLING ONLINE INSTEAD? WE SELL FOR YOU", "Shippable items, collectibles, and closets: our consignment page lists them across eBay, Mercari, Etsy, and more, with every platform fee shown up front and a fee calculator to run your numbers.")
 sell_body += '<p class="note">Serving sellers nationwide. Furniture, tools, electronics, vehicles, collections: if it\'s legal and yours, we\'ll move it.</p>'
 sell_body = sell_body.replace('href="#"', 'href="sell.html"')
 open('sell.html','w').write(page("Sell Your Stuff: Consignment by Irish", "Sell your stuff nationwide with Irish + Nova: send photos and your price, we list it, handle every buyer, and schedule the pickup — paid when it sells.", "sell.html", "SELL YOUR STUFF", "You set the price. <b>We do the work.</b>", sell_body))
 print('sell.html', __import__('os').path.getsize('sell.html'))
+
+# ---------- WE SELL FOR YOU: consignment intake (built Dec 5, 2026) ----------
+WSFY_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSddOJP5Vt2wcM0fCGetQLECWKFZe9_nuyET9syV2sQiAic7fQ/viewform"
+WSFY_PLATS = [
+ ("ebay", "eBay", "13.6% of the total sale, plus $0.40 per order, in most categories"),
+ ("fbm", "Facebook Marketplace", "Free for local pickup. 10% on shipped orders, $0.80 minimum"),
+ ("mercari", "Mercari", "10% selling fee on the item price plus buyer paid shipping"),
+ ("etsy", "Etsy", "6.5% transaction fee, plus 3% and $0.25 payment processing, plus a $0.20 listing fee"),
+ ("offerup", "OfferUp", "Free for local pickup. OfferUp ended nationwide shipping in October 2025, so local is the play"),
+ ("craigslist", "Craigslist", "Free to post most items and no commission. Vehicles carry a $5 posting fee"),
+ ("poshmark", "Poshmark", "20% on sales of $15 or more. Flat $2.95 on sales under $15"),
+ ("vinted", "Vinted", "No seller fee at all. Buyers pay the protection fee"),
+ ("thredup", "thredUP", "Consignment scale: you receive 3% on a $5 sale, up to 80% on a $200 sale, plus a service fee per bag"),
+ ("realreal", "The RealReal", "Luxury consignment: you receive 20% under $100, up to 85% on top tier pieces"),
+ ("grailed", "Grailed", "6% under $120 with a $1.99 minimum, 9% at $120 and up, plus 3.49% and $0.49 payment processing"),
+ ("depop", "Depop", "No selling fee in the US. Payment processing is 3.3% plus $0.45"),
+ ("bst", "Local Buy Sell Trade groups", "No platform fee. Local buyers, local pickup"),
+]
+wsfy_body = card(WSFY_FORM, "&#128228; UPLOAD YOUR ITEMS: THE 2 MINUTE INTAKE FORM", "Your name, your item, your price, and where you want it listed. That is all we need to start selling for you.", True)
+wsfy_body += '<div class="sec">How it works</div>'
+wsfy_body += card("#", "1&#65039;&#8419; YOU SEND IT", "Fill the intake form: what it is, honest condition notes, your asking price, and photo links if you have them. No account, no upfront cost, no obligation. You keep the item until it sells.")
+wsfy_body += card("#", "2&#65039;&#8419; WE SELL IT", "We write the listings, post them on the marketplaces you pick, answer every buyer message, weed out the flakes and scammers, and coordinate the pickup or the shipment.")
+wsfy_body += card("#", "3&#65039;&#8419; YOU GET PAID", "When your item sells, the platform takes its fee, we take our commission, and the rest is yours. No sale, no commission. Ever.")
+wsfy_body += '<div class="sec">Pick your platforms</div>'
+wsfy_body += '<p class="note">Tick every place you want your item working. The fee beside each name is what that platform charges the seller, checked December 5, 2026 against the published fee pages. Platform fees are charged by the platform and passed through to you, the seller, exactly as charged. We never cover platform fees and we never mark them up. Looking for Letgo? Letgo merged into OfferUp back in 2020, so the OfferUp box covers it.</p>'
+wsfy_body += '<style>.plat{display:block;background:#101410;border:1px solid #2a332a;border-radius:10px;padding:10px 12px;margin:8px 0}.plat input{transform:scale(1.3);margin-right:10px}.pname{font-weight:700;color:#ece9e0}.pfee{display:block;color:#b9bfae;font-size:.92em;margin:2px 0 0 30px}.calc{background:#101410;border:1px solid #2a332a;border-radius:10px;padding:14px;margin:10px 0}.calc label{display:block;margin:10px 0;color:#ece9e0;font-weight:600}.calc input[type=number],.calc input[type=text]{width:100%;padding:10px;border-radius:8px;border:1px solid #2a332a;background:#090b09;color:#ece9e0;font-size:1em;margin-top:4px}.calc button{background:#d4af37;color:#111;font-weight:700;border:0;border-radius:8px;padding:12px 18px;font-size:1em;cursor:pointer;margin-top:10px}#wsfy-results{margin-top:14px}#wsfy-results table{width:100%;border-collapse:collapse}#wsfy-results th,#wsfy-results td{border-bottom:1px solid #2a332a;padding:8px 6px;text-align:left;color:#ece9e0}#wsfy-results th{color:#d4af37}</style>'
+for _pid, _pname, _pfee in WSFY_PLATS:
+    wsfy_body += '<label class="plat"><input type="checkbox" class="wsfy-plat" value="' + _pid + '"><span class="pname">' + _pname + '</span><span class="pfee">' + _pfee + '</span></label>'
+wsfy_body += '<div class="sec">What our help costs</div>'
+wsfy_body += card("#", "&#128176; OUR COMMISSION: 20%", "One flat rate for the whole job: listing, photos reviewed, buyer messages, scam screening, and pickup or shipping coordination. Agreed with you before anything lists, and charged only when your item sells.")
+wsfy_body += card("#", "&#127903;&#65039; PROMO CODES CUT OUR COMMISSION", "Have a promo code? Put it on the intake form. Promo codes discount our commission only, never the platform fee. Launch promo: NOVA10 takes 10% off our commission.")
+wsfy_body += card("#", "&#10084;&#65039; FRIENDS AND FAMILY: 0%", "Select friends and family sell at 0% commission with the friends and family code. You still cover whatever fee your platform charges, because that part was never ours to waive.")
+wsfy_body += '<div class="sec">Run your numbers</div>'
+wsfy_body += '<div class="calc"><label>Expected sale price (USD)<input id="wsfy-price" type="number" min="0" step="0.01" value="100"></label><label>Promo code (optional)<input id="wsfy-promo" type="text" placeholder="Promo code"></label><button type="button" onclick="wsfyCalc()">CALCULATE MY CUT</button><div id="wsfy-results"></div><p class="note">Tick your platforms in the Pick your platforms section above, then calculate. The Facebook Marketplace estimate uses the shipped order rate; a local pickup sale there carries no platform fee. thredUP and The RealReal pay on their own consignment scales, so treat those two rows as rough comparisons. Estimates only: platforms can change fees at any time, and your commission is figured on the final sale price.</p></div>'
+wsfy_body += '<div class="sec">Get the app</div>'
+wsfy_body += card("we-sell-for-you.apk", "&#129302; DOWNLOAD FOR ANDROID", "Our We Sell For You app: the intake form and the fee calculator in your pocket. Download the APK and install it.")
+wsfy_body += '<div class="calc"><p style="color:#ece9e0"><b>Install this page as an app:</b> on Android, tap the install button when it appears below, or open your browser menu and choose Install app or Add to Home screen. On iPhone, open this page in Safari, tap Share, then tap Add to Home Screen.</p><button type="button" id="wsfy-install" style="display:none" onclick="wsfyInstall()">INSTALL THE APP</button></div>'
+wsfy_body += '<div class="sec">The fine print</div>'
+wsfy_body += '<p class="note">How the money works, in plain language. Platform fees: every marketplace charges its own seller fees, shown above as of December 2026. Those fees are charged by the platform, deducted by the platform, and passed through to you, the seller, exactly as charged. We never cover platform fees and we never mark them up. Our commission is 20 percent of the final sale price, agreed before anything lists, and charged only when your item sells. Promo codes discount our commission only, never a platform fee, one code per item, and the friends and family setting takes our commission to 0 percent for select friends and family at our discretion. No guarantees: we do not guarantee that an item will sell, what it will sell for, or how long it will take. Buyers can back out, prices can move, and platforms can change their fees at any time. Your item stays yours until it sells, and you can pull it back any time before a sale is final. Items must be legal to sell and yours to sell. When a sale needs shipping, its cost comes out of the sale unless we agree otherwise first. Payouts are made after the platform releases the funds and any return window closes.</p>'
+wsfy_body += card("legal.html", "&#9878;&#65039; FULL LEGAL AND DISCLOSURES PAGE", "Every disclosure for our books, products, and services lives on one page, including the affiliate, earnings, and AI use disclosures.")
+wsfy_body += card("https://www.facebook.com/Irish00007", "&#128216; RATHER JUST MESSAGE US?", "Send your pics and price in a Facebook message instead: same deal, same rates.")
+wsfy_body = wsfy_body.replace('href="#"', 'href="we-sell-for-you.html"')
+WSFY_JS = '''<script>
+var WSFY_NAMES = {ebay: "eBay", fbm: "Facebook Marketplace", mercari: "Mercari", etsy: "Etsy", offerup: "OfferUp", craigslist: "Craigslist", poshmark: "Poshmark", vinted: "Vinted", thredup: "thredUP", realreal: "The RealReal", grailed: "Grailed", depop: "Depop", bst: "Local Buy Sell Trade groups"};
+function wsfyFee(id, p) {
+  if (id === "ebay") return p * 0.136 + 0.40;
+  if (id === "fbm") return Math.max(p * 0.10, 0.80);
+  if (id === "mercari") return p * 0.10;
+  if (id === "etsy") return p * 0.095 + 0.45;
+  if (id === "poshmark") return p < 15 ? 2.95 : p * 0.20;
+  if (id === "grailed") { var c = p < 120 ? Math.max(p * 0.06, 1.99) : p * 0.09; return c + p * 0.0349 + 0.49; }
+  if (id === "depop") return p * 0.033 + 0.45;
+  if (id === "thredup") {
+    var a = [[5, 3], [20, 15], [50, 30], [100, 60], [200, 80]], s = 80, i;
+    if (p <= 5) { s = 3; } else if (p < 200) { for (i = 1; i < a.length; i++) { if (p <= a[i][0]) { s = a[i-1][1] + (a[i][1] - a[i-1][1]) * (p - a[i-1][0]) / (a[i][0] - a[i-1][0]); break; } } }
+    return p * (1 - s / 100);
+  }
+  if (id === "realreal") { var s2 = p < 100 ? 20 : p < 150 ? 30 : p < 200 ? 45 : p < 300 ? 55 : p < 750 ? 60 : p < 5000 ? 65 : 70; return p * (1 - s2 / 100); }
+  return 0;
+}
+function wsfyMoney(n) { return "$" + n.toFixed(2); }
+function wsfyCalc() {
+  var price = parseFloat(document.getElementById("wsfy-price").value) || 0;
+  var code = (document.getElementById("wsfy-promo").value || "").trim().toUpperCase();
+  var rate = 0.20, note = "";
+  if (code === "IRISHFAM") { rate = 0; note = "Friends and family code applied: our commission is 0%."; }
+  else if (code === "NOVA10") { rate = 0.18; note = "Launch promo applied: 10% off our commission, now 18%."; }
+  else if (code) { note = "That code is not recognized, so the standard 20% commission is shown."; }
+  var boxes = document.querySelectorAll(".wsfy-plat:checked");
+  var out = document.getElementById("wsfy-results");
+  if (!boxes.length) { out.innerHTML = "<p class=\\"note\\">Tick at least one platform above first.</p>"; return; }
+  var html = "<table><tr><th>Platform</th><th>Platform fee</th><th>Our commission</th><th>You keep</th></tr>";
+  boxes.forEach(function (b) {
+    var fee = wsfyFee(b.value, price);
+    var comm = price * rate;
+    var net = price - fee - comm;
+    html += "<tr><td>" + WSFY_NAMES[b.value] + "</td><td>" + wsfyMoney(fee) + "</td><td>" + wsfyMoney(comm) + "</td><td><b>" + wsfyMoney(net) + "</b></td></tr>";
+  });
+  html += "</table>";
+  if (note) { html += "<p class=\\"note\\">" + note + "</p>"; }
+  out.innerHTML = html;
+}
+(function () {
+  var l = document.createElement("link"); l.rel = "manifest"; l.href = "we-sell-manifest.webmanifest"; document.head.appendChild(l);
+  var at = document.createElement("link"); at.rel = "apple-touch-icon"; at.href = "assets/we-sell/apple-touch-icon.png"; document.head.appendChild(at);
+  var m1 = document.createElement("meta"); m1.name = "apple-mobile-web-app-capable"; m1.content = "yes"; document.head.appendChild(m1);
+  var m2 = document.createElement("meta"); m2.name = "theme-color"; m2.content = "#090b09"; document.head.appendChild(m2);
+  if ("serviceWorker" in navigator) { navigator.serviceWorker.register("we-sell-sw.js").catch(function () {}); }
+})();
+var wsfyPrompt = null;
+window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); wsfyPrompt = e; var b = document.getElementById("wsfy-install"); if (b) { b.style.display = "block"; } });
+function wsfyInstall() { if (wsfyPrompt) { wsfyPrompt.prompt(); wsfyPrompt.userChoice.then(function () { wsfyPrompt = null; }); } }
+</script>'''
+open('we-sell-for-you.html','w').write(page("We Sell For You: Consignment Selling Service | Irish + Nova", "We Sell For You by Irish + Nova: send us your items, we list and sell them across eBay, Mercari, Etsy and more, handle every buyer, and you get paid today.", "we-sell-for-you.html", "WE SELL FOR YOU", "You set the price. <b>We do the work.</b>", wsfy_body, WSFY_JS))
+print('we-sell-for-you.html', __import__('os').path.getsize('we-sell-for-you.html'))
+
 
 # ---------- POST-FIX: course tile on shop ----------
 # (Black Belt card REMOVED 2026-11-11, N504: the WATCH generator list at line ~1163
@@ -3704,6 +3803,32 @@ _adv_links = ('<p style="margin-top:8px">Get it for $9 on '
 open('shop.html', 'w').write(_sh9.replace(_adv_foot, 'Two printable PDFs, 28 pages each \u00b7 US Letter \u00b7 Buy once, use every year' + _adv_links, 1))
 print('advent store links applied')
 
+# ---------- POST-FIX: two newest products get exact store links on their previews (B130, 2026-12-07) ----------
+# QA Dec 7: One-Pot Winter Soups ($9) and 52 AI Prompts for Accountants ($19) had no buy path anywhere on the site.
+# All six store URLs verified live 2026-12-07 20:4x CST (Gumroad/Whop 200 via curl; Payhip $9.00/$19.00 InStock via page read).
+_SOUP_GUM = "https://irish007.gumroad.com/l/fiyei"
+_SOUP_WHOP = "https://whop.com/irish007/products/one-pot-winter-soups-cookbook-10-cheap-winter-soups-one-pot-one-burner/"
+_SOUP_PAY = "https://payhip.com/b/4q9kP"
+_ACCT_GUM = "https://irish007.gumroad.com/l/mkwygb"
+_ACCT_WHOP = "https://whop.com/irish007/52-ai-prompts-for-accountants-bookkeepers-close-checklists-bank-rec/"
+_ACCT_PAY = "https://payhip.com/b/TF6bK"
+_b130_old = 'The full product is available in <a href="shop.html" style="color:#ffd95e">the Shop</a> and on our stores: buy direct (we keep 100%) or on Gumroad, Whop, and Payhip.'
+_soup_p = open('preview-one-pot-winter-soups-cookbook.html').read()
+_soup_new = ('The full cookbook is $9 in <a href="shop.html" style="color:#ffd95e">the Shop</a>, where buying direct means we keep 100%, and it is also live on '
+ '<a href="' + _SOUP_GUM + '" style="color:#ffd95e;font-weight:700;text-decoration:underline">Gumroad</a>, on '
+ '<a href="' + _SOUP_WHOP + '" style="color:#ffd95e;font-weight:700;text-decoration:underline">Whop</a>, and on '
+ '<a href="' + _SOUP_PAY + '" style="color:#ffd95e;font-weight:700;text-decoration:underline">Payhip</a>, all at the same $9.')
+assert _b130_old in _soup_p
+open('preview-one-pot-winter-soups-cookbook.html', 'w').write(_soup_p.replace(_b130_old, _soup_new, 1))
+_acct_p = open('preview-ai-prompts-accountants-bookkeepers.html').read()
+_acct_new = ('The full pack is $19 in <a href="shop.html" style="color:#ffd95e">the Shop</a>, where buying direct means we keep 100%, and it is also live on '
+ '<a href="' + _ACCT_GUM + '" style="color:#ffd95e;font-weight:700;text-decoration:underline">Gumroad</a>, on '
+ '<a href="' + _ACCT_WHOP + '" style="color:#ffd95e;font-weight:700;text-decoration:underline">Whop</a>, and on '
+ '<a href="' + _ACCT_PAY + '" style="color:#ffd95e;font-weight:700;text-decoration:underline">Payhip</a>, all at the same $19.')
+assert _b130_old in _acct_p
+open('preview-ai-prompts-accountants-bookkeepers.html', 'w').write(_acct_p.replace(_b130_old, _acct_new, 1))
+print('B130 preview buy links applied')
+
 # ---------- POST-FIX: memory sync kit preview page gets the done-for-you setup add-on section ----------
 _kit = open('preview-ai-memory-sync-kit.html').read()
 _kit_anchor = '<div class="card" style="margin-top:22px"><div class="t">LIKE WHAT YOU SEE?</div>'
@@ -3877,7 +4002,7 @@ function renderPanel(){
   else{dr.style.display='none';}
   qs('#in-total',overlay).textContent=money(t.total);
   var msg=qs('#in-codemsg',overlay);
-  if(cart.code){var r=codeRate(cart.code);if(r>0){msg.textContent=OK+' '+cart.code+' applied, '+(r*100)+'% off eligible non-bundle items. Tap Apply with an empty box to clear.';}else if(cart.code==='BLACKFRIDAY30'){msg.textContent='BLACKFRIDAY30 runs Nov 23 to 30 only. It is not active right now. Tap Apply with an empty box to clear.';}else{msg.textContent=OK+' '+cart.code+' applied. Tap Apply with an empty box to clear.';}}
+  if(cart.code){var r=codeRate(cart.code);if(r>0){msg.textContent=OK+' '+cart.code+' applied, '+(r*100)+'% off eligible non-bundle items. Tap Apply with an empty box to clear.';}else if(cart.code==='BLACKFRIDAY30'){msg.textContent='BLACKFRIDAY30 runs Nov 23 to 30 only. It is not active right now. Tap Apply with an empty box to clear.';}else{msg.textContent=cart.code+' is not active right now. Tap Apply with an empty box to clear.';}}
   updateSummary();renderBar();
 }
 function updateSummary(){
