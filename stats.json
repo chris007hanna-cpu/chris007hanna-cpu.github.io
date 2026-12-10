@@ -1,14 +1,14 @@
 {
-  "updated_iso": "2026-12-09T16:52:40.434482-06:00",
-  "updated_display": "Dec 9, 2026, 4:52 PM CT",
+  "updated_iso": "2026-12-09T17:52:12.292692-06:00",
+  "updated_display": "Dec 9, 2026, 5:52 PM CT",
   "source": "live pull",
   "totals": {
     "channels": 19,
-    "subs": 1774,
+    "subs": 1775,
     "views": 584762,
-    "likes": 13430,
+    "likes": 13437,
     "videos": 404,
-    "comments": 471
+    "comments": 472
   },
   "channels": {
     "UCeLSNAQUPYVs9vF6rG4Edcg": {
@@ -34,16 +34,16 @@
       "name": "Simple Survival",
       "subs": 1560,
       "views": 529766,
-      "likes": 11896,
+      "likes": 11903,
       "videos": 63,
-      "comments": 338,
+      "comments": 339,
       "shorts": 32,
       "longs": 31,
       "breakout": {
         "id": "PW7aRa9qBk4",
         "title": "Water Pie 1932: The Pie Made From Almost Nothing #shorts",
-        "views": 343200,
-        "likes": 8218
+        "views": 343573,
+        "likes": 8225
       },
       "engagement_pct": 2.25,
       "handle": "@simplesurvivalhq",
@@ -146,7 +146,7 @@
     },
     "UCr4Chp7whht_UR9syZJ-1Ww": {
       "name": "Micro Farmer",
-      "subs": 75,
+      "subs": 76,
       "views": 17148,
       "likes": 518,
       "videos": 28,
