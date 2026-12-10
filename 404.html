@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Not Found | Irish + Nova</title>
+<meta name="description" content="That page moved or the link was mistyped. Head to the Irish + Nova home page for books, products, services, and talent.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#090b09;color:#ece9e0;font-family:'Barlow',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.wrap{max-width:640px;text-align:center}
+h1{font-family:'Oswald',sans-serif;font-size:2.4rem;color:#fff;margin-bottom:12px}
+p{color:#a3b5a4;line-height:1.6;margin-bottom:22px}
+a.btn{display:inline-block;background:#d4af37;color:#111;font-weight:700;padding:12px 22px;border-radius:9px;text-decoration:none;margin:4px}
+a.ghost{background:transparent;color:#ffd95e;border:1px solid #d4af37}
+</style>
+<script>
+(function(){
+  var path = window.location.pathname.replace(/^\/+|\/+$/g,'');
+  var aliases = {
+    'sell-your-stuff':'sell.html',
+    'we-sell':'we-sell-for-you.html',
+    'christmas':'christmas-list.html',
+    'sleep-catalog.json':'sleep-app/sleep-catalog.json',
+    'home':'index.html',
+    'links':'index.html'
+  };
+  var target = aliases[path];
+  if(!target && path && path.indexOf('.') === -1){ target = path + '.html'; }
+  if(target && window.location.search.indexOf('r=1') === -1){
+    window.location.replace('/' + target + '?r=1');
+  }
+})();
+</script>
+</head><body><div class="wrap">
+<h1>That page is not here</h1>
+<p>The link may be old or mistyped. Everything we make lives one tap away.</p>
+<a class="btn" href="/index.html">Home</a>
+<a class="btn ghost" href="/shop.html">Shop</a>
+<a class="btn ghost" href="/books.html">Books</a>
+<a class="btn ghost" href="/services.html">Services</a>
+<a class="btn ghost" href="/watch.html">Watch</a>
+</div></body></html>
