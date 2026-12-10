@@ -1,13 +1,13 @@
 {
-  "updated_iso": "2026-12-10T10:52:14.999214-06:00",
-  "updated_display": "Dec 10, 2026, 10:52 AM CT",
+  "updated_iso": "2026-12-10T11:52:15.662501-06:00",
+  "updated_display": "Dec 10, 2026, 11:52 AM CT",
   "source": "live pull",
   "totals": {
     "channels": 19,
-    "subs": 1786,
-    "views": 592595,
-    "likes": 13533,
-    "videos": 411,
+    "subs": 1796,
+    "views": 592622,
+    "likes": 13536,
+    "videos": 412,
     "comments": 475
   },
   "channels": {
@@ -51,9 +51,9 @@
     },
     "UCttOpXwbrJTwIOuoAf0GXsw": {
       "name": "Simple Survival",
-      "subs": 1570,
+      "subs": 1580,
       "views": 537518,
-      "likes": 11999,
+      "likes": 12002,
       "videos": 66,
       "comments": 341,
       "shorts": 33,
@@ -61,8 +61,8 @@
       "breakout": {
         "id": "PW7aRa9qBk4",
         "title": "Water Pie 1932: The Pie Made From Almost Nothing #shorts",
-        "views": 347772,
-        "likes": 8313
+        "views": 347829,
+        "likes": 8316
       },
       "engagement_pct": 2.23,
       "handle": "@simplesurvivalhq",
@@ -71,19 +71,19 @@
     "UCvnip76il00fnmbQtcuxiFA": {
       "name": "What If Machine",
       "subs": 5,
-      "views": 580,
+      "views": 581,
       "likes": 25,
-      "videos": 11,
+      "videos": 12,
       "comments": 5,
       "shorts": 3,
-      "longs": 8,
+      "longs": 9,
       "breakout": {
         "id": "lX6tlEjEJo0",
         "title": "Could Anyone Survive If the Sun Went Out? #shorts",
         "views": 252,
         "likes": 11
       },
-      "engagement_pct": 4.31,
+      "engagement_pct": 4.3,
       "handle": "@whatifmachinetv",
       "avatar": "https://yt3.ggpht.com/PPdmq-8zR6czZK5cNLs1G_l0y5imImpqI35unWE90LRIhotM-WsbVW6RbTtYh1kHb80ZpZ9rgg=s800-c-k-c0x00ffffff-no-rj"
     },
@@ -99,7 +99,7 @@
       "breakout": {
         "id": "vKVxCQCMtAU",
         "title": "Secret Identity Revealed: The Janitor Walked In as the Owner | Romance Drama Finale Part 3",
-        "views": 45,
+        "views": 48,
         "likes": 0
       },
       "engagement_pct": 1.16,
@@ -128,7 +128,7 @@
     "UC5nNRc2NdXLV1FXln9TZh9g": {
       "name": "The Instant Ramen Chef!",
       "subs": 11,
-      "views": 3665,
+      "views": 3666,
       "likes": 60,
       "videos": 15,
       "comments": 11,
@@ -185,7 +185,7 @@
     "UCr4Chp7whht_UR9syZJ-1Ww": {
       "name": "Micro Farmer",
       "subs": 77,
-      "views": 17172,
+      "views": 17197,
       "likes": 519,
       "videos": 28,
       "comments": 47,
@@ -270,7 +270,7 @@
       "breakout": {
         "id": "nphMmIbVlxo",
         "title": "Why Do Crows Rub Live Ants Into Their Feathers? Anting, Decoded #shorts",
-        "views": 4368,
+        "views": 4369,
         "likes": 172
       },
       "engagement_pct": 3.94,
@@ -371,7 +371,7 @@
     "channel_id": "UCttOpXwbrJTwIOuoAf0GXsw",
     "channel_name": "Simple Survival",
     "subs_goal": 1000,
-    "subs_now": 1570,
+    "subs_now": 1580,
     "subs_remaining": 0,
     "watch_hours_goal": 4000,
     "watch_hours_now_estimate": 30,
