@@ -1,129 +1,34 @@
 {
-  "updated_iso": "2026-12-10T05:52:09.091934-06:00",
-  "updated_display": "Dec 10, 2026, 5:52 AM CT",
+  "updated_iso": "2026-12-10T06:56:52.804338-06:00",
+  "updated_display": "Dec 10, 2026, 6:56 AM CT",
   "source": "live pull",
   "totals": {
     "channels": 19,
     "subs": 1786,
     "views": 588610,
-    "likes": 13524,
-    "videos": 406,
+    "likes": 13528,
+    "videos": 407,
     "comments": 474
   },
   "channels": {
-    "UCOa38iZ_dzxk98hBiQRsl6Q": {
-      "name": "Paws While You Work",
-      "subs": 45,
-      "views": 16525,
-      "likes": 348,
-      "videos": 23,
-      "comments": 15,
-      "shorts": 13,
-      "longs": 10,
-      "breakout": {
-        "id": "x6YZAlQV_pE",
-        "title": "Dog TV for Dogs Home Alone: He Watched Until He Fell Asleep | Paws While You Work",
-        "views": 2454,
-        "likes": 89
-      },
-      "engagement_pct": 2.11,
-      "handle": "@pawswhileyouwork",
-      "avatar": "https://yt3.ggpht.com/6IpQDe4MyesuVwtmkA-gbyFp60aNozIWp0SWg5ZH8zyJCiF54g6-g6e0UxC2X7vK16r3-rtAqA=s800-c-k-c0x00ffffff-no-rj"
-    },
-    "UC6M4P62to1D6jMt0smdqiNQ": {
-      "name": "What We Do In Darkness",
-      "subs": 15,
-      "views": 6729,
-      "likes": 156,
-      "videos": 79,
-      "comments": 10,
-      "shorts": 13,
-      "longs": 67,
-      "breakout": {
-        "id": "rSD_kU9UerM",
-        "title": "Autumn Forest Stream 🍂 Babbling Water, Falling Leaves and Fireflies #shorts",
-        "views": 884,
-        "likes": 9
-      },
-      "engagement_pct": 2.32,
-      "handle": "@whatwedoindarkness",
-      "avatar": "https://yt3.ggpht.com/9KXp2ewwpffNsT7DPavDr10bnuisbZqCnSHkK-RuLqExTygttW1ywyCDYhyx3anWEzH_cwtrQ-g=s800-c-k-c0x00ffffff-no-rj"
-    },
-    "UCU2K7DdBvh3EgdulrttEXqA": {
-      "name": "Written in the Stars Daily",
-      "subs": 23,
-      "views": 1955,
-      "likes": 84,
-      "videos": 104,
-      "comments": 1,
-      "shorts": 51,
-      "longs": 53,
-      "breakout": {
-        "id": "r-ketoid1WY",
-        "title": "Pisces Daily Reading, October 20, 2026 #Shorts",
-        "views": 469,
-        "likes": 9
-      },
-      "engagement_pct": 4.3,
-      "handle": "@writteninthestarsdaily",
-      "avatar": "https://yt3.ggpht.com/Ecd0Ritbb87UzoNkXLDLmpTyVoSR5ull9DCvyuqhnWE2vCMkHPcVs2Ngrn02NZbovcf8BtBE=s800-c-k-c0x00ffffff-no-rj"
-    },
-    "UCLIZHhTq6Pr3CZqYZgCqVbg": {
-      "name": "Broke Survival Guide",
+    "UCEUUYLKRajxVicLbFP2Kflg": {
+      "name": "The Claim vs. The Record",
       "subs": 1,
-      "views": 78,
-      "likes": 8,
-      "videos": 7,
-      "comments": 1,
-      "shorts": 6,
-      "longs": 1,
-      "breakout": {
-        "id": "FX_lpbej6YU",
-        "title": "A Free Phone With Free Service: Lifeline Is Real",
-        "views": 26,
-        "likes": 1
-      },
-      "engagement_pct": 10.26,
-      "handle": "@brokesurvivalguide",
-      "avatar": "https://yt3.ggpht.com/M1fABb6UgJyCb_NJEC9NpNi2qE8iX6Lhs4O3sIFl_papsAy4Dijzd5xcVCoKJnHl-BLPyFph=s800-c-k-c0x00ffffff-no-rj"
-    },
-    "UCJ1YbFbuwBjJebnQb9ebboA": {
-      "name": "Crow Decoded",
-      "subs": 19,
-      "views": 6419,
-      "likes": 253,
+      "views": 81,
+      "likes": 2,
       "videos": 6,
-      "comments": 11,
-      "shorts": 4,
-      "longs": 2,
+      "comments": 2,
+      "shorts": 3,
+      "longs": 3,
       "breakout": {
-        "id": "nphMmIbVlxo",
-        "title": "Why Do Crows Rub Live Ants Into Their Feathers? Anting, Decoded #shorts",
-        "views": 4368,
-        "likes": 172
+        "id": "PgiKLmqXSL4",
+        "title": "There Is Only One Legal Identity: The All Caps Verdict #shorts",
+        "views": 18,
+        "likes": 0
       },
-      "engagement_pct": 3.94,
-      "handle": "@thecrowdecoded",
-      "avatar": "https://yt3.ggpht.com/0zK51ohUBKQbC14nObOY0avPPwPtkcNWslmsMJ26QkNSEh81foenCp7MaNbL5MSsL3dnJNcALg=s800-c-k-c0x00ffffff-no-rj"
-    },
-    "UCr4Chp7whht_UR9syZJ-1Ww": {
-      "name": "Micro Farmer",
-      "subs": 77,
-      "views": 17172,
-      "likes": 519,
-      "videos": 28,
-      "comments": 47,
-      "shorts": 15,
-      "longs": 13,
-      "breakout": {
-        "id": "qFIu4wTi5CE",
-        "title": "From a Store Cup to a Real Tank: A Betta's First 48 Hours #shorts",
-        "views": 2489,
-        "likes": 71
-      },
-      "engagement_pct": 3.02,
-      "handle": "@microfarmerofficial",
-      "avatar": "https://yt3.ggpht.com/CSwmSqRmgTz_MtJqW06RjB88hQ2vyUK14zIMdTGJsTbTnQewh56tYNKTrVOWOJ4txSxCu-YUtQ=s800-c-k-c0x00ffffff-no-rj"
+      "engagement_pct": 2.47,
+      "handle": "@claimvsrecord",
+      "avatar": "https://yt3.ggpht.com/HEqJEDUgk0h1rLBJ07RaTewmE0iLlHlXbqmxotUWFhT-HNgfLKX0tf53wmFIk4KvAsmkvM8OWA=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCmOTdy0tWfsEOePjpIA1P3w": {
       "name": "Phone Flip Academy",
@@ -144,81 +49,24 @@
       "handle": "@phoneflipacademy",
       "avatar": "https://yt3.ggpht.com/Hqur-RyuYf9OFq9EJ81iDxr9rtxZLvaDKKVP5sUCcR0iDWHoUjSBTSCT4GdcKwER9Ub7-xBM2dg=s800-c-k-c0x00ffffff-no-rj"
     },
-    "UCXD_Tww1wi5pn2n3JxGhLtw": {
-      "name": "Robot Brain Workshop",
-      "subs": 1,
-      "views": 482,
-      "likes": 4,
-      "videos": 8,
-      "comments": 4,
-      "shorts": 3,
-      "longs": 5,
+    "UCOa38iZ_dzxk98hBiQRsl6Q": {
+      "name": "Paws While You Work",
+      "subs": 45,
+      "views": 16525,
+      "likes": 348,
+      "videos": 23,
+      "comments": 15,
+      "shorts": 13,
+      "longs": 10,
       "breakout": {
-        "id": "VfgY8Cn1_lE",
-        "title": "It Copies You: The Pose Test #shorts",
-        "views": 241,
-        "likes": 0
+        "id": "x6YZAlQV_pE",
+        "title": "Dog TV for Dogs Home Alone: He Watched Until He Fell Asleep | Paws While You Work",
+        "views": 2454,
+        "likes": 89
       },
-      "engagement_pct": 0.83,
-      "handle": "@robotbrainworkshop",
-      "avatar": "https://yt3.ggpht.com/Rn15Ca3sv8f2GdxgcaJ-Z9RBSZiPY-RQXiZs9FnNUc0jmO-_gVqbLv-78_BzeBYF3cAsBFkmAeY=s800-c-k-c0x00ffffff-no-rj"
-    },
-    "UCttOpXwbrJTwIOuoAf0GXsw": {
-      "name": "Simple Survival",
-      "subs": 1570,
-      "views": 533540,
-      "likes": 11989,
-      "videos": 65,
-      "comments": 341,
-      "shorts": 32,
-      "longs": 33,
-      "breakout": {
-        "id": "PW7aRa9qBk4",
-        "title": "Water Pie 1932: The Pie Made From Almost Nothing #shorts",
-        "views": 347083,
-        "likes": 8305
-      },
-      "engagement_pct": 2.25,
-      "handle": "@simplesurvivalhq",
-      "avatar": "https://yt3.ggpht.com/g1d5CYWSPlErD73hr9dBs6rXueZrfrVpXns2Ajd63u02qYw3Nkjo2OD8lt7nLt-kGqBDE8kmow=s800-c-k-c0x00ffffff-no-rj"
-    },
-    "UCjEckDqnLQTCBIT4JaMP0VA": {
-      "name": "Paper First Trading",
-      "subs": 1,
-      "views": 45,
-      "likes": 1,
-      "videos": 3,
-      "comments": 1,
-      "shorts": 1,
-      "longs": 2,
-      "breakout": {
-        "id": "Cf0bYKuVik0",
-        "title": "Real Money Stays Off the Table Until Paper Proves It",
-        "views": 20,
-        "likes": 0
-      },
-      "engagement_pct": 2.22,
-      "handle": "@paperfirsttrading",
-      "avatar": "https://yt3.ggpht.com/ksbsAAR7QrOBMih1_u_GV1OgEnWm4wr8WhPAijW-wc291h9dPQpBGGU-6TkMhUHYlfXUT7GaGQ=s800-c-k-c0x00ffffff-no-rj"
-    },
-    "UC5nNRc2NdXLV1FXln9TZh9g": {
-      "name": "The Instant Ramen Chef!",
-      "subs": 11,
-      "views": 3665,
-      "likes": 61,
-      "videos": 15,
-      "comments": 11,
-      "shorts": 8,
-      "longs": 7,
-      "breakout": {
-        "id": "swrZ42-e9rM",
-        "title": "Cold Buldak: The Summer Bowl (Rinse Is the Whole Trick) #shorts",
-        "views": 1034,
-        "likes": 11
-      },
-      "engagement_pct": 1.66,
-      "handle": "@theinstantramenchef",
-      "avatar": "https://yt3.ggpht.com/-wsuCUD90pwVB4W5zncbVvxRODC46QjDkST1YL_c1J_00QsIcYvhycAvwv7d8xS6AufQK3eo5A=s800-c-k-c0x00ffffff-no-rj"
+      "engagement_pct": 2.11,
+      "handle": "@pawswhileyouwork",
+      "avatar": "https://yt3.ggpht.com/6IpQDe4MyesuVwtmkA-gbyFp60aNozIWp0SWg5ZH8zyJCiF54g6-g6e0UxC2X7vK16r3-rtAqA=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCvnip76il00fnmbQtcuxiFA": {
       "name": "What If Machine",
@@ -239,24 +87,43 @@
       "handle": "@whatifmachinetv",
       "avatar": "https://yt3.ggpht.com/PPdmq-8zR6czZK5cNLs1G_l0y5imImpqI35unWE90LRIhotM-WsbVW6RbTtYh1kHb80ZpZ9rgg=s800-c-k-c0x00ffffff-no-rj"
     },
-    "UCzPkgcxxy2-ZQxwtOHypjeQ": {
-      "name": "One-Pot Broke Kitchen",
-      "subs": 9,
-      "views": 757,
-      "likes": 37,
-      "videos": 11,
-      "comments": 1,
-      "shorts": 5,
-      "longs": 6,
+    "UCXD_Tww1wi5pn2n3JxGhLtw": {
+      "name": "Robot Brain Workshop",
+      "subs": 1,
+      "views": 482,
+      "likes": 4,
+      "videos": 8,
+      "comments": 4,
+      "shorts": 3,
+      "longs": 5,
       "breakout": {
-        "id": "38980Am3g9Q",
-        "title": "One Pan Breakfast Lasagna: Hash Browns, Sausage, Egg and Cheese, About $3.30 a Pan #shorts",
-        "views": 343,
-        "likes": 17
+        "id": "VfgY8Cn1_lE",
+        "title": "It Copies You: The Pose Test #shorts",
+        "views": 241,
+        "likes": 0
       },
-      "engagement_pct": 4.89,
-      "handle": "@onepotbrokekitchen",
-      "avatar": "https://yt3.ggpht.com/vPZ-T1yHtMvrxlPGB9NxGw20SenHBuRiUP0_iot49tVR6PL-bWVrIogAF5zAf4CadlUcWGhR=s800-c-k-c0x00ffffff-no-rj"
+      "engagement_pct": 0.83,
+      "handle": "@robotbrainworkshop",
+      "avatar": "https://yt3.ggpht.com/Rn15Ca3sv8f2GdxgcaJ-Z9RBSZiPY-RQXiZs9FnNUc0jmO-_gVqbLv-78_BzeBYF3cAsBFkmAeY=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UCLIZHhTq6Pr3CZqYZgCqVbg": {
+      "name": "Broke Survival Guide",
+      "subs": 1,
+      "views": 78,
+      "likes": 8,
+      "videos": 7,
+      "comments": 1,
+      "shorts": 6,
+      "longs": 1,
+      "breakout": {
+        "id": "FX_lpbej6YU",
+        "title": "A Free Phone With Free Service: Lifeline Is Real",
+        "views": 26,
+        "likes": 1
+      },
+      "engagement_pct": 10.26,
+      "handle": "@brokesurvivalguide",
+      "avatar": "https://yt3.ggpht.com/M1fABb6UgJyCb_NJEC9NpNi2qE8iX6Lhs4O3sIFl_papsAy4Dijzd5xcVCoKJnHl-BLPyFph=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCodnwgPUqXfIMeLUTIZFmAw": {
       "name": "Gilded Hearts Drama",
@@ -277,24 +144,43 @@
       "handle": "@gildedheartsdramaofficial",
       "avatar": "https://yt3.ggpht.com/nDAFRSE8DUzfbsGid7FK8JOAAqyHoBr8trWK050mQY5Jxl7cFCSU-OXeFPSJ79yP5JiQE9Ui4bo=s800-c-k-c0x00ffffff-no-rj"
     },
-    "UCEUUYLKRajxVicLbFP2Kflg": {
-      "name": "The Claim vs. The Record",
-      "subs": 1,
-      "views": 81,
-      "likes": 2,
+    "UCJ1YbFbuwBjJebnQb9ebboA": {
+      "name": "Crow Decoded",
+      "subs": 19,
+      "views": 6419,
+      "likes": 253,
       "videos": 6,
-      "comments": 2,
-      "shorts": 3,
-      "longs": 3,
+      "comments": 11,
+      "shorts": 4,
+      "longs": 2,
       "breakout": {
-        "id": "PgiKLmqXSL4",
-        "title": "There Is Only One Legal Identity: The All Caps Verdict #shorts",
-        "views": 18,
-        "likes": 0
+        "id": "nphMmIbVlxo",
+        "title": "Why Do Crows Rub Live Ants Into Their Feathers? Anting, Decoded #shorts",
+        "views": 4368,
+        "likes": 172
       },
-      "engagement_pct": 2.47,
-      "handle": "@claimvsrecord",
-      "avatar": "https://yt3.ggpht.com/HEqJEDUgk0h1rLBJ07RaTewmE0iLlHlXbqmxotUWFhT-HNgfLKX0tf53wmFIk4KvAsmkvM8OWA=s800-c-k-c0x00ffffff-no-rj"
+      "engagement_pct": 3.94,
+      "handle": "@thecrowdecoded",
+      "avatar": "https://yt3.ggpht.com/0zK51ohUBKQbC14nObOY0avPPwPtkcNWslmsMJ26QkNSEh81foenCp7MaNbL5MSsL3dnJNcALg=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UCttOpXwbrJTwIOuoAf0GXsw": {
+      "name": "Simple Survival",
+      "subs": 1570,
+      "views": 533540,
+      "likes": 11993,
+      "videos": 66,
+      "comments": 341,
+      "shorts": 33,
+      "longs": 33,
+      "breakout": {
+        "id": "PW7aRa9qBk4",
+        "title": "Water Pie 1932: The Pie Made From Almost Nothing #shorts",
+        "views": 347228,
+        "likes": 8308
+      },
+      "engagement_pct": 2.25,
+      "handle": "@simplesurvivalhq",
+      "avatar": "https://yt3.ggpht.com/g1d5CYWSPlErD73hr9dBs6rXueZrfrVpXns2Ajd63u02qYw3Nkjo2OD8lt7nLt-kGqBDE8kmow=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCeLSNAQUPYVs9vF6rG4Edcg": {
       "name": "Dark Tales Retold",
@@ -333,6 +219,120 @@
       "engagement_pct": 7.94,
       "handle": "@aiblackbelthq",
       "avatar": "https://yt3.ggpht.com/AEFQbdIiXMKCfBDWuxF77AotZvGbKsS-FrnOPc8v8nHzJp2fTAEwiDLWQOTEBtD4Y54J-9B6GA=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UC5nNRc2NdXLV1FXln9TZh9g": {
+      "name": "The Instant Ramen Chef!",
+      "subs": 11,
+      "views": 3665,
+      "likes": 61,
+      "videos": 15,
+      "comments": 11,
+      "shorts": 8,
+      "longs": 7,
+      "breakout": {
+        "id": "swrZ42-e9rM",
+        "title": "Cold Buldak: The Summer Bowl (Rinse Is the Whole Trick) #shorts",
+        "views": 1034,
+        "likes": 11
+      },
+      "engagement_pct": 1.66,
+      "handle": "@theinstantramenchef",
+      "avatar": "https://yt3.ggpht.com/-wsuCUD90pwVB4W5zncbVvxRODC46QjDkST1YL_c1J_00QsIcYvhycAvwv7d8xS6AufQK3eo5A=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UCU2K7DdBvh3EgdulrttEXqA": {
+      "name": "Written in the Stars Daily",
+      "subs": 23,
+      "views": 1955,
+      "likes": 84,
+      "videos": 104,
+      "comments": 1,
+      "shorts": 51,
+      "longs": 53,
+      "breakout": {
+        "id": "r-ketoid1WY",
+        "title": "Pisces Daily Reading, October 20, 2026 #Shorts",
+        "views": 469,
+        "likes": 9
+      },
+      "engagement_pct": 4.3,
+      "handle": "@writteninthestarsdaily",
+      "avatar": "https://yt3.ggpht.com/Ecd0Ritbb87UzoNkXLDLmpTyVoSR5ull9DCvyuqhnWE2vCMkHPcVs2Ngrn02NZbovcf8BtBE=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UC6M4P62to1D6jMt0smdqiNQ": {
+      "name": "What We Do In Darkness",
+      "subs": 15,
+      "views": 6729,
+      "likes": 156,
+      "videos": 79,
+      "comments": 10,
+      "shorts": 13,
+      "longs": 67,
+      "breakout": {
+        "id": "rSD_kU9UerM",
+        "title": "Autumn Forest Stream 🍂 Babbling Water, Falling Leaves and Fireflies #shorts",
+        "views": 884,
+        "likes": 9
+      },
+      "engagement_pct": 2.32,
+      "handle": "@whatwedoindarkness",
+      "avatar": "https://yt3.ggpht.com/9KXp2ewwpffNsT7DPavDr10bnuisbZqCnSHkK-RuLqExTygttW1ywyCDYhyx3anWEzH_cwtrQ-g=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UCr4Chp7whht_UR9syZJ-1Ww": {
+      "name": "Micro Farmer",
+      "subs": 77,
+      "views": 17172,
+      "likes": 519,
+      "videos": 28,
+      "comments": 47,
+      "shorts": 15,
+      "longs": 13,
+      "breakout": {
+        "id": "qFIu4wTi5CE",
+        "title": "From a Store Cup to a Real Tank: A Betta's First 48 Hours #shorts",
+        "views": 2489,
+        "likes": 71
+      },
+      "engagement_pct": 3.02,
+      "handle": "@microfarmerofficial",
+      "avatar": "https://yt3.ggpht.com/CSwmSqRmgTz_MtJqW06RjB88hQ2vyUK14zIMdTGJsTbTnQewh56tYNKTrVOWOJ4txSxCu-YUtQ=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UCzPkgcxxy2-ZQxwtOHypjeQ": {
+      "name": "One-Pot Broke Kitchen",
+      "subs": 9,
+      "views": 757,
+      "likes": 37,
+      "videos": 11,
+      "comments": 1,
+      "shorts": 5,
+      "longs": 6,
+      "breakout": {
+        "id": "38980Am3g9Q",
+        "title": "One Pan Breakfast Lasagna: Hash Browns, Sausage, Egg and Cheese, About $3.30 a Pan #shorts",
+        "views": 343,
+        "likes": 17
+      },
+      "engagement_pct": 4.89,
+      "handle": "@onepotbrokekitchen",
+      "avatar": "https://yt3.ggpht.com/vPZ-T1yHtMvrxlPGB9NxGw20SenHBuRiUP0_iot49tVR6PL-bWVrIogAF5zAf4CadlUcWGhR=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UCjEckDqnLQTCBIT4JaMP0VA": {
+      "name": "Paper First Trading",
+      "subs": 1,
+      "views": 45,
+      "likes": 1,
+      "videos": 3,
+      "comments": 1,
+      "shorts": 1,
+      "longs": 2,
+      "breakout": {
+        "id": "Cf0bYKuVik0",
+        "title": "Real Money Stays Off the Table Until Paper Proves It",
+        "views": 20,
+        "likes": 0
+      },
+      "engagement_pct": 2.22,
+      "handle": "@paperfirsttrading",
+      "avatar": "https://yt3.ggpht.com/ksbsAAR7QrOBMih1_u_GV1OgEnWm4wr8WhPAijW-wc291h9dPQpBGGU-6TkMhUHYlfXUT7GaGQ=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCOO3mPBLqswzouZ2jP0cpFg": {
       "name": "After the Sirens",
