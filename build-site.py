@@ -3139,17 +3139,35 @@ WSFY_PLATS = [
  ("grailed", "Grailed", "6% under $120 with a $1.99 minimum, 9% at $120 and up, plus 3.49% and $0.49 payment processing"),
  ("depop", "Depop", "No selling fee in the US. Payment processing is 3.3% plus $0.45"),
  ("bst", "Local Buy Sell Trade groups", "No platform fee. Local buyers, local pickup"),
+ ("vestiaire", "Vestiaire Collective", "Luxury consignment: commission runs about 15% of the sale on most pieces"),
+ ("swappa", "Swappa", "Seller fee is set by the item price and charged when the item sells"),
 ]
 wsfy_body = card(WSFY_FORM, "&#128228; UPLOAD YOUR ITEMS: THE 2 MINUTE INTAKE FORM", "Your name, your item, your price, and where you want it listed. That is all we need to start selling for you.", True)
 wsfy_body += '<div class="sec">How it works</div>'
 wsfy_body += card("#", "1&#65039;&#8419; YOU SEND IT", "Fill the intake form: what it is, honest condition notes, your asking price, and photo links if you have them. No account, no upfront cost, no obligation. You keep the item until it sells.")
 wsfy_body += card("#", "2&#65039;&#8419; WE SELL IT", "We write the listings, post them on the marketplaces you pick, answer every buyer message, weed out the flakes and scammers, and coordinate the pickup or the shipment.")
 wsfy_body += card("#", "3&#65039;&#8419; YOU GET PAID", "When your item sells, the platform takes its fee, we take our commission, and the rest is yours. No sale, no commission. Ever.")
+# Platform picker redesign (live page ported into the generator 2026-12-11 so
+# rebuilds stop clobbering it): platforms grouped by what the item is, rendered
+# as chips. A platform can appear in more than one group; WSFY_JS keeps every
+# copy of a checkbox in sync and dedupes before calculating.
+WSFY_GROUPS = [
+ ("Sell it everywhere", "Most items start here. The big general marketplaces put your item in front of the most buyers at once.", ["fbm", "ebay", "mercari", "craigslist", "offerup"]),
+ ("Clothing and shoes", "Closet cleanouts, sneakers, jackets, and everyday fashion. These platforms are built for clothes and their buyers come ready to bundle.", ["vinted", "poshmark", "depop", "mercari"]),
+ ("High end and luxury", "Designer labels, watches, bags, and fine pieces. These buyers pay for trusted names and authenticated quality.", ["realreal", "vestiaire", "poshmark"]),
+ ("Local and bulky", "Furniture and anything too big or heavy to ship. Local buyers, local pickup, no shipping cost and no shipping damage.", ["fbm", "craigslist", "offerup"]),
+ ("Electronics", "Phones, laptops, game gear, and tech. Buyers here shop specs and condition, and good photos move fast.", ["ebay", "mercari", "swappa"]),
+ ("More places we can run", "Vintage, handmade, streetwear, and neighborhood groups. Worth adding when your item fits the crowd.", ["etsy", "thredup", "grailed", "bst"]),
+]
 wsfy_body += '<div class="sec">Pick your platforms</div>'
-wsfy_body += '<p class="note">Tick every place you want your item working. The fee beside each name is what that platform charges the seller, checked December 5, 2026 against the published fee pages. Platform fees are charged by the platform and passed through to you, the seller, exactly as charged. We never cover platform fees and we never mark them up. Looking for Letgo? Letgo merged into OfferUp back in 2020, so the OfferUp box covers it.</p>'
-wsfy_body += '<style>.plat{display:block;background:#101410;border:1px solid #2a332a;border-radius:10px;padding:10px 12px;margin:8px 0}.plat input{transform:scale(1.3);margin-right:10px}.pname{font-weight:700;color:#ece9e0}.pfee{display:block;color:#b9bfae;font-size:.92em;margin:2px 0 0 30px}.calc{background:#101410;border:1px solid #2a332a;border-radius:10px;padding:14px;margin:10px 0}.calc label{display:block;margin:10px 0;color:#ece9e0;font-weight:600}.calc input[type=number],.calc input[type=text]{width:100%;padding:10px;border-radius:8px;border:1px solid #2a332a;background:#090b09;color:#ece9e0;font-size:1em;margin-top:4px}.calc button{background:#d4af37;color:#111;font-weight:700;border:0;border-radius:8px;padding:12px 18px;font-size:1em;cursor:pointer;margin-top:10px}#wsfy-results{margin-top:14px}#wsfy-results table{width:100%;border-collapse:collapse}#wsfy-results th,#wsfy-results td{border-bottom:1px solid #2a332a;padding:8px 6px;text-align:left;color:#ece9e0}#wsfy-results th{color:#d4af37}</style>'
-for _pid, _pname, _pfee in WSFY_PLATS:
-    wsfy_body += '<label class="plat"><input type="checkbox" class="wsfy-plat" value="' + _pid + '"><span class="pname">' + _pname + '</span><span class="pfee">' + _pfee + '</span></label>'
+wsfy_body += '<p class="note">Start with what your item is, then tick every place you want it working. You check the boxes, we open and run the accounts, write the listings, and work the buyers on every platform you picked. The fee beside each name is what that platform charges the seller, checked December 5, 2026 against the published fee pages. Every platform fee passes straight through to you, the seller, exactly as charged. We never cover platform fees and we never mark them up. Our cut is separate and simple: 20 percent of the sale price, charged only when your item sells. Friends and family sell free with code IRISHFAM, and code NOVA10 takes 10 percent off our commission. Looking for Letgo? Letgo merged into OfferUp back in 2020, so the OfferUp box covers it.</p>'
+wsfy_body += "<style>.pgrp{font-family:'Oswald',sans-serif;color:#ffd95e;font-size:1.02rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin:18px 2px 2px}.pgsub{color:#a3b5a4;font-size:.93rem;line-height:1.5;margin:2px 2px 4px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}.chip{display:inline-flex;align-items:flex-start;gap:9px;background:#101410;border:1px solid #2a332a;border-radius:16px;padding:9px 14px 9px 12px;cursor:pointer;max-width:100%}.chip:hover{border-color:#d4af37}.chip input{transform:scale(1.3);margin-top:3px;flex:none}.chip .pname{font-weight:700;color:#ece9e0}.chip .pfee{display:block;color:#b9bfae;font-size:.86em;margin-top:1px;max-width:320px;line-height:1.4}.calc{background:#101410;border:1px solid #2a332a;border-radius:10px;padding:14px;margin:10px 0}.calc label{display:block;margin:10px 0;color:#ece9e0;font-weight:600}.calc input[type=number],.calc input[type=text]{width:100%;padding:10px;border-radius:8px;border:1px solid #2a332a;background:#090b09;color:#ece9e0;font-size:1em;margin-top:4px}.calc button{background:#d4af37;color:#111;font-weight:700;border:0;border-radius:8px;padding:12px 18px;font-size:1em;cursor:pointer;margin-top:10px}#wsfy-results{margin-top:14px}#wsfy-results table{width:100%;border-collapse:collapse}#wsfy-results th,#wsfy-results td{border-bottom:1px solid #2a332a;padding:8px 6px;text-align:left;color:#ece9e0}#wsfy-results th{color:#d4af37}</style>"
+_wsfy_by_id = dict((p[0], p) for p in WSFY_PLATS)
+for _gtitle, _gsub, _gids in WSFY_GROUPS:
+    wsfy_body += '<div class="pgrp">' + _gtitle + '</div><p class="pgsub">' + _gsub + '</p><div class="chips">'
+    for _pid in _gids:
+        wsfy_body += '<label class="chip"><input type="checkbox" class="wsfy-plat" value="' + _pid + '"><span><span class="pname">' + _wsfy_by_id[_pid][1] + '</span><span class="pfee">' + _wsfy_by_id[_pid][2] + '</span></span></label>'
+    wsfy_body += '</div>'
 wsfy_body += '<div class="sec">What our help costs</div>'
 wsfy_body += card("#", "&#128176; OUR COMMISSION: 20%", "One flat rate for the whole job: listing, photos reviewed, buyer messages, scam screening, and pickup or shipping coordination. Agreed with you before anything lists, and charged only when your item sells.")
 wsfy_body += card("#", "&#127903;&#65039; PROMO CODES CUT OUR COMMISSION", "Have a promo code? Put it on the intake form. Promo codes discount our commission only, never the platform fee. Launch promo: NOVA10 takes 10% off our commission.")
@@ -3165,7 +3183,7 @@ wsfy_body += card("legal.html", "&#9878;&#65039; FULL LEGAL AND DISCLOSURES PAGE
 wsfy_body += card("https://www.facebook.com/Irish00007", "&#128216; RATHER JUST MESSAGE US?", "Send your pics and price in a Facebook message instead: same deal, same rates.")
 wsfy_body = wsfy_body.replace('href="#"', 'href="we-sell-for-you.html"')
 WSFY_JS = '''<script>
-var WSFY_NAMES = {ebay: "eBay", fbm: "Facebook Marketplace", mercari: "Mercari", etsy: "Etsy", offerup: "OfferUp", craigslist: "Craigslist", poshmark: "Poshmark", vinted: "Vinted", thredup: "thredUP", realreal: "The RealReal", grailed: "Grailed", depop: "Depop", bst: "Local Buy Sell Trade groups"};
+var WSFY_NAMES = {ebay: "eBay", fbm: "Facebook Marketplace", mercari: "Mercari", etsy: "Etsy", offerup: "OfferUp", craigslist: "Craigslist", poshmark: "Poshmark", vinted: "Vinted", thredup: "thredUP", realreal: "The RealReal", grailed: "Grailed", depop: "Depop", bst: "Local Buy Sell Trade groups", vestiaire: "Vestiaire Collective", swappa: "Swappa"};
 function wsfyFee(id, p) {
   if (id === "ebay") return p * 0.136 + 0.40;
   if (id === "fbm") return Math.max(p * 0.10, 0.80);
@@ -3180,6 +3198,8 @@ function wsfyFee(id, p) {
     return p * (1 - s / 100);
   }
   if (id === "realreal") { var s2 = p < 100 ? 20 : p < 150 ? 30 : p < 200 ? 45 : p < 300 ? 55 : p < 750 ? 60 : p < 5000 ? 65 : 70; return p * (1 - s2 / 100); }
+  if (id === "vestiaire") return p * 0.15;
+  if (id === "swappa") return Math.max(p * 0.03, 1);
   return 0;
 }
 function wsfyMoney(n) { return "$" + n.toFixed(2); }
@@ -3190,7 +3210,8 @@ function wsfyCalc() {
   if (code === "IRISHFAM") { rate = 0; note = "Friends and family code applied: our commission is 0%."; }
   else if (code === "NOVA10") { rate = 0.18; note = "Launch promo applied: 10% off our commission, now 18%."; }
   else if (code) { note = "That code is not recognized, so the standard 20% commission is shown."; }
-  var boxes = document.querySelectorAll(".wsfy-plat:checked");
+  var seen = {}, boxes = [];
+  document.querySelectorAll(".wsfy-plat:checked").forEach(function (b) { if (!seen[b.value]) { seen[b.value] = 1; boxes.push(b); } });
   var out = document.getElementById("wsfy-results");
   if (!boxes.length) { out.innerHTML = "<p class=\\"note\\">Tick at least one platform above first.</p>"; return; }
   var html = "<table><tr><th>Platform</th><th>Platform fee</th><th>Our commission</th><th>You keep</th></tr>";
@@ -3204,6 +3225,11 @@ function wsfyCalc() {
   if (note) { html += "<p class=\\"note\\">" + note + "</p>"; }
   out.innerHTML = html;
 }
+document.querySelectorAll(".wsfy-plat").forEach(function (b) {
+  b.addEventListener("change", function () {
+    document.querySelectorAll(".wsfy-plat").forEach(function (o) { if (o.value === b.value) { o.checked = b.checked; } });
+  });
+});
 (function () {
   var l = document.createElement("link"); l.rel = "manifest"; l.href = "we-sell-manifest.webmanifest"; document.head.appendChild(l);
   var at = document.createElement("link"); at.rel = "apple-touch-icon"; at.href = "assets/logo.jpg"; document.head.appendChild(at);
