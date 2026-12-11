@@ -2735,6 +2735,7 @@ idx_body += piccard("books.html","&#128218; OUR BOOKS: THE WHOLE LIBRARY","20 ti
 idx_body += piccard("shop.html","&#128717;&#65039; THE SHOP","Prompt packs, coloring books, wallpaper bundles, planners: buy direct in our own shop, 100% ours. Also on Gumroad, Whop &amp; Payhip.","assets/service-store-setup.jpg","An online store desk with products ready to sell")
 idx_body += piccard("sleep.html","&#127769; SLEEP SOUNDS","10-hour noise videos + the Colors of Noise album.","https://i.ytimg.com/vi/9EiGOmnRACY/hqdefault.jpg","Rain and thunder from one of our sleep videos")
 idx_body += '<div class="sec">Hire us &amp; sell with us</div>'
+idx_body += card("bookkeeping.html","&#129518; BOOKKEEPING FROM $25","Monthly bookkeeping, reconciliations, cleanup of back months, profit and loss reports, 1099 prep support, and sales tax filing help. Starter $25, Standard $99 per month, Full $249 per month, delivered online for trades and small business.")
 idx_body += piccard("services.html","&#128188; SERVICES: HIRE US","Ghostwriting, KDP formatting, TikTok scripts, YouTube SEO, social media management.","assets/service-website.jpg","A desk with a new website on the screen")
 idx_body += piccard("sell.html","&#128176; SELL YOUR STUFF","Got something to sell? Send pics + your price: we list it, handle buyers, you get paid.","assets/index-sell.jpg","A guitar, books and a watch being photographed for a sale")
 idx_body += '<div class="sec">Talent: people &amp; pets we represent</div>'
