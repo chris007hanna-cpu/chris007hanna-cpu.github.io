@@ -3359,7 +3359,7 @@ assert 'eight more channels in the works' not in _w3
 _cs = '<div class="sec">Coming soon: eight more channels in the works</div>'
 for _t, _s in [
  ("&#127917; AI DRAMA STORIES", "Long original AI story dramas."),
- ("&#127769; CHILL TAPES", "Lo-fi chill tapes and ambient sets for long listens."),
+ ("&#127769; HAZY HOUR TAPES", "Lo-fi chill tapes and ambient sets for long listens."),
  ("&#127864; COCKTAIL CRAFT", "One good drink at a time, made at home."),
  ("&#127928; ELIAS CROWE", "Original country story songs."),
  ("&#127920; HOUSE EDGE HONESTLY", "Casino strategy, the math, honestly. No systems, no hype."),
