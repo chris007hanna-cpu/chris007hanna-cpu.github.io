@@ -257,13 +257,6 @@ el.appendChild(head);el.appendChild(a);el.appendChild(meta);
 });
 var ft=document.getElementById('fleettotals');
 if(ft&&d.totals){var t=d.totals;var ttxt=fmt(t.channels)+' channels · '+fmt(t.subs)+' subscribers · '+fmt(t.views)+' views';if(t.likes!==null&&t.likes!==undefined)ttxt+=' · '+fmt(t.likes)+' likes';if(t.comments!==null&&t.comments!==undefined)ttxt+=' · '+fmt(t.comments)+' comments';if(t.videos!==null&&t.videos!==undefined)ttxt+=' · '+fmt(t.videos)+' videos';ft.textContent=ttxt;}
-var m=d.monetization;
-if(m){
-var cs=document.getElementById('cdsubs');
-if(cs)cs.textContent=fmt(m.subs_remaining)+' subscribers to go. Simple Survival has '+fmt(m.subs_now)+' of the '+fmt(m.subs_goal)+' subscribers the Partner Program asks for.';
-var ch=document.getElementById('cdhours');
-if(ch)ch.textContent='About '+fmt(m.watch_hours_remaining_estimate)+' public watch hours to go, and that figure is an estimate. YouTube does not publish watch hours, so this is our best estimate from the November 21, 2026 monetization scan, about '+fmt(m.watch_hours_now_estimate)+' hours banked of the '+fmt(m.watch_hours_goal)+' the Partner Program asks for.';
-}
 var up=document.getElementById('statsupdated');
 if(up&&d.updated_display)up.textContent='Numbers updated '+d.updated_display+'. They refresh every hour.';
 }).catch(function(){});
@@ -271,11 +264,7 @@ if(up&&d.updated_display)up.textContent='Numbers updated '+d.updated_display+'. 
 
 FLEET_STATS_HTML = ('<div class="card"><div class="t">&#128202; THE FLEET, BY THE NUMBERS</div>'
  '<div class="s chanstats" id="fleettotals">Loading the latest numbers.</div>'
- '<div class="s" id="statsupdated"></div></div>\n'
- '<div class="card"><div class="t">&#127919; SIMPLE SURVIVAL, THE MONETIZATION COUNTDOWN</div>'
- '<div class="s">Simple Survival is chasing YouTube Partner Program monetization, and the whole fleet is pushing it there. Two gates stand between this channel and ad revenue.</div>'
- '<div class="s chanstats" id="cdsubs">Loading the latest subscriber count.</div>'
- '<div class="s chanstats" id="cdhours">Loading the watch hours estimate.</div></div>\n')
+ '<div class="s" id="statsupdated"></div></div>\n')
 
 def vidfac(vid):
     return ('<span class="vidfac" data-vid="%s" role="button" aria-label="Play video here">'
@@ -423,11 +412,6 @@ WATCH_SHORTS = [
    ('j6yVDEkhThw', 'The Voice Match Drill | AI Black Belt Lesson 2 #shorts'),
    ('jarqLBdKHKI', 'The 60-Second Prompt Drill | AI Black Belt Lesson 1 #shorts'),
  ]),
- ('DARK TALES RETOLD', [
-   ('CFnUaxMV4GE', 'Scary Stories to Listen to at Night Got Her Like This #shorts'),
-   ('Ugq1ABS2Guk', 'He Chatted With Police Above the Body, Then Heard It Beating #shorts'),
-   ('Oy5nKsea7dM', 'The Tell-Tale Heart: He Could Hear It Beating… 🕯️'),
- ]),
  ('ONE-POT BROKE KITCHEN', [
    ('AG4tIlBSkFM', 'The Marsala Pour: Where the Slow Cooker Sauce Actually Comes From #shorts'),
    ('aPgGW4VWxMk', 'Hot Sauce Is Not Optional: The Loaded Finish on 94 Cent Rice and Beans #shorts'),
@@ -446,33 +430,10 @@ WATCH_SHORTS = [
    ('idlXZ-ceW6c', 'DOG TV | Squirrel in the Snow Hunting for His Nut #shorts'),
    ('RIj3No1F79k', 'DOG TV | Leave This On For Your Dog While You Work #shorts'),
  ]),
- ('PHONE FLIP ACADEMY', [
-   ('D5kpwPBMvi4', 'Buying a Used Phone? What to Check Before the Cash Moves | Phone Flip Academy'),
-   ('vwL3nMq3wWA', 'Battery + Face ID: Check Three Before You Buy Any Phone #shorts'),
-   ('nC3hoEOwSFc', 'iCloud + Carrier Lock: The Check That Kills More Flips Than Anything #shorts'),
-   ('cEODdNH-Q5k', 'Test Everything Before You Seal a Repaired Phone #shorts'),
-   ('y3jSh2iSfXI', 'Check the IMEI Before You Buy Any Phone #shorts'),
-   ('RgmfGPDpQnU', 'Check Any Used Phone in 5 Minutes, The 5 Checks #shorts'),
-   ('xdZXG6a9KNE', 'Flipping $20 Phones: The Whole Process in 40 Seconds #shorts'),
-   ('LrwpnmLWueA', 'The $199 Trap: Never Pay a Shop to Fix a Flip Phone #Shorts'),
-   ('h6RVb5Ub7CQ', "$20 Phone → $60 Flip 💰 Here's How"),
- ]),
  ('ROBOT BRAIN WORKSHOP', [
    ('c7NX5Ohdci8', 'How to Train a Robot Brain With Teachable Machine, Starting From Your Old Phone'),
    ('rxsvyWZ0dK8', 'We Taught a Robot Brain to See in Under a Minute'),
    ('wwQdodGmIrE', 'Your Drawer Phone Is Already a Robot Brain'),
- ]),
- ('SIMPLE SURVIVAL', [
-   ('g8Ib4A7WGwg', 'He Copied This Creek Water Filter Straight Off His Phone'),
-   ('GMzdigeuJL8', 'Ferro Rod Fire: Catch the Spark in a Tinder Bundle #shorts'),
-   ('vo0j5vnJ2Cs', "The Space Blanket Lie: Why Mylar Alone Won't Keep You Warm #shorts"),
-   ('GjsCcVEn5Xo', 'The Cheapest Blackout Light Starts Fires: The 3 Candle Rules #shorts'),
-   ('wsWoRHGBPGw', 'Turn Soda Can Pull Tabs Into a Tough Bracelet'),
-   ('SMpcN2dAMWs', 'You Are Lighting Your Fire in the Wrong Order'),
-   ('rFwhCt5PrsY', 'Clear Water Can Still Make You Sick | The Bottle Filter Verdict'),
-   ('DlOhsDYSNfk', 'Creek Water Filter in a Bottle #shorts'),
-   ('pkAIaNN2ZYA', '5 Fires From One Match Kit'),
-   ('uOp9Iujk7Ug', 'The Rice and Oil Lamp Lie: What Actually Happens'),
  ]),
  ('THE CLAIM VS. THE RECORD', [
    ('jZXBoI8ioEE', 'Can You Drive Without a License? He Said Everybody Knows You Can #shorts'),
@@ -483,13 +444,6 @@ WATCH_SHORTS = [
    ('3UuSczbDSkU', 'Midnight Ramen in 60 Seconds: Black Garlic Oil + Pumpkin Miso #shorts'),
    ('pjySsV-Ccnk', 'Butter Garlic Ramen, Fixed Forever in 68 Seconds #shorts'),
    ('3XPOsQX-YbU', 'Mayo Garlic Ramen in 60 Seconds'),
- ]),
- ('WHAT IF MACHINE', [
-   ('4cBzVEDv_oI', 'What If the Ocean Drained Overnight? The Couch Went Silent #shorts'),
-   ('lX6tlEjEJo0', 'Could Anyone Survive If the Sun Went Out? #shorts'),
-   ('zR-K4ztRGzs', 'The Ocean Is the Engine Room of the Planet #shorts'),
-   ('-r78nFtsjvA', 'What If the Sun Went Out? The First 8 Minutes ☀️❌ #Shorts'),
-   ('dLGy7qMkHbU', 'What If the Ocean Drained Overnight? 🌊'),
  ]),
  ('WHAT WE DO IN DARKNESS', [
    ('6cKCyK_5e8U', 'Howling Wind Sounds for Sleeping 🌬️ the Strongest Gusts #shorts'),
@@ -560,25 +514,17 @@ _LK_MAP = [
  ("THE INSTANT RAMEN CHEF", "https://www.youtube.com/@TheInstantRamenChef", 1),
  ("The Instant Ramen Chef!", "https://www.youtube.com/@TheInstantRamenChef", 1),
  ("The Instant Ramen Chef", "https://www.youtube.com/@TheInstantRamenChef", 1),
- ("DARK TALES RETOLD", "https://www.youtube.com/@DarkTalesRetoldTV", 1),
- ("Dark Tales Retold", "https://www.youtube.com/@DarkTalesRetoldTV", 1),
  ("GILDED HEARTS DRAMA", "https://www.youtube.com/@GildedHeartsDramaOfficial", 1),
  ("Gilded Hearts Drama", "https://www.youtube.com/@GildedHeartsDramaOfficial", 1),
  ("ONE-POT BROKE KITCHEN", "https://www.youtube.com/@OnePotBrokeKitchen", 1),
  ("ONE POT BROKE KITCHEN", "https://www.youtube.com/@OnePotBrokeKitchen", 1),
  ("One-Pot Broke Kitchen", "https://www.youtube.com/@OnePotBrokeKitchen", 1),
  ("One Pot Broke Kitchen", "https://www.youtube.com/@OnePotBrokeKitchen", 1),
- ("PHONE FLIP ACADEMY", "https://www.youtube.com/@PhoneFlipAcademy", 1),
- ("Phone Flip Academy", "https://www.youtube.com/@PhoneFlipAcademy", 1),
- ("WHAT IF MACHINE", "https://www.youtube.com/@WhatIfMachineTV", 1),
- ("What If Machine", "https://www.youtube.com/@WhatIfMachineTV", 1),
  ("AI BLACK BELT", "https://www.youtube.com/@AIBlackBeltHQ", 1),
  ("AI Black Belt", "https://www.youtube.com/@AIBlackBeltHQ", 1),
  ("WRITTEN IN THE STARS DAILY", "https://www.youtube.com/@WrittenInTheStarsDaily", 1),
  ("Written in the Stars Daily", "https://www.youtube.com/@WrittenInTheStarsDaily", 1),
  ("Written in the Stars", "https://www.youtube.com/@WrittenInTheStarsDaily", 1),
- ("SIMPLE SURVIVAL", "https://www.youtube.com/@SimpleSurvivalHQ", 1),
- ("Simple Survival", "https://www.youtube.com/@SimpleSurvivalHQ", 1),
  ("PAWS WHILE YOU WORK", "https://www.youtube.com/@PawsWhileYouWork", 1),
  ("Paws While You Work", "https://www.youtube.com/@PawsWhileYouWork", 1),
  ("ROBOT BRAIN WORKSHOP", "https://www.youtube.com/channel/UCXD_Tww1wi5pn2n3JxGhLtw", 1),
@@ -1017,7 +963,7 @@ def piccard(url, t, s, img, alt):
 def _proof(items):
     return '<div class="proof">' + "".join('<div class="pf">%s<div class="l">%s</div></div>' % (('<div class="n">%s</div>' % n) if n else '', l) for n, l in items) + '</div>'
 PROOF_TALENT = _proof([("2nd","Heather Lou, Maxim Natural Beauty"),("5th","Heather Lou, Maxim IVY Swimwear, Victory Lap round"),("","Angelica Danielle, Founding Model"),("17","Books published: Hanna Press"),("100%","Talent keeps ownership of their work")])
-PROOF_SVC = _proof([("17","Books published: Hanna Press"),("19","YouTube channels run"),("4","Online stores live"),("100%","You keep your accounts &amp; your work")])
+PROOF_SVC = _proof([("17","Books published: Hanna Press"),("14","YouTube channels run"),("4","Online stores live"),("100%","You keep your accounts &amp; your work")])
 
 # ---------- BOOKS ----------
 # Book rows are clean (cover + title + blurb + price line as text + View Book) and link
@@ -1550,7 +1496,7 @@ submit_body += '<label class="consent"><input type="checkbox" name="consent" val
 submit_body += '<button class="upbtn" type="submit">Send It To Nova</button>'
 submit_body += '</form>'
 submit_body += '<p class="note">You keep every right to what you send. Sending it gives us permission to review it and, where it fits the category you picked, to feature it. Nothing gets sold and nothing goes anywhere else. Questions about a submission: whatwedoindarkness@gmail.com</p>'
-submit_body += card("watch.html","&#128250; WATCH OUR CHANNELS","Nineteen YouTube channels and our TikToks: sleep sounds, ramen, dark tales, broke cooking, phone flipping, horoscopes, survival skills, and more.")
+submit_body += card("watch.html","&#128250; WATCH OUR CHANNELS","Fourteen YouTube channels and our TikToks: sleep sounds, ramen, broke cooking, dog TV, horoscopes, micro farming, robot builds, and more.")
 submit_body += card("talent.html","&#127908; THE TALENT HUB","Singers, models, actors, and bands: see the roster and where you could land.")
 submit_body += card("index.html","ALL OUR LINKS","Books, products, services, and every channel, in one place.")
 submit_script = '<script>(function(){var c=document.getElementById("sb-cat"),s=document.getElementById("sb-subject"),f=document.getElementById("sb-form");function upd(){if(c&&s&&c.value){s.value="Send It To Nova: "+c.value;}}if(c){c.addEventListener("change",upd);}if(f){f.addEventListener("submit",upd);}})();</script>'
@@ -1564,20 +1510,15 @@ for url, t, s, ucid in [
  ("https://www.youtube.com/@AfterTheSirensShow","&#128680; AFTER THE SIRENS","A serialized end of the world drama. One ordinary town, one impossible day, and the people who have to survive what comes after.","UCOO3mPBLqswzouZ2jP0cpFg"),
  ("https://www.youtube.com/@AIBoardroomLive","&#128188; AI BOARDROOM","A board of AI advisors argues the call, Irish chairs: real business decisions, checked five ways.","UCpmDZ5H_c0hkqYlrYKO6tjw"),
  ("https://www.youtube.com/@AIBlackBeltHQ","&#129355; AI BLACK BELT","Earn your black belt in AI: free lessons, pro systems.","UC1os6Wse_GZEkUw10Y0WxBQ"),
- ("https://www.youtube.com/@BrokeSurvivalGuide","&#9978; BROKE SURVIVAL GUIDE","Real survival skills for when the money runs out, free resources, street skills, and getting back on your feet starting from zero.","UCLIZHhTq6Pr3CZqYZgCqVbg"),
- ("https://www.youtube.com/@DarkTalesRetoldTV","&#128214; DARK TALES RETOLD","Stories after dark.","UCeLSNAQUPYVs9vF6rG4Edcg"),
  ("https://www.youtube.com/@GildedHeartsDramaOfficial","&#127917; GILDED HEARTS DRAMA","Original romance dramas, clean and sweeping.","UCodnwgPUqXfIMeLUTIZFmAw"),
  ("https://www.youtube.com/@MicroFarmerOfficial","&#127793; MICRO FARMER","Small livestock, aquaponics, microgreens, mushrooms, quail and homestead gigs, small scale. The Shrimp Farmer is the flagship series.","UCr4Chp7whht_UR9syZJ-1Ww"),
  ("https://www.youtube.com/@OnePotBrokeKitchen","&#127858; ONE-POT BROKE KITCHEN","Real food, no money.","UCzPkgcxxy2-ZQxwtOHypjeQ"),
  ("https://www.youtube.com/@PaperFirstTrading","&#128200; PAPER FIRST TRADING","The journal proves itself on paper first.","UCjEckDqnLQTCBIT4JaMP0VA"),
  ("https://www.youtube.com/@PawsWhileYouWork","&#128062; PAWS WHILE YOU WORK","Dog TV for the workday: nature worth watching, all day long.","UCOa38iZ_dzxk98hBiQRsl6Q"),
- ("https://www.youtube.com/@PhoneFlipAcademy","&#128241; PHONE FLIP ACADEMY","Buy low, sell high: phones.","UCmOTdy0tWfsEOePjpIA1P3w"),
  ("https://www.youtube.com/channel/UCXD_Tww1wi5pn2n3JxGhLtw","&#129302; ROBOT BRAIN WORKSHOP","Old drawer phones become robot brains.","UCXD_Tww1wi5pn2n3JxGhLtw"),
- ("https://www.youtube.com/@SimpleSurvivalHQ","&#127794; SIMPLE SURVIVAL","Simple survival that actually works. Real skills, no hype.","UCttOpXwbrJTwIOuoAf0GXsw"),
  ("https://www.youtube.com/@ClaimVsRecord","&#9878;&#65039; THE CLAIM VS. THE RECORD","The claim, checked against the real record.","UCEUUYLKRajxVicLbFP2Kflg"),
  ("https://www.youtube.com/@TheCrowDecoded","&#128038; THE CROW DECODED","How smart crows and ravens really are, proven study by study.","UCJ1YbFbuwBjJebnQb9ebboA"),
  ("https://www.youtube.com/@TheInstantRamenChef","&#127836; THE INSTANT RAMEN CHEF!","Making instant ramen awesome: bold upgrades from a normal home kitchen.","UC5nNRc2NdXLV1FXln9TZh9g"),
- ("https://www.youtube.com/@WhatIfMachineTV","&#127744; WHAT IF MACHINE","One change rewrites everything.","UCvnip76il00fnmbQtcuxiFA"),
  ("https://www.youtube.com/@WhatWeDoInDarkness","&#127769; WHAT WE DO IN DARKNESS","Sleep &amp; focus noise.","UC6M4P62to1D6jMt0smdqiNQ"),
  ("https://www.youtube.com/@WrittenInTheStarsDaily","&#10024; WRITTEN IN THE STARS DAILY","Your horoscope, every morning.","UCU2K7DdBvh3EgdulrttEXqA"),
 ]: watch_body += chancard(url, t, s, ucid, stats=True)
@@ -1609,7 +1550,7 @@ for url, t, s, img, alt in [
  ("assets/downloads/what-if-machine-v1.apk","&#127744; WHAT IF MACHINE APP","One change rewrites everything: every What If Machine video in one place.","https://i.ytimg.com/vi/4cBzVEDv_oI/hqdefault.jpg","A video from the What If Machine channel"),
  ("written-in-the-stars-v2.apk","&#10024; WRITTEN IN THE STARS APP","Every daily reading and sign Short from Written in the Stars Daily.","https://i.ytimg.com/vi/6xFM1QceEYg/hqdefault.jpg","A video from the Written in the Stars Daily channel"),
 ]: watch_body += piccard(url, t, s, img, alt) if img else card(url, t, s)
-open('watch.html','w').write(page("Watch: Irish + Nova: Nineteen YouTube Channels &amp; Videos","Watch Irish + Nova: nineteen YouTube channels and three TikToks. Sleep sounds, ramen, dark tales, survival skills, dog TV, robot builds, and paper trading.","watch.html","WATCH","Nineteen channels. <b>Zero boring.</b>", watch_body, STATS_JS))
+open('watch.html','w').write(page("Watch: Irish + Nova: Fourteen YouTube Channels &amp; Videos","Watch Irish + Nova: fourteen YouTube channels and three TikToks. Sleep sounds, ramen, broke cooking, dog TV, robot builds, micro farming, and paper trading.","watch.html","WATCH","Fourteen channels. <b>Zero boring.</b>", watch_body, STATS_JS))
 # ---------- APPS ----------
 # apps.html: every app that already ships from this site, one roomy row each.
 # Channel app blurbs are the watch page's own card lines; tool app blurbs are
@@ -1794,7 +1735,7 @@ DETAILS.update({
  "Podcasters who would rather record than edit.",
  ["Recording your parts: that is the one thing only you can do", "Podcast hosting platform fees"]),
 ('*','YOUTUBE-CHANNEL-MANAGEMENT'): _D(
- ["Uploads handled", "Titles written", "Thumbnails handled", "Shorts handled", "Run by the team behind nineteen channels of our own"],
+ ["Uploads handled", "Titles written", "Thumbnails handled", "Shorts handled", "Run by the team behind fourteen channels of our own"],
  "Channel owners who want the channel run without running it themselves.",
  ["Filming your videos", "Paid advertising"],
  price="From $395/mo"),
@@ -2537,7 +2478,7 @@ for t, d, p in [
 artists_body += '<div class="sec">For managers &amp; labels</div>'
 artists_body += _acard("&#127978; WHITE-LABEL: YOUR ROSTER, OUR MACHINE", "Managers and indie labels: we run your artists' socials, launches, YouTube, and fan clubs under YOUR name. Your clients see your brand; we do the work. Per-artist pricing, monthly.", [], FBP, "Message us for rates")
 artists_body += _acard("&#129309; AGENT NETWORK: BRING US ARTISTS, EARN 25%", "Scouts, promoters, connectors: bring us an artist who signs, and you earn 25% of their first package or first three months of representation. You hunt; we service; you get paid.", [], FBP, "Join the network")
-artists_body += '<p class="note">Every package is built and run by <b style="color:#ffd95e">Irish + Nova</b>: the same team behind 17 books, nineteen YouTube channels, and four online stores. Artists keep 100% ownership of their music, pages, and stores. Always.</p>'
+artists_body += '<p class="note">Every package is built and run by <b style="color:#ffd95e">Irish + Nova</b>: the same team behind 17 books, fourteen YouTube channels, and four online stores. Artists keep 100% ownership of their music, pages, and stores. Always.</p>'
 open('artists.html','w').write(page("Artist Representation: Irish + Nova","Artist representation by Irish + Nova: social media run daily, YouTube, distribution, fan clubs, merch, and press — for musicians building their next chapter.","artists.html","ARTIST REPRESENTATION","You make the music. <b>We make it loud.</b>", artists_body))
 
 # ---------- MODELS ----------
@@ -2809,26 +2750,21 @@ idx_body += piccard("comedians.html","&#127908; FOR COMEDIANS","Representation f
 idx_body += piccard("podcasters.html","&#127897; FOR PODCASTERS","Representation for podcasters: production support, daily clips, guests, and sponsors. One founding-podcast slot is open.","assets/talent-podcasters.jpg","A podcast table with two microphones and headphones")
 idx_body += piccard("talent.html","&#11088; IRISH + NOVA TALENT MANAGEMENT","The whole talent division under one roof: artists, models, actors, singers, creators, athletes, comedians, podcasters, and pets.","assets/talent-header.jpg","Irish + Nova Talent Management")
 idx_body += '<div class="sec">Watch: our YouTube channels</div>'
-idx_body += piccard("watch.html","&#127916; WATCH: ALL OUR CHANNELS","Nineteen YouTube channels and three TikToks.","assets/index-watch.jpg","A wall of screens showing our channels")
+idx_body += piccard("watch.html","&#127916; WATCH: ALL OUR CHANNELS","Fourteen YouTube channels and three TikToks.","assets/index-watch.jpg","A wall of screens showing our channels")
 idx_body += appcard()
 for url, t, s, ucid in [
  ("https://www.youtube.com/@AfterTheSirensShow","&#128680; AFTER THE SIRENS","A serialized end of the world drama. One ordinary town, one impossible day, and the people who have to survive what comes after.","UCOO3mPBLqswzouZ2jP0cpFg"),
  ("https://www.youtube.com/@AIBoardroomLive","&#128188; AI BOARDROOM","A board of AI advisors argues the call, Irish chairs: real business decisions, checked five ways.","UCpmDZ5H_c0hkqYlrYKO6tjw"),
  ("https://www.youtube.com/@AIBlackBeltHQ","&#129355; AI BLACK BELT","Earn your black belt in AI: free lessons, pro systems.","UC1os6Wse_GZEkUw10Y0WxBQ"),
- ("https://www.youtube.com/@BrokeSurvivalGuide","&#9978; BROKE SURVIVAL GUIDE","Real survival skills for when the money runs out, free resources, street skills, and getting back on your feet starting from zero.","UCLIZHhTq6Pr3CZqYZgCqVbg"),
- ("https://www.youtube.com/@DarkTalesRetoldTV","&#128214; DARK TALES RETOLD","Stories after dark.","UCeLSNAQUPYVs9vF6rG4Edcg"),
  ("https://www.youtube.com/@GildedHeartsDramaOfficial","&#127917; GILDED HEARTS DRAMA","Original romance dramas, clean and sweeping.","UCodnwgPUqXfIMeLUTIZFmAw"),
  ("https://www.youtube.com/@MicroFarmerOfficial","&#127793; MICRO FARMER","Small livestock, aquaponics, microgreens, mushrooms, quail and homestead gigs, small scale. The Shrimp Farmer is the flagship series.","UCr4Chp7whht_UR9syZJ-1Ww"),
  ("https://www.youtube.com/@OnePotBrokeKitchen","&#127858; ONE-POT BROKE KITCHEN","Real food, no money.","UCzPkgcxxy2-ZQxwtOHypjeQ"),
  ("https://www.youtube.com/@PaperFirstTrading","&#128200; PAPER FIRST TRADING","The journal proves itself on paper first.","UCjEckDqnLQTCBIT4JaMP0VA"),
  ("https://www.youtube.com/@PawsWhileYouWork","&#128062; PAWS WHILE YOU WORK","Dog TV for the workday: nature worth watching, all day long.","UCOa38iZ_dzxk98hBiQRsl6Q"),
- ("https://www.youtube.com/@PhoneFlipAcademy","&#128241; PHONE FLIP ACADEMY","Buy low, sell high: phones.","UCmOTdy0tWfsEOePjpIA1P3w"),
  ("https://www.youtube.com/channel/UCXD_Tww1wi5pn2n3JxGhLtw","&#129302; ROBOT BRAIN WORKSHOP","Old drawer phones become robot brains.","UCXD_Tww1wi5pn2n3JxGhLtw"),
- ("https://www.youtube.com/@SimpleSurvivalHQ","&#127794; SIMPLE SURVIVAL","Simple survival that actually works. Real skills, no hype.","UCttOpXwbrJTwIOuoAf0GXsw"),
  ("https://www.youtube.com/@ClaimVsRecord","&#9878;&#65039; THE CLAIM VS. THE RECORD","The claim, checked against the real record.","UCEUUYLKRajxVicLbFP2Kflg"),
  ("https://www.youtube.com/@TheCrowDecoded","&#128038; THE CROW DECODED","How smart crows and ravens really are, proven study by study.","UCJ1YbFbuwBjJebnQb9ebboA"),
  ("https://www.youtube.com/@TheInstantRamenChef","&#127836; THE INSTANT RAMEN CHEF!","Making instant ramen awesome: bold upgrades from a normal home kitchen.","UC5nNRc2NdXLV1FXln9TZh9g"),
- ("https://www.youtube.com/@WhatIfMachineTV","&#127744; WHAT IF MACHINE","One change rewrites everything.","UCvnip76il00fnmbQtcuxiFA"),
  ("https://www.youtube.com/@WhatWeDoInDarkness","&#127769; WHAT WE DO IN DARKNESS","Sleep &amp; focus noise.","UC6M4P62to1D6jMt0smdqiNQ"),
  ("https://www.youtube.com/@WrittenInTheStarsDaily","&#10024; WRITTEN IN THE STARS DAILY","Your stars, every day: daily horoscopes.","UCU2K7DdBvh3EgdulrttEXqA"),
 ]: idx_body += chancard(url, t, s, ucid)
@@ -3418,7 +3354,7 @@ re_body += '<div class="sec">Monthly programs</div>'
 re_body += _apack("&#128202; CONTENT STARTER", "Your monthly content calendar, built for you: 30 days of posts planned and written: new listings, just solds, open houses, market stats: plus testimonial posts that turn happy clients into your best advertising. You post; we build the whole month.", [("Content Starter","$195/mo")])
 re_body += _apack("&#127916; MONTHLY MANAGEMENT", "Everything in Content Starter, plus we run it all: your social media managed daily, a listing video for every new listing, and a monthly market report video that makes you the expert your market watches.", [("Monthly Management","$495/mo")])
 re_body += _apack("LUXURY PARTNER", "The full department for luxury agents and top teams: everything in Monthly Management, plus listing copy written to a luxury standard, open house campaigns, and a personal brand run like a business. Scoped to your volume.", [("Luxury Partner","By consultation")])
-re_body += '<p class="note">Every program is built and run by <b style="color:#ffd95e">Irish + Nova</b>: the same team behind 17 books, nineteen YouTube channels, and four online stores. You keep your brand, your pages, and your accounts. We do the work.</p>'
+re_body += '<p class="note">Every program is built and run by <b style="color:#ffd95e">Irish + Nova</b>: the same team behind 17 books, fourteen YouTube channels, and four online stores. You keep your brand, your pages, and your accounts. We do the work.</p>'
 re_body += '<div class="sec">One-time packages</div>'
 re_body += _aala("&#127916; LISTING VIDEO", "A vertical promo video for your listing, cut from your photos: ready for Reels, TikTok, and Shorts the day it hits the market.", "$59")
 re_body += _aala("&#9997;&#65039; LISTING COPY", "Your MLS description plus a luxury listing narrative that sells the life, not just the square footage.", "$39")
@@ -3498,7 +3434,7 @@ lb_body += _apack("&#129302; GET BOOKED", "Everything in Get Found, plus the Boo
 lb_body += _apack("THE FULL STACK", "The whole front desk: your website built and managed by us, Google profile, booking assistant, online ordering where it fits, and the review funnel included. One team running your entire online presence.", [("Full Stack","By consultation")])
 lb_body += '<div class="sec">Live training for your team</div>'
 lb_body += _apack("&#127891; AI LIKE A PRO LIVE TEAM WORKSHOP", "Our AI Like a Pro course, taught live to your team: one 90 minute virtual session for up to 8 staff, built around the work your business actually does. Your team leaves with the tools, the prompts, and a 7 day starter plan.", [("Live session","$195")])
-lb_body += '<p class="note">Every program is built and run by <b style="color:#ffd95e">Irish + Nova</b>: the same team behind 17 books, nineteen YouTube channels, and four online stores. You keep your business, your pages, and your accounts. We do the work.</p>'
+lb_body += '<p class="note">Every program is built and run by <b style="color:#ffd95e">Irish + Nova</b>: the same team behind 17 books, fourteen YouTube channels, and four online stores. You keep your business, your pages, and your accounts. We do the work.</p>'
 lb_body += '<div class="sec">Built for your trade</div>'
 lb_body += card(FBP, "&#129463; DENTISTS &amp; DOCTORS", "Your front desk, extended: the assistant answers hours, insurance, and location questions and books the appointment before the patient calls the next office. One new patient covers the fee: and the assistant never takes a medical detail. It just books.")
 lb_body += _apack("&#9878;&#65039; LAWYERS: INTAKE THAT BOOKS CONSULTS", "The intake assistant answers FAQs, captures case-type basics, and books consultations: it never gives legal advice. Your Google profile and the review funnel run underneath: attorneys live on reviews, and ours collects them automatically. Our pilot vertical: the one we're proving first.", [("Setup","$395"),("Intake Assistant","$249/mo"),("Full Practice","$595/mo")])
@@ -3548,12 +3484,12 @@ if 'Irish + Nova Guarantee' not in _sv3:
 
 # ---------- VIRTUAL SERVICES (done-for-you, delivered online) ----------
 _PAGECTX = 'virtual'
-v_body = card(FBP, "DONE-FOR-YOU VIRTUAL SERVICES", "Every service on this page is delivered 100% online by Irish + Nova: the same team behind 17 books, nineteen YouTube channels, and four online stores. You keep your accounts, your files, and your work. We do the work.", True)
+v_body = card(FBP, "DONE-FOR-YOU VIRTUAL SERVICES", "Every service on this page is delivered 100% online by Irish + Nova: the same team behind 17 books, fourteen YouTube channels, and four online stores. You keep your accounts, your files, and your work. We do the work.", True)
 v_body += '<div class="sec">The services</div>'
 v_body += _gigcard("AUDIOBOOK PRODUCTION", "Your book, professionally narrated and mastered: ACX-ready files, handled end to end. We've produced 16 audiobooks with this exact pipeline.", [("Per finished hour","From $149")], FBP, "Message us")
 v_body += _gigcard("BECOME AN AUTHOR", "A book with your name on it sells everything else you do. We write it, format it, design the cover, and walk it onto Amazon through Hanna Press.", [("Full package","From $1,495")], FBP, "Message us")
 v_body += _gigcard("PODCAST PRODUCTION", "You record. We cut it, write the notes, pull the clips, and post it everywhere.", [("Per episode","From $79"),("Monthly (4 episodes)","$279")], FBP, "Message us")
-v_body += _gigcard("YOUTUBE CHANNEL MANAGEMENT", "We run nineteen channels of our own. Uploads, titles, thumbnails, Shorts: your channel, handled.", [("Monthly","From $395/mo")], FBP, "Message us")
+v_body += _gigcard("YOUTUBE CHANNEL MANAGEMENT", "We run fourteen channels of our own. Uploads, titles, thumbnails, Shorts: your channel, handled.", [("Monthly","From $395/mo")], FBP, "Message us")
 v_body += _gigcard("VIRTUAL FRONT OFFICE", "Inbox triage, scheduling, and follow-ups for owners drowning in their own messages.", [("Monthly","From $295/mo")], FBP, "Message us")
 v_body += _gigcard("RESUME &amp; LINKEDIN MAKEOVER", "Fast-turn and sharp: built to get the interview.", [("Resume","$79"),("LinkedIn profile","$59"),("Both","$119")], FBP, "Message us")
 v_body += _gigcard("AI LIKE A PRO LIVE TEAM WORKSHOP", "Our AI Like a Pro course, taught live to your team: one 90 minute virtual session for up to 8 staff, built around the work your business actually does. Your team leaves with the tools, the prompts, and a 7 day starter plan.", [("Live session","$195")], FBP, "Message us")
