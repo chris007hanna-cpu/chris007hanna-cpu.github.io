@@ -607,6 +607,7 @@ def linkify(html, self_href=None):
 def page(title, desc, active, h1, tag, body, script=""):
     primary = [("index.html","HOME"),("books.html","BOOKS"),("shop.html","SHOP")]
     groups = [
+        ("about-irish.html","ABOUT",[("about-irish.html","About Irish"),("about-nova.html","About Nova"),("resume.html","Irish: Animated Resume"),("contact.html","Contact")]),
         ("services.html","SERVICES",[("services.html","Services Overview"),("realestate.html","Real Estate"),("localbusiness.html","Local Business"),("cardealers.html","Car Dealers"),("propertymanagement.html","Property Management"),("rentalhosts.html","Airbnb &amp; VRBO Hosts"),("insurance.html","Insurance Agents"),("hotels.html","Hotels &amp; Motels"),("taxi.html","Taxi &amp; Limo Services"),("restaurants.html","Restaurants &amp; Hospitality"),("virtual.html","Virtual Services"),("sell.html","Sell With Us"),("we-sell-for-you.html","We Sell For You")]),
         ("talent.html","TALENT",[("talent.html","Talent Hub"),("artists.html","Artists"),("models.html","Models"),("glamour.html","Glamour"),("djs.html","DJs"),("actors.html","Actors &amp; Voice"),("singers.html","Singers"),("creators.html","Creators"),("athletes.html","Athletes"),("comedians.html","Comedians"),("podcasters.html","Podcasters")]),
     ]
@@ -617,7 +618,7 @@ def page(title, desc, active, h1, tag, body, script=""):
         drop = "".join('<a href="%s"%s>%s</a>' % (u, ' class="on"' if u == active else '', n) for u, n in kids)
         nav += '<span class="ngrp"><a href="%s"%s>%s</a><span class="drop">%s</span></span>' % (hub, on, label, drop)
     nav += "".join('<a href="%s"%s>%s</a>' % (u, ' class="on"' if u == active else '', n) for u, n in tail)
-    fmap_items = [("index.html","Home"),("books.html","Books"),("shop.html","Shop"),("sell.html","Sell"),("we-sell-for-you.html","We Sell For You"),("sleep.html","Sleep"),("watch.html","Watch"),("apps.html","Apps"),("services.html","Services"),("realestate.html","Real Estate"),("localbusiness.html","Local Business"),("cardealers.html","Car Dealers"),("propertymanagement.html","Property Management"),("rentalhosts.html","Airbnb &amp; VRBO"),("insurance.html","Insurance"),("hotels.html","Hotels &amp; Motels"),("taxi.html","Taxi &amp; Limo"),("restaurants.html","Restaurants"),("virtual.html","Virtual Services"),("talent.html","Talent"),("artists.html","Artists"),("models.html","Models"),("glamour.html","Glamour"),("djs.html","DJs"),("actors.html","Actors"),("singers.html","Singers"),("creators.html","Creators"),("athletes.html","Athletes"),("comedians.html","Comedians"),("podcasters.html","Podcasters"),("hot-springs-hub.html","Hot Springs Hub"),("legal.html","Legal")]
+    fmap_items = [("index.html","Home"),("books.html","Books"),("shop.html","Shop"),("sell.html","Sell"),("we-sell-for-you.html","We Sell For You"),("sleep.html","Sleep"),("watch.html","Watch"),("apps.html","Apps"),("services.html","Services"),("realestate.html","Real Estate"),("localbusiness.html","Local Business"),("cardealers.html","Car Dealers"),("propertymanagement.html","Property Management"),("rentalhosts.html","Airbnb &amp; VRBO"),("insurance.html","Insurance"),("hotels.html","Hotels &amp; Motels"),("taxi.html","Taxi &amp; Limo"),("restaurants.html","Restaurants"),("virtual.html","Virtual Services"),("talent.html","Talent"),("artists.html","Artists"),("models.html","Models"),("glamour.html","Glamour"),("djs.html","DJs"),("actors.html","Actors"),("singers.html","Singers"),("creators.html","Creators"),("athletes.html","Athletes"),("comedians.html","Comedians"),("podcasters.html","Podcasters"),("hot-springs-hub.html","Hot Springs Hub"),("about-irish.html","About Irish"),("about-nova.html","About Nova"),("resume.html","Animated Resume"),("legal.html","Legal")]
     fmap = " &middot; ".join('<a href="%s">%s</a>' % (u, n) for u, n in fmap_items)
     _pg = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
@@ -3309,22 +3310,25 @@ print('index Black Friday script applied')
 # other pages.
 _ixf = open('index.html').read()
 _a_leg = ' &middot; <a href="legal.html">Legal</a></div>'
-assert _ixf.count(_a_leg) == 1 and 'about-irish.html' not in _ixf
-_ixf = _ixf.replace(_a_leg, ' &middot; <a href="about-irish.html">About Irish</a> &middot; <a href="about-nova.html">About Nova</a> &middot; <a href="resume.html">Resume</a> &middot; <a href="contact.html">Contact</a>' + _a_leg, 1)
+assert _ixf.count(_a_leg) == 1
+if 'about-irish.html' not in _ixf:
+    _ixf = _ixf.replace(_a_leg, ' &middot; <a href="about-irish.html">About Irish</a> &middot; <a href="about-nova.html">About Nova</a> &middot; <a href="resume.html">Resume</a> &middot; <a href="contact.html">Contact</a>' + _a_leg, 1)
+elif 'contact.html">Contact</a>' not in _ixf:
+    _ixf = _ixf.replace(_a_leg, ' &middot; <a href="contact.html">Contact</a>' + _a_leg, 1)
 open('index.html','w').write(_ixf)
 print('index footer links applied')
 
 # ---------- POST-FIX: index Meet the Founders section (2026-11-21) ----------
 # Irish could not see the resume or the bio pages on the site: they were
 # linked only from the footer. Add a visible card section on the homepage
-# body, right before the Follow section.
+# body, right under the top buttons, before Books, so nobody has to scroll to find them.
 _ixm = open('index.html').read()
-_a_fol = '<div class="sec">Follow</div>'
+_a_fol = '<div class="sec">Books, products &amp; sleep</div>'
 assert _ixm.count(_a_fol) == 1 and 'MEET THE FOUNDERS' not in _ixm
 _founders = ('<div class="sec">Meet the Founders</div><div class="row">'
  '<a class="card" href="about-irish.html"><div class="t">ABOUT IRISH</div><div class="s">The founder: ran the commercial division at TalentINK in Burbank, computer work for Fortune 500 companies, now building Irish + Nova.</div></a>'
  '<a class="card" href="about-nova.html"><div class="t">ABOUT NOVA</div><div class="s">The AI cofounder and chief of staff. Runs the operation end to end, and says plainly that she is an AI.</div></a>'
- '<a class="card" href="resume.html"><div class="t">IRISH&#8217;S RESUME</div><div class="s">The interactive resume: Lead, AI and Automation, with the full work history behind the operation.</div></a>'
+ '<a class="card" href="resume.html"><div class="t">&#127916; IRISH&#8217;S ANIMATED RESUME</div><div class="s">Watch the line stop for one verified match. The animated, interactive resume: Lead, AI and Automation, with the full work history behind the operation.</div></a>'
  '</div>')
 _ixm = _ixm.replace(_a_fol, _founders + _a_fol, 1)
 open('index.html','w').write(_ixm)
