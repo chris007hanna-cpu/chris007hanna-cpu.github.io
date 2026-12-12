@@ -4691,9 +4691,9 @@ ac_body += card("ai-adoption.html", "WANT IT DONE FOR YOU? AI AUDIT $99, SETUP $
 ac_body += card("bookkeeping.html", "BOOKKEEPING FROM $25", "Monthly bookkeeping, reconciliations, cleanup, reports, 1099 prep support, and sales tax filing help. Starter $25, Standard $99 per month, Full $249 per month, delivered online.")
 ac_body += card("legal.html", "CERTIFICATE, TERMS, AND DISCLAIMERS", "The AI Black Belt Academy certificate is a certificate of completion only. It is not accredited, it is not a degree, and it carries no college credit or professional license. We make no income, job, savings, or results promise. Your results depend on your work and your follow through. Tool terms, pricing, and outputs are controlled by each tool provider. Review AI output before sending it to customers or filing anything. Full terms and disclaimers live on our legal page.")
 ac_body += card("services.html", "ALL OUR SERVICES", "Every way to hire Irish + Nova in one place.")
-_ac_desc = "Irish + Nova AI Black Belt Academy: CBT for AI, Associate 24 lessons, founding $12 per month locked, $99 yearly, $199 lifetime. Join the founding waitlist."
+_ac_desc = "Irish + Nova AI Black Belt Academy: hands-on AI skills training, Associate 24 lessons, founding $12 per month locked, $99 yearly, $199 lifetime. Join the founding waitlist."
 assert 150 <= len(_ac_desc) <= 160, len(_ac_desc)
-_ac_html = page("AI Black Belt Academy: CBT for AI Skills | Irish + Nova", _ac_desc, "services.html", "AI Black Belt Academy", "Computer based training for AI. <b>Associate track: 24 lessons. Founding $12 per month locked.</b>", ac_body)
+_ac_html = page("AI Black Belt Academy: Hands-On AI Skills Training | Irish + Nova", _ac_desc, "services.html", "AI Black Belt Academy", "Computer based training for AI. <b>Associate track: 24 lessons. Founding $12 per month locked.</b>", ac_body)
 assert 'og:title' in _ac_html and 'og:description' in _ac_html
 assert '<h1>' in _ac_html
 assert '\u2014' not in _ac_html and '\u2013' not in _ac_html
@@ -4707,7 +4707,7 @@ print('academy.html', os.path.getsize('academy.html'))
 _svac = open('services.html').read()
 if 'academy.html' not in _svac:
     _ac_sec = '<div class="sec">AI Black Belt Academy</div>'
-    _ac_sec += card("academy.html", "AI BLACK BELT ACADEMY: CBT FOR AI SKILLS", "Computer based training for AI. Associate track, 24 lessons. Founding $12 per month locked, $99 per year, $199 lifetime. Team founding $79 per month. Founding enrollment opens via message. Certificate of completion only, not accredited.")
+    _ac_sec += card("academy.html", "AI BLACK BELT ACADEMY: HANDS-ON AI SKILLS TRAINING", "Computer based training for AI. Associate track, 24 lessons. Founding $12 per month locked, $99 per year, $199 lifetime. Team founding $79 per month. Founding enrollment opens via message. Certificate of completion only, not accredited.")
     _anchor_ac = '<div class="sec">AI adoption for small business</div>'
     assert _svac.count(_anchor_ac) == 1
     open('services.html','w').write(_svac.replace(_anchor_ac, _ac_sec + _anchor_ac, 1))
