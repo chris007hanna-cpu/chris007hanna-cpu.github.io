@@ -1,4 +1,4 @@
-const C='hs-hub-v4';const A=['./','./index.html','./manifest.webmanifest','./icons/icon.svg','./version.json'];
+const C='hs-hub-v5';const A=['./','./index.html','./manifest.webmanifest','./icons/icon.svg','./version.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A))));
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));
