@@ -1,4 +1,4 @@
-const C='hs-hub-page-v9';
+const C='hs-hub-page-v10';
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(C);await Promise.all(['./hot-springs-hub.html','./hot-springs-hub.webmanifest','./hub-app/icons/icon.svg'].map(async u=>{try{const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r)}catch(_){}}));await self.skipWaiting()})())});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!==C&&k.startsWith('hs-hub-page')).map(k=>caches.delete(k)));await clients.claim()})()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(!u.pathname.endsWith('/hot-springs-hub.html')&&!u.pathname.endsWith('/hot-springs-hub.webmanifest'))return;e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>{const c=r.clone();caches.open(C).then(k=>k.put(e.request,c));return r}).catch(()=>caches.match(e.request)))});
