@@ -1,0 +1,31 @@
+{
+  "name": "Hot Springs Hub",
+  "short_name": "HS Hub",
+  "description": "Hot Springs Hub, Powered by Irish + Nova. Feeding, needs, trading, work, jobs, bulletin.",
+  "id": "./hot-springs-hub.html",
+  "start_url": "./hot-springs-hub.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#063d26",
+  "theme_color": "#063d26",
+  "icons": [
+    {
+      "src": "hub-app/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "sleep-app/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "sleep-app/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
