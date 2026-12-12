@@ -207,4 +207,66 @@ function render(){
  $("feed").innerHTML=(view==="groups"||view==="resources"||view==="rules")?"":(posts.length?posts.map(postCard).join(""):`<div class="box">Nothing here yet. Be the first to post.</div>`);
 }
 paintProfile();render();
-</script><script>(function(){function installed(){try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true||document.referrer.indexOf('android-app://')===0||localStorage.getItem('hsHubInstalled')==='1'}catch(e){return false}}function hide(){document.documentElement.classList.add('hs-installed');document.querySelectorAll('[data-install-prompt]').forEach(function(el){el.hidden=true;el.style.display='none'});try{localStorage.setItem('hsHubInstalled','1')}catch(e){}}if(installed())hide();addEventListener('appinstalled',hide);['standalone','fullscreen','minimal-ui'].forEach(function(m){try{var mq=matchMedia('(display-mode: '+m+')');var on=function(e){if(e.matches)hide()};if(mq.addEventListener)mq.addEventListener('change',on);else if(mq.addListener)mq.addListener(on)}catch(e){}});if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(function(apps){if(apps&&apps.length)hide()}).catch(function(){})}})();</script><script>(function(){var V="5";function check(){fetch("hub-app/version.json",{cache:"no-store"}).then(function(x){return x.json()}).then(function(j){if(j&&String(j.version)!==V)document.getElementById("hs-update").hidden=false}).catch(function(){})}check();setInterval(check,3600000);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()})})();</script></body></html>
+</script><script>(function(){function installed(){try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true||document.referrer.indexOf('android-app://')===0||localStorage.getItem('hsHubInstalled')==='1'}catch(e){return false}}function hide(){document.documentElement.classList.add('hs-installed');document.querySelectorAll('[data-install-prompt]').forEach(function(el){el.hidden=true;el.style.display='none'});try{localStorage.setItem('hsHubInstalled','1')}catch(e){}}if(installed())hide();addEventListener('appinstalled',hide);['standalone','fullscreen','minimal-ui'].forEach(function(m){try{var mq=matchMedia('(display-mode: '+m+')');var on=function(e){if(e.matches)hide()};if(mq.addEventListener)mq.addEventListener('change',on);else if(mq.addListener)mq.addListener(on)}catch(e){}});if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(function(apps){if(apps&&apps.length)hide()}).catch(function(){})}})();</script><script>(function(){var V="5";function check(){fetch("hub-app/version.json",{cache:"no-store"}).then(function(x){return x.json()}).then(function(j){if(j&&String(j.version)!==V)document.getElementById("hs-update").hidden=false}).catch(function(){})}check();setInterval(check,3600000);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()})})();</script><!-- HS-HELP-BOT v1: rules-based help connector. Not a live person. Escalation = intake form reviewed by Nova/Irish. -->
+<style>
+#hsHelpBtn{position:fixed;right:16px;bottom:84px;z-index:120;background:#d4af37;color:#111;border:0;border-radius:99px;padding:14px 20px;font-weight:900;font-size:16px;box-shadow:0 8px 28px rgba(0,0,0,.55);cursor:pointer}
+#hsHelpBtn:hover{background:#e8c85a}
+#hsHelp{position:fixed;right:16px;bottom:146px;z-index:121;width:min(400px,calc(100vw - 24px));max-height:min(640px,calc(100vh - 170px));display:none;flex-direction:column;background:#0b2417;color:#eef7ee;border:2px solid #d4af37;border-radius:20px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.65);font-family:system-ui,sans-serif}
+#hsHelp.open{display:flex}
+#hsHelpHead{background:#063d26;padding:14px 16px}
+#hsHelpHead b{font-size:18px}#hsHelpHead p{margin:4px 0 0;font-size:13px;color:#cfe3d2;line-height:1.45}
+#hsHelpMsgs{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;flex:1}
+.hsMsg{max-width:88%;padding:11px 13px;border-radius:16px;line-height:1.5;font-size:15px;white-space:pre-wrap}
+.hsBot{background:#173a26;align-self:flex-start;border-bottom-left-radius:4px}
+.hsMe{background:#d4af37;color:#111;align-self:flex-end;border-bottom-right-radius:4px;font-weight:600}
+.hsMsg a{color:#ffd95e;font-weight:700}.hsMe a{color:#111}
+#hsChips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px}
+#hsChips button{background:#173a26;color:#eef7ee;border:1px solid #2c6a44;border-radius:99px;padding:9px 13px;font-weight:700;cursor:pointer}
+#hsHelpForm{display:flex;gap:8px;padding:12px;border-top:1px solid #2c4a34;background:#081a10}
+#hsHelpInput{flex:1;border-radius:99px;border:1px solid #2c6a44;background:#102a1b;color:#fff;padding:12px 15px;font-size:15px;min-width:0}
+#hsHelpForm button{background:#d4af37;color:#111;border:0;border-radius:99px;padding:12px 18px;font-weight:900;cursor:pointer}
+@media(min-width:900px){#hsHelpBtn{bottom:22px}#hsHelp{bottom:84px}}
+</style>
+<button id="hsHelpBtn" aria-haspopup="dialog" aria-expanded="false">💬 Hub Help</button>
+<section id="hsHelp" role="dialog" aria-label="Hot Springs Hub help bot">
+<div id="hsHelpHead"><b>☘️ Hub Help Bot</b><p>Automated answers, not a live person. Stuck? I send you to the form Nova and Irish review.</p></div>
+<div id="hsHelpMsgs" aria-live="polite"></div>
+<div id="hsChips"></div>
+<form id="hsHelpForm"><input id="hsHelpInput" placeholder="Ask: food, jobs, sell, post..." aria-label="Ask Hub Help" autocomplete="off"><button type="submit">Send</button></form>
+</section>
+<script>
+(function(){
+var FORM="https://docs.google.com/forms/d/e/1FAIpQLScSmjB18jktQg3YvaSCZBIHU08sRIxjiH846WuROoJLybfPFQ/viewform";
+var HUB=(location.pathname.indexOf("hub-app")>-1?"../hot-springs-hub.html":"hot-springs-hub.html");
+var btn=document.getElementById("hsHelpBtn"),panel=document.getElementById("hsHelp"),msgs=document.getElementById("hsHelpMsgs"),chips=document.getElementById("hsChips"),form=document.getElementById("hsHelpForm"),input=document.getElementById("hsHelpInput"),greeted=false;
+function add(text,me){var d=document.createElement("div");d.className="hsMsg "+(me?"hsMe":"hsBot");d.innerHTML=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function go(view,sec){if(typeof setView==="function"){setView(view);if(sec&&typeof openComposer==="function")setTimeout(function(){openComposer(sec)},350)}else{location.href=HUB+"#"+view}}
+window.hsHelpGo=function(view,sec){panel.classList.remove("open");btn.setAttribute("aria-expanded","false");go(view,sec);return false};
+function escLink(label){return '<a href="'+FORM+'" target="_blank" rel="noopener">'+label+'</a>'}
+var RULES=[
+[/\b(911|emergency|chest pain|bleeding|overdose|suicide|hurt|dying)\b/i,"If anyone is in danger or this is medical, call <b>911</b> now. This bot cannot send help. For non-emergency local help, call <b>Arkansas 211</b> (<a href='tel:211'>tap to call 211</a>)."],
+[/\b(food|eat|hungry|lunch|meal|pantry|groceries|feeding)\b/i,"Food today: <a href='https://www.jacksonhouse.org/' target='_blank' rel='noopener'>Jackson House</a> free lunch Mon to Sat 12 to 1, 705 Malvern Ave, <a href='tel:+15016234048'>501-623-4048</a>. Community Resource Center lunch Mon to Fri 12 to 1, 109 Hobson Ave, <a href='tel:+15017628109'>501-762-8109</a>. Call before you go. <a href='#' onclick=\"return hsHelpGo('feeding')\">See all feeding places</a>"],
+[/\b(shelter|sleep|bed|homeless|tent|shower|laundry|warm)\b/i,"Samaritan Ministries, 131 Sanford St, <a href='tel:+15013212888'>501-321-2888</a>, homeless men check in 4 to 5:45 PM. Community Resource Center, 109 Hobson Ave, <a href='tel:+15017628109'>501-762-8109</a>, ask about showers, laundry, and warming shelter. Call first, hours change. <a href='#' onclick=\"return hsHelpGo('resources')\">See resources</a>"],
+[/\b(sails|disab|wheelchair|independent living)\b/i,"SAILS, Spa Area Independent Living Services, 225 Hazel St, <a href='tel:+15016247710'>501-624-7710</a>. <a href='http://www.ar-sails.org/contact.html' target='_blank' rel='noopener'>Official site</a>. Hours not verified, call first."],
+[/\b(jackson)\b/i,"<a href='https://www.jacksonhouse.org/' target='_blank' rel='noopener'>Jackson House</a>, 705 Malvern Ave, <a href='tel:+15016234048'>501-623-4048</a>. Free hot lunch Mon to Sat 12 to 1 PM, emergency pantry."],
+[/\b(sell for me|sell my|consign)\b/i,"Sell For Me uses a real form, no Messenger. Tell us the item, condition, price, and photos. We review before anything is listed. <a href='#' onclick=\"return hsHelpGo('market','Sell For Me')\">Open Sell For Me form</a>"],
+[/\b(sell|trade|barter|marketplace|buy|item)\b/i,"Trading Hub takes cash, trade, and barter. Post what you have and what you want. No weapons, drugs, alcohol, animals, adult, counterfeit, stolen, medical, or gift cards. Meet in public. <a href='#' onclick=\"return hsHelpGo('market','Trading / Marketplace')\">Post an item</a>"],
+[/\b(job|work|hire|hiring|wanted work)\b/i,"Jobs must show a pay range, no application fees, Arkansas floor $11/hr. <a href='#' onclick=\"return hsHelpGo('jobs','Jobs Available')\">Post a job</a> or <a href='#' onclick=\"return hsHelpGo('jobs','Wanted Work')\">post wanted work</a>."],
+[/\b(need|help me|i can help|volunteer|donat)\b/i,"Post a need or offer help on the Needs board. Keep personal details private until a moderator reviews it. <a href='#' onclick=\"return hsHelpGo('needs','Needs Board')\">Post a need or offer</a>"],
+[/\b(event|bulletin|announcement|church|feeding update)\b/i,"Events and announcements go on the Bulletin. Include date, time, place, and cost. <a href='#' onclick=\"return hsHelpGo('events','Event')\">Post an event</a>"],
+[/\b(advertis|business|spotlight|sponsor|promote)\b/i,"Business Spotlight and paid advertising spots are labeled Sponsored. Send your business, offer, and contact through the form and we reply with the spot options. <a href='#' onclick=\"return hsHelpGo('market','Business Spotlight / Advertise')\">Advertise with us</a>"],
+[/\b(post|how do i|create|submit|listing)\b/i,"Tap a section, then the composer. Step 1 previews your post. Step 2 sends it to moderators through the intake form. Nothing posts until reviewed. 18 plus. <a href='#' onclick=\"return hsHelpGo('feed','Feed Post')\">Start a post</a>"],
+[/\b(install|app|iphone|android|update)\b/i,"Install: Android tap Install App. iPhone tap Share, then Add to Home Screen. Once installed the prompt stops, and the app asks you to update when a new version lands. <a href='hub-app/'>Open the app page</a>"],
+[/\b(report|scam|spam|fake|stolen|unsafe)\b/i,"Report it and we review for takedown. Never send money ahead to a stranger. <a href='#' onclick=\"return hsHelpGo('rules','Report a Post')\">Report a post</a>"],
+[/\b(rule|allowed|moderation|18|age)\b/i,"18 plus, curated moderation, three strikes. Nothing personal about another person without asking them first. Sponsored is labeled. HHH Foundation in formation, no affiliation with listed resources. <a href='#' onclick=\"return hsHelpGo('rules')\">Read the rules</a>"],
+[/\b(human|person|nova|irish|talk to|contact|call you|phone number)\b/i,"I am an automated bot, not a live person. For Nova and Irish, use the intake form and write HELP at the top with your best contact. They review submissions. "+escLink("Open the help form")],
+[/\b(hi|hello|hey)\b/i,"Hey. I can point you to food, shelter, jobs, trading, posting, or advertising. Tap a button below or type what you need."]
+];
+function answer(q){for(var i=0;i<RULES.length;i++){if(RULES[i][0].test(q))return RULES[i][1]}return "I do not have that answer yet, and I will not guess. Send it to Nova and Irish through the form with your best contact, or tap Food, Jobs, Sell, or Post below. "+escLink("Open the help form")}
+var CHIPS=[["🍲 Food today","food"],["💼 Jobs","jobs"],["🛒 Sell or trade","sell"],["📝 How to post","how do i post"],["🤝 I need help","i need help"],["📣 Advertise","advertise"],["👤 Talk to a human","talk to a human"]];
+CHIPS.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c[0];b.onclick=function(){add(c[0],true);add(answer(c[1]))};chips.appendChild(b)});
+btn.onclick=function(){var open=panel.classList.toggle("open");btn.setAttribute("aria-expanded",open);if(open&&!greeted){greeted=true;add("Hey, Hub Help here. Automated bot, straight answers. What do you need: food, a job, selling, posting, or a human?")}if(open)input.focus()};
+form.onsubmit=function(e){e.preventDefault();var q=input.value.trim();if(!q)return;add(q.replace(/</g,"&lt;"),true);input.value="";add(answer(q))};
+})();
+</script>
+</body></html>
