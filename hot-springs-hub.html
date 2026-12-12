@@ -10,6 +10,7 @@
 <link rel="canonical" href="https://chris007hanna-cpu.github.io/hot-springs-hub.html">
 <link rel="manifest" href="hub-app/manifest.webmanifest">
 <meta name="theme-color" content="#063d26">
+<script>try{var __hsStandalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true||document.referrer.indexOf('android-app://')===0;if(__hsStandalone)localStorage.setItem('hsHubInstalled','1');if(__hsStandalone||localStorage.getItem('hsHubInstalled')==='1')document.documentElement.classList.add('hs-installed')}catch(e){}</script><style>@media (display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui){[data-install-prompt]{display:none!important}}html.hs-installed [data-install-prompt]{display:none!important}</style>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}body{background:#0a1410;color:#ece9e0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 a{color:#7ee2a0}button{font:inherit;cursor:pointer}
@@ -50,7 +51,7 @@ ul{margin-left:20px;line-height:1.65}footer{text-align:center;color:#a9c2ae;line
 </style></head><body>
 <header class="top"><div class="logo">☘️ Hot Springs <span>Hub</span></div>
 <div class="search"><input id="q" type="search" placeholder="Search posts, jobs, trades, help..." aria-label="Search the Hub"></div>
-<div class="acts"><a class="pill" href="hub-app/">Install App</a><button class="pill" onclick="openProfile()">Profile</button></div></header>
+<div class="acts"><a class="pill" data-install-prompt href="hub-app/">Install App</a><button class="pill" onclick="openProfile()">Profile</button></div></header>
 
 <div class="layout">
 <nav class="side" aria-label="Hub sections">
@@ -69,7 +70,7 @@ ul{margin-left:20px;line-height:1.65}footer{text-align:center;color:#a9c2ae;line
 <main>
 <section class="hero"><h1>Hot Springs Hub</h1>
 <p>Our own community feed for Hot Springs, Arkansas. Post a need, offer help, trade, sell, find work, share an event, or find food today. <span class="gold">18 plus, curated moderation.</span> Nothing personal is posted without asking the person first.</p>
-<p class="mut">Android: Install App in Chrome. iPhone: Install App in Safari, Share, Add to Home Screen.</p></section>
+<p class="mut" data-install-prompt>Android: Install App in Chrome. iPhone: Install App in Safari, Share, Add to Home Screen.</p></section>
 
 <div class="box"><div class="composer"><div class="ava" id="myAva">?</div>
 <button onclick="openComposer('Feed Post')">What's happening in Hot Springs?</button></div>
@@ -125,7 +126,7 @@ ul{margin-left:20px;line-height:1.65}footer{text-align:center;color:#a9c2ae;line
 
 <div class="toast" id="toast"></div>
 <footer>Hot Springs Hub, powered by HHH Foundation in formation. No nonprofit or tax deductible claim. No affiliation claimed.<br>
-<a href="hub-app/">Install the App</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLScSmjB18jktQg3YvaSCZBIHU08sRIxjiH846WuROoJLybfPFQ/viewform" target="_blank" rel="noopener">Intake Form</a> · <a href="legal.html">Legal and Disclosures</a><br>Irish + Nova 💰</footer>
+<a data-install-prompt href="hub-app/">Install the App</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLScSmjB18jktQg3YvaSCZBIHU08sRIxjiH846WuROoJLybfPFQ/viewform" target="_blank" rel="noopener">Intake Form</a> · <a href="legal.html">Legal and Disclosures</a><br>Irish + Nova 💰</footer>
 
 <script>
 const FORM="https://docs.google.com/forms/d/e/1FAIpQLScSmjB18jktQg3YvaSCZBIHU08sRIxjiH846WuROoJLybfPFQ/viewform";
@@ -193,4 +194,4 @@ function render(){
  $("feed").innerHTML=(view==="groups"||view==="resources"||view==="rules")?"":(posts.length?posts.map(postCard).join(""):`<div class="box">Nothing here yet. Be the first to post.</div>`);
 }
 paintProfile();render();
-</script></body></html>
+</script><script>(function(){function installed(){try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true||document.referrer.indexOf('android-app://')===0||localStorage.getItem('hsHubInstalled')==='1'}catch(e){return false}}function hide(){document.documentElement.classList.add('hs-installed');document.querySelectorAll('[data-install-prompt]').forEach(function(el){el.hidden=true;el.style.display='none'});try{localStorage.setItem('hsHubInstalled','1')}catch(e){}}if(installed())hide();addEventListener('appinstalled',hide);['standalone','fullscreen','minimal-ui'].forEach(function(m){try{var mq=matchMedia('(display-mode: '+m+')');var on=function(e){if(e.matches)hide()};if(mq.addEventListener)mq.addEventListener('change',on);else if(mq.addListener)mq.addListener(on)}catch(e){}});if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(function(apps){if(apps&&apps.length)hide()}).catch(function(){})}})();</script></body></html>
