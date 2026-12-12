@@ -1,4 +1,4 @@
-const C='hs-hub-v10';
+const C='hs-hub-v11';
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(C);await Promise.all(['./','./index.html','./manifest.webmanifest','./icons/icon.svg'].map(async u=>{try{const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r)}catch(_){}}));await self.skipWaiting()})())});
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)));await clients.claim();const cs=await clients.matchAll({type:'window'});await Promise.all(cs.map(c=>{try{return c.navigate(c.url)}catch(_){}}))})()));
