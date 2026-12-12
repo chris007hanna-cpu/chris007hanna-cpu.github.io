@@ -1,7 +1,7 @@
 {
   "name": "Hot Springs Hub",
   "short_name": "HS Hub",
-  "description": "Hot Springs Hub, powered by HHH Foundation in formation. Feeding, needs, trading, work, jobs, bulletin.",
+  "description": "Hot Springs Hub, by Irish + Nova Outreach. Feeding, needs, trading, work, jobs, bulletin.",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
