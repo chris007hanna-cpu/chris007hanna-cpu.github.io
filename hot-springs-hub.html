@@ -1,121 +1,196 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hot Springs Hub: Feeding, Needs, Trading, Jobs | Irish + Nova</title>
-<meta name="description" content="Hot Springs Hub by Irish + Nova: feeding places, needs board, trading, jobs, bulletin and community resources in Hot Springs, Arkansas. HHH in formation.">
+<title>Hot Springs Hub: Feed, Marketplace, Jobs, Help | Irish + Nova</title>
+<meta name="description" content="Hot Springs Hub by Irish + Nova, our own community feed: feeding places, needs, trading, marketplace, jobs, events and bulletin for Hot Springs, Arkansas.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hot Springs Hub: Feeding, Needs, Trading, Jobs | Irish + Nova">
-<meta property="og:description" content="Hot Springs Hub by Irish + Nova: feeding places, needs board, trading, jobs, bulletin and community resources in Hot Springs, Arkansas. HHH in formation.">
+<meta property="og:title" content="Hot Springs Hub: Feed, Marketplace, Jobs, Help | Irish + Nova">
+<meta property="og:description" content="Hot Springs Hub by Irish + Nova, our own community feed: feeding places, needs, trading, marketplace, jobs, events and bulletin for Hot Springs, Arkansas.">
 <meta property="og:url" content="https://chris007hanna-cpu.github.io/hot-springs-hub.html">
 <link rel="canonical" href="https://chris007hanna-cpu.github.io/hot-springs-hub.html">
 <link rel="manifest" href="hub-app/manifest.webmanifest">
 <meta name="theme-color" content="#063d26">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#07130c;color:#ece9e0;font-family:'Barlow',sans-serif;min-height:100vh;background-image:radial-gradient(ellipse at 50% -10%,rgba(34,197,94,.18),transparent 60%),radial-gradient(ellipse at 85% 110%,rgba(212,175,55,.10),transparent 55%)}
-.wrap{max-width:820px;margin:0 auto;padding:26px 18px 56px}
-header{text-align:center;padding:28px 16px 24px;border:1px solid #d4af37;border-radius:18px;background:linear-gradient(165deg,#0b3d26,#07130c);margin-bottom:18px}
-.sham{font-size:2.4rem}
-h1{font-family:'Oswald',sans-serif;font-size:2.5rem;letter-spacing:.04em;color:#fff;margin-top:6px}
-.tag{color:#cfe3d2;margin-top:8px;line-height:1.55}
-.tag b{color:#ffd95e}
-.btnrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
-.btn{display:inline-block;text-decoration:none;font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:14px 20px;border-radius:12px;border:1px solid #d4af37;color:#ffd95e;background:#0f1f14}
-.btn.gold{background:#d4af37;color:#111}
-.alert{border:1px solid #d4af37;background:#1d2718;border-radius:14px;padding:16px 18px;margin:14px 0;line-height:1.55}
-.alert b{color:#ffd95e}
-section{margin:26px 0}
-h2{font-family:'Oswald',sans-serif;font-size:1.55rem;letter-spacing:.04em;color:#ffd95e;border-bottom:1px solid #2c4a34;padding-bottom:8px;margin-bottom:12px}
-.card{background:linear-gradient(165deg,#122418,#0b1710);border:1px solid #2c4a34;border-radius:14px;padding:16px 18px;margin:10px 0;line-height:1.6}
-.card .t{font-family:'Oswald',sans-serif;font-size:1.12rem;color:#fff}
-.card a{color:#7ee2a0}
-.mut{color:#a9c2ae}
-.post{display:inline-block;margin-top:10px;text-decoration:none;font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:11px 18px;border-radius:10px;background:#d4af37;color:#111}
-ul{margin:6px 0 6px 20px;line-height:1.65}
-footer{text-align:center;color:#a9c2ae;margin-top:36px;line-height:1.6}
-footer a{color:#7ee2a0}
-</style></head>
-<body><div class="wrap">
-<header>
-<div class="sham">☘️</div>
-<h1>Hot Springs Hub</h1>
-<p class="tag">Powered by <b>HHH Foundation in formation</b>.<br>Community first. Feeding places, needs, trading, work, jobs, bulletin, and local help in Hot Springs, Arkansas.</p>
-<div class="btnrow">
-<a class="btn gold" href="hub-app/">Install the App</a>
-<a class="btn" href="https://m.me/Irish00007">Message to Post</a>
-<a class="btn" href="#feeding">Find Food Today</a>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#0a1410;color:#ece9e0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:#7ee2a0}button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:50;background:#063d26;border-bottom:2px solid #d4af37;display:flex;gap:10px;align-items:center;padding:10px 14px}
+.logo{font-size:1.35rem;font-weight:800;color:#fff;white-space:nowrap}.logo span{color:#ffd95e}
+.search{flex:1;max-width:460px}.search input{width:100%;padding:11px 14px;border-radius:99px;border:1px solid #2c4a34;background:#0b1f14;color:#fff}
+.top .acts{margin-left:auto;display:flex;gap:8px}.pill{background:#0f2c1c;color:#ffd95e;border:1px solid #d4af37;border-radius:99px;padding:9px 14px;font-weight:700;text-decoration:none}
+.layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:250px 1fr 300px;gap:18px;padding:18px 14px 90px}
+.side,.rail{position:sticky;top:76px;align-self:start}
+.side button,.side a{display:flex;width:100%;gap:10px;align-items:center;background:none;border:0;color:#ece9e0;text-align:left;padding:11px 12px;border-radius:12px;font-weight:600;text-decoration:none}
+.side button:hover,.side button.on{background:#14301f;color:#ffd95e}
+.box{background:#101f16;border:1px solid #2c4a34;border-radius:16px;padding:16px;margin-bottom:14px;line-height:1.55}
+.box h3{color:#ffd95e;margin-bottom:8px}.mut{color:#a9c2ae;font-size:.93rem}
+.hero{background:linear-gradient(160deg,#0b3d26,#07130c);border:1px solid #d4af37;border-radius:18px;padding:22px;margin-bottom:14px}
+h1{font-size:2.1rem;color:#fff}.hero p{line-height:1.6;margin-top:8px}.gold{color:#ffd95e;font-weight:700}
+.composer{display:flex;gap:10px;align-items:center}.ava{width:44px;height:44px;border-radius:50%;background:#d4af37;color:#111;display:grid;place-items:center;font-weight:800;flex:none}
+.composer button{flex:1;text-align:left;background:#1a2e20;color:#cfe3d2;border:1px solid #2c4a34;border-radius:99px;padding:13px 16px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.quick button{background:#14301f;color:#ece9e0;border:1px solid #2c4a34;border-radius:12px;padding:10px 6px;font-weight:700}
+.chips{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.chip{white-space:nowrap;background:#14301f;border:1px solid #2c4a34;color:#ece9e0;border-radius:99px;padding:8px 14px;font-weight:700}.chip.on{background:#d4af37;color:#111}
+.post{background:#101f16;border:1px solid #2c4a34;border-radius:16px;padding:16px;margin-bottom:14px}
+.phead{display:flex;gap:10px;align-items:center}.phead b{color:#fff}.badge{background:#d4af37;color:#111;font-size:.72rem;font-weight:800;border-radius:99px;padding:2px 8px;text-transform:uppercase}
+.ptitle{font-size:1.18rem;font-weight:800;color:#fff;margin:12px 0 6px}.pbody{line-height:1.6;white-space:pre-wrap}.meta{color:#a9c2ae;margin-top:8px;line-height:1.5}
+.pacts{display:flex;gap:8px;border-top:1px solid #2c4a34;margin-top:14px;padding-top:10px}.pacts button{flex:1;background:none;border:0;color:#cfe3d2;font-weight:700;padding:9px;border-radius:10px}.pacts button:hover,.pacts button.liked{background:#14301f;color:#ffd95e}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.tile{background:#101f16;border:1px solid #2c4a34;border-radius:16px;padding:16px;line-height:1.55}.tile .price{color:#ffd95e;font-weight:800;font-size:1.15rem}
+h2{color:#ffd95e;margin:22px 0 12px;font-size:1.5rem}
+dialog{border:1px solid #d4af37;border-radius:18px;background:#0e1d13;color:#ece9e0;max-width:640px;width:calc(100% - 24px);padding:0;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.7)}.dlg{padding:20px;max-height:88vh;overflow:auto}.dlg h2{margin:0 0 6px}
+label{display:block;font-weight:700;margin:14px 0 6px}input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #2c4a34;background:#07130c;color:#fff;font:inherit}
+textarea{min-height:110px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.submit{width:100%;background:#d4af37;color:#111;border:0;border-radius:12px;padding:15px;font-weight:800;margin-top:18px}
+.ghost{width:100%;background:none;color:#cfe3d2;border:1px solid #2c4a34;border-radius:12px;padding:12px;margin-top:10px;font-weight:700}
+iframe{width:100%;height:520px;border:0;border-radius:12px;background:#fff;margin-top:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600}.check input{width:auto;margin-top:4px}
+.bottom{display:none}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#d4af37;color:#111;font-weight:800;padding:13px 18px;border-radius:99px;z-index:99;display:none;max-width:92%;text-align:center}
+ul{margin-left:20px;line-height:1.65}footer{text-align:center;color:#a9c2ae;line-height:1.7;padding:20px}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.side,.rail{display:none}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#063d26;border-top:2px solid #d4af37;z-index:50}.bottom button{flex:1;background:none;border:0;color:#ece9e0;padding:12px 2px;font-weight:700;font-size:.82rem}.bottom button.on{color:#ffd95e}.quick{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}.logo{font-size:1.05rem}}
+</style></head><body>
+<header class="top"><div class="logo">☘️ Hot Springs <span>Hub</span></div>
+<div class="search"><input id="q" type="search" placeholder="Search posts, jobs, trades, help..." aria-label="Search the Hub"></div>
+<div class="acts"><a class="pill" href="hub-app/">Install App</a><button class="pill" onclick="openProfile()">Profile</button></div></header>
+
+<div class="layout">
+<nav class="side" aria-label="Hub sections">
+<button data-view="feed" class="on">🏠 Feed</button>
+<button data-view="market">🛒 Marketplace / Trading</button>
+<button data-view="jobs">💼 Jobs &amp; Work</button>
+<button data-view="events">📅 Events &amp; Bulletin</button>
+<button data-view="needs">🤝 Needs &amp; Help</button>
+<button data-view="feeding">🍲 Feeding Places</button>
+<button data-view="groups">👥 Groups</button>
+<button data-view="resources">📍 Resources</button>
+<button data-view="rules">🛡️ Rules &amp; Safety</button>
+<div class="box" style="margin-top:14px"><h3>Our own thing</h3><p class="mut">Hot Springs Hub by Irish + Nova, powered by HHH Foundation in formation. No affiliation with any listed place or group. Listings are information only, call before you go.</p></div>
+</nav>
+
+<main>
+<section class="hero"><h1>Hot Springs Hub</h1>
+<p>Our own community feed for Hot Springs, Arkansas. Post a need, offer help, trade, sell, find work, share an event, or find food today. <span class="gold">18 plus, curated moderation.</span> Nothing personal is posted without asking the person first.</p>
+<p class="mut">Android: Install App in Chrome. iPhone: Install App in Safari, Share, Add to Home Screen.</p></section>
+
+<div class="box"><div class="composer"><div class="ava" id="myAva">?</div>
+<button onclick="openComposer('Feed Post')">What's happening in Hot Springs?</button></div>
+<div class="quick">
+<button onclick="openComposer('Needs Board')">🤝 Post a Need</button>
+<button onclick="openComposer('Trading / Marketplace')">🛒 Sell / Trade</button>
+<button onclick="openComposer('Jobs Available')">💼 Post a Job</button>
+<button onclick="openComposer('Sell For Me')">🏷️ Sell For Me</button>
+</div></div>
+
+<div class="chips" id="chips"></div>
+<div id="viewTitle"></div>
+<div id="feed"></div>
+<div id="extra"></div>
+</main>
+
+<aside class="rail">
+<div class="box"><h3>🍲 Food today</h3><p>Jackson House lunch Mon to Sat 12 to 1. Community Resource Center lunch Mon to Fri 12 to 1. Call before you go.</p><p><a href="#" onclick="setView('feeding');return false">All feeding places</a></p></div>
+<div class="box"><h3>📅 Events</h3><p class="mut">One off feedings, shelter openings, and community events post here after moderation.</p><button class="ghost" onclick="openComposer('Event')">Post an Event</button></div>
+<div class="box"><h3>🏷️ Sell For Me</h3><p class="mut">We list it and bring buyers. No custody of your item until a written consignment agreement is signed.</p><button class="ghost" onclick="openComposer('Sell For Me')">Start Sell For Me</button></div>
+<div class="box"><h3>📣 Advertise</h3><p class="mut">Business spotlight and paid spots, always labeled Sponsored.</p><button class="ghost" onclick="openComposer('Business Spotlight / Advertise')">Advertise With Us</button></div>
+</aside>
 </div>
-<p class="tag" style="font-size:.92rem">Android: open Install the App in Chrome, tap Install. iPhone: open it in Safari, Share, Add to Home Screen.</p>
-</header>
-<div class="alert"><b>Last Minute Alerts:</b> One off feedings, weather shelter openings, and urgent needs post here first. Send yours in and we will curate it fast. Call before you go, hours change with weather and supply.</div>
-<section id="bulletin"><h2>Bulletin Board</h2>
-<div class="card"><div class="t">Announcements</div><p>Community announcements, events, and one off help offers. Curated, 18 plus, no spam.</p><a class="post" href="https://m.me/Irish00007">Post an Announcement</a></div>
-</section>
-<section id="feeding"><h2>Feeding Places</h2>
-<p class="mut" style="margin-bottom:10px">Checked December 11, 2026. Call before you go. Photo ID is required at food pantries.</p>
-<div class="card"><div class="t">Jackson House</div><p>705 Malvern Ave. <a href="tel:+15016234048">501-623-4048</a>. Free hot lunch Monday to Saturday, 12:00 PM to 1:00 PM, anyone in need. Emergency food pantry, mostly Garland County residents, photo ID.</p></div>
-<div class="card"><div class="t">Community Resource Center</div><p>109 Hobson Ave. <a href="tel:+15017628109">501-762-8109</a>. Free lunch Monday to Friday, 12:00 PM to 1:00 PM.</p></div>
-<div class="card"><div class="t">Community Services Office</div><p>2228 Albert Pike Road. <a href="tel:+15016245724">501-624-5724</a>. USDA food Tuesday and Thursday, 12:00 PM to 4:00 PM, Garland County residents. LIHEAP energy bill help also listed.</p></div>
-<div class="card"><div class="t">Samaritan Ministries</div><p>131 Sanford St. <a href="tel:+15013212888">501-321-2888</a>. Homeless men, check in 4:00 PM to 5:45 PM daily, bed, meals, shower, clothing, breakfast. Sober and clean.</p></div>
-<div class="card"><div class="t">Salvation Army</div><p><a href="tel:+15016231628">501-623-1628</a>. Meal times unverified across sources, call first.</p></div>
-<div class="card"><div class="t">Project Hope Food Bank</div><p>915B Gaines Ave. <a href="tel:+15016233663">501-623-3663</a>. Hours unverified, call first.</p></div>
-<div class="card"><div class="t">Church Pantries</div>
-<ul>
-<li>Crossgate Church, 3100 East Grand Ave, 501-262-9779. 2nd and 4th Thursday, 11:00 AM to 1:30 PM.</li>
-<li>Faith Pointe Ministries, 700 Richard St, 501-627-3188. Pantry 3rd Thursday, meals Tuesday 5 PM and Wednesday 6 PM.</li>
-<li>First Christian Church, 1806 Central Ave, 501-623-3389. 2nd and 4th Tuesday, 10 AM to 12 PM.</li>
-<li>First United Methodist, 1100 Central Ave, 501-623-6668. Tuesdays 3 PM to 5 PM.</li>
-<li>Grand Avenue UMC, 116 Albert Pike Rd, 501-624-4567. DHS voucher required.</li>
-<li>Harvey's Chapel, 2515 Mountain Pine Rd, 501-767-5541. Wednesdays 9 AM to 11:15 AM.</li>
-<li>Lakeside Baptist, 3601 Malvern Rd, 501-262-2063. Thursdays 10 AM to 12 PM.</li>
-<li>St. Luke Episcopal, 228 Spring St, 501-623-1653. Snack packs Monday to Thursday until 11:30 AM.</li>
-<li>St. Mary's Catholic, 100 Central Ave, 501-623-3233. Mondays 10 AM to 11:30 AM.</li>
-</ul></div>
-</section>
-<section id="needs"><h2>Needs Board</h2>
-<div class="card"><div class="t">Post a Need, or I Can Help</div><p>Tent, ride, food, work gear, a hand moving, whatever it is. Post the need plain, and neighbors answer. Nothing personal is posted without asking first.</p><a class="post" href="https://m.me/Irish00007">Post a Need</a> <a class="post" href="https://m.me/Irish00007">I Can Help</a></div>
-</section>
-<section id="donations"><h2>Donations</h2>
-<div class="card"><div class="t">Give Where It Lands</div><p>Community help through Irish + Nova while HHH Foundation is in formation. No nonprofit or tax deductible claim is made. Message us to give supplies, food, or funds and we will show where it went.</p><p class="mut">Camo Santa returns next year.</p><a class="post" href="https://m.me/Irish00007">Donate or Give Supplies</a></div>
-</section>
-<section id="trading"><h2>Trading Hub</h2>
-<div class="card"><div class="t">Trade, Barter, or Cash</div><p>Not just cash. Trade goods and skills neighbor to neighbor. Meet in public, check the item, no weapons, drugs, alcohol, animals, adult items, counterfeit, stolen goods, medical items, or gift cards.</p><a class="post" href="https://m.me/Irish00007">Post a Trade</a></div>
-</section>
-<section id="work"><h2>Wanted and Work</h2>
-<div class="card"><div class="t">Wanted Work and Services Offered</div><p>Post work you want done, or work you can do. Bookkeeping starter from $25 is live on our services page.</p><a class="post" href="https://m.me/Irish00007">Post Wanted Work</a></div>
-</section>
-<section id="jobs"><h2>Jobs Available</h2>
-<div class="card"><div class="t">Local Jobs</div><p>Employers post with pay range shown. Arkansas floor is $11 per hour. No application fees, no scams, classification stated plain.</p><a class="post" href="https://m.me/Irish00007">Post a Job</a></div>
-</section>
-<section id="sell"><h2>Sell For Me</h2>
-<div class="card"><div class="t">We Sell For You</div><p>Send photos and details, we list it and bring buyers. No custody of your item until a written consignment agreement is signed.</p><a class="post" href="https://m.me/Irish00007">Sell For Me</a></div>
-</section>
-<section id="business"><h2>Business Spotlight and Advertise With Us</h2>
-<div class="card"><div class="t">Local Business Spotlight</div><p>Sponsored spots are labeled Sponsored. Spotlight and advertising packages for Hot Springs businesses, events, and services.</p><a class="post" href="https://m.me/Irish00007">Advertise With Us</a></div>
-</section>
-<section id="resources"><h2>Community Resources</h2>
-<div class="card"><div class="t">SAILS</div><p>Spa Area Independent Living Services, 225 Hazel St. <a href="tel:+15016247710">501-624-7710</a>. Hours unverified on the official site, call first.</p></div>
-<div class="card"><div class="t">More Help</div>
-<ul>
-<li>Arkansas DHS Garland County, 115 Stover St, 501-321-2583. SNAP, Medicaid, ARKids First.</li>
-<li>Garland County Health Unit WIC, 1425 Malvern Ave, 501-624-3394. Call for appointment.</li>
-<li>Area Agency on Aging Meals on Wheels, 905 W. Grand Ave, 800-467-2170.</li>
-<li>Arkansas 211: dial 211 for food, shelter, utility, and crisis referrals.</li>
-</ul></div>
-</section>
-<section id="safety"><h2>Safety Rules</h2>
-<div class="card"><ul>
-<li>18 plus. Curated moderation, report and takedown, three strikes.</li>
-<li>Meet in public for trades. Never send money ahead to a stranger.</li>
-<li>Nothing personal is posted without asking the person first.</li>
-<li>Call before you go. Hours change with weather, holidays, and supply.</li>
-</ul></div>
-</section>
-<footer>
-<p>Hot Springs Hub, powered by HHH Foundation in formation.<br>
-<a href="hub-app/">Install the App</a> · <a href="https://m.me/Irish00007">Message Us</a> · <a href="legal.html">Legal and Disclosures</a></p>
-<p>Irish + Nova 💰</p>
-</footer>
-</div></body></html>
+
+<nav class="bottom">
+<button data-view="feed" class="on">Feed</button><button data-view="market">Market</button><button data-view="jobs">Jobs</button><button data-view="needs">Needs</button><button data-view="feeding">Food</button>
+</nav>
+
+<dialog id="composer"><form class="dlg" id="cform" method="dialog">
+<h2 id="ctitle">Create post</h2><p class="mut">Step 1, write it here and preview it in your feed. Step 2, send it to moderators on the intake form. Posts go public after moderation.</p>
+<label>Section</label><select id="fSection" required></select>
+<div class="row"><div><label>Your name or business</label><input id="fName" required maxlength="80"></div>
+<div><label>Best contact, kept private</label><input id="fContact" required maxlength="120" placeholder="Phone or email"></div></div>
+<label>Post title</label><input id="fTitle" required maxlength="120">
+<label>Details</label><textarea id="fBody" required maxlength="2000"></textarea>
+<div class="row"><div><label>Price, trade want, or pay range</label><input id="fPrice" maxlength="120" placeholder="Jobs must show pay"></div>
+<div><label>Location, date and time</label><input id="fWhere" maxlength="160"></div></div>
+<label>Photo links, one per line</label><textarea id="fPhotos" style="min-height:64px" maxlength="1000"></textarea>
+<label class="check"><input type="checkbox" id="fAge" required><span>I am 18 or older and this post follows Hub rules. Nothing personal about another person without their ok.</span></label>
+<button class="submit" type="submit">Preview in My Feed + Send to Moderators</button>
+<button class="ghost" type="button" onclick="document.getElementById('composer').close()">Cancel</button>
+<div id="sendStep"></div>
+</form></dialog>
+
+<dialog id="profileDlg"><form class="dlg" id="pform" method="dialog">
+<h2>Your Hub profile</h2><p class="mut">Saved on this device for now. Public profiles launch after moderation tools are live. Nothing personal is posted without asking you first.</p>
+<label>Display name</label><input id="pName" maxlength="60" required>
+<label>Neighborhood or area</label><input id="pArea" maxlength="80" placeholder="Downtown, Lakeside, etc.">
+<label>About, optional</label><textarea id="pAbout" maxlength="500"></textarea>
+<button class="submit" type="submit">Save Profile</button>
+<button class="ghost" type="button" onclick="document.getElementById('profileDlg').close()">Close</button>
+</form></dialog>
+
+<div class="toast" id="toast"></div>
+<footer>Hot Springs Hub, powered by HHH Foundation in formation. No nonprofit or tax deductible claim. No affiliation claimed.<br>
+<a href="hub-app/">Install the App</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLScSmjB18jktQg3YvaSCZBIHU08sRIxjiH846WuROoJLybfPFQ/viewform" target="_blank" rel="noopener">Intake Form</a> · <a href="legal.html">Legal and Disclosures</a><br>Irish + Nova 💰</footer>
+
+<script>
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLScSmjB18jktQg3YvaSCZBIHU08sRIxjiH846WuROoJLybfPFQ/viewform";
+const SECTIONS=["Feed Post","Bulletin Board","Event","Needs Board","I Can Help","Trading / Marketplace","Wanted Work","Jobs Available","Sell For Me","Business Spotlight / Advertise","Donations / Give Supplies","Feeding / Resource Update","Report a Post"];
+const SEED=[
+{sec:"Bulletin Board",name:"Hot Springs Hub",title:"Welcome to our own Hub",body:"Feeding places, needs, trading, marketplace, jobs, events, and bulletin in one feed. Post with the buttons above. Every post is moderated before it goes public.",where:"Hot Springs, Arkansas",price:"",when:"Hub post"},
+{sec:"Feeding / Resource Update",name:"Hot Springs Hub",title:"Jackson House free hot lunch",body:"705 Malvern Ave. 501-623-4048. Free hot lunch Monday to Saturday, 12:00 PM to 1:00 PM, anyone in need. Emergency food pantry, mostly Garland County residents, photo ID. Call before you go.",where:"705 Malvern Ave",price:"Free",when:"Checked Dec 11, 2026"},
+{sec:"Feeding / Resource Update",name:"Hot Springs Hub",title:"Community Resource Center lunch",body:"109 Hobson Ave. 501-762-8109. Free lunch Monday to Friday, 12:00 PM to 1:00 PM. Plain listing, no affiliation. Call before you go.",where:"109 Hobson Ave",price:"Free",when:"Checked Dec 11, 2026"},
+{sec:"Trading / Marketplace",name:"Hot Springs Hub",title:"Trade, barter, or cash",body:"Not just cash. Trade goods and skills neighbor to neighbor. Meet in public, check the item first. No weapons, drugs, alcohol, animals, adult items, counterfeit, stolen goods, medical items, or gift cards.",where:"Hot Springs",price:"Trade or cash",when:"Hub post"},
+{sec:"Jobs Available",name:"Hot Springs Hub",title:"Employers, post local jobs here",body:"Pay range must be shown. Arkansas floor is $11 per hour. No application fees, no scams, classification stated plain.",where:"Hot Springs",price:"Pay range required",when:"Hub post"},
+{sec:"Sell For Me",name:"Irish + Nova",title:"We Sell For You",body:"Send the item details and photo links with the Sell For Me form. We list it and bring buyers. No custody of your item until a written consignment agreement is signed.",where:"Hot Springs",price:"Commission agreed in writing first",when:"Hub post"},
+{sec:"Needs Board",name:"Hot Springs Hub",title:"Post a need, or offer help",body:"Tent, ride, food, work gear, a hand moving, whatever it is. Post the need plain. Nothing personal is posted without asking first.",where:"Hot Springs",price:"",when:"Hub post"}
+];
+const FEEDING=[["Jackson House","705 Malvern Ave · 501-623-4048","Free hot lunch Mon to Sat 12 to 1 PM. Emergency pantry, photo ID."],["Community Resource Center","109 Hobson Ave · 501-762-8109","Free lunch Mon to Fri 12 to 1 PM."],["Community Services Office","2228 Albert Pike Road · 501-624-5724","USDA food Tue and Thu 12 to 4 PM, Garland County residents. LIHEAP listed."],["Samaritan Ministries","131 Sanford St · 501-321-2888","Homeless men, check in 4 to 5:45 PM daily, bed, meals, shower. Sober and clean."],["Salvation Army","501-623-1628","Meal times unverified, call first."],["Project Hope Food Bank","915B Gaines Ave · 501-623-3663","Hours unverified, call first."],["Church pantries","Call first, photo ID","Crossgate, Faith Pointe, First Christian, First United Methodist, Grand Avenue UMC, Harvey's Chapel, Lakeside Baptist, St. Luke, St. Mary's."]];
+const RESOURCES=[["SAILS","225 Hazel St · 501-624-7710","Spa Area Independent Living Services. Hours unverified, call first."],["Arkansas DHS Garland County","115 Stover St · 501-321-2583","SNAP, Medicaid, ARKids First."],["Garland County Health Unit WIC","1425 Malvern Ave · 501-624-3394","Call for appointment."],["Area Agency on Aging","905 W. Grand Ave · 800-467-2170","Meals on Wheels."],["Arkansas 211","Dial 211","Food, shelter, utility, and crisis referrals."]];
+const GROUPS=[["Needs & Help","Post a need or offer a hand."],["Trading & Marketplace","Barter, buy, sell, meet in public."],["Jobs & Work","Jobs with pay shown, wanted work, services."],["Events & Bulletin","Announcements and one off help."],["Feeding & Resources","Where to eat and get help today."],["Business Spotlight","Local businesses, Sponsored labeled."]];
+let view="feed",chip="All";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mine=()=>JSON.parse(localStorage.getItem("hsHubPosts")||"[]");
+const likes=()=>JSON.parse(localStorage.getItem("hsHubLikes")||"{}");
+function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",4200)}
+function profile(){return JSON.parse(localStorage.getItem("hsHubProfile")||"{}")}
+function paintProfile(){const p=profile();$("myAva").textContent=(p.name||"?").trim().charAt(0).toUpperCase()||"?"}
+function openProfile(){const p=profile();$("pName").value=p.name||"";$("pArea").value=p.area||"";$("pAbout").value=p.about||"";$("profileDlg").showModal()}
+$("pform").addEventListener("submit",e=>{e.preventDefault();localStorage.setItem("hsHubProfile",JSON.stringify({name:$("pName").value.trim(),area:$("pArea").value.trim(),about:$("pAbout").value.trim()}));paintProfile();$("profileDlg").close();toast("Profile saved on this device")});
+function openComposer(sec){$("fSection").innerHTML=SECTIONS.map(s=>`<option ${s===sec?"selected":""}>${s}</option>`).join("");$("ctitle").textContent=sec==="Sell For Me"?"Sell For Me form":"Create post: "+sec;$("fName").value=profile().name||"";$("sendStep").innerHTML="";$("composer").showModal()}
+$("cform").addEventListener("submit",e=>{e.preventDefault();
+ const post={id:Date.now(),sec:$("fSection").value,name:$("fName").value.trim(),title:$("fTitle").value.trim(),body:$("fBody").value.trim(),price:$("fPrice").value.trim(),where:$("fWhere").value.trim(),photos:$("fPhotos").value.trim(),when:"Pending moderation, preview on this device",mine:true};
+ const all=mine();all.unshift(post);localStorage.setItem("hsHubPosts",JSON.stringify(all));
+ localStorage.setItem("hsHubProfile",JSON.stringify({...profile(),name:post.name}));paintProfile();render();
+ $("sendStep").innerHTML=`<div class="box" style="margin-top:16px"><h3>Step 2, send to moderators</h3><p class="mut">Your preview is in your feed below. Finish on the intake form so moderators get it. Pick section: <b>${esc(post.sec)}</b>. Title: <b>${esc(post.title)}</b></p><button class="ghost" type="button" onclick="copyPost(${post.id})">Copy My Post Text</button><iframe title="Hot Springs Hub intake form" src="${FORM}?embedded=true"></iframe><p><a href="${FORM}" target="_blank" rel="noopener">Open intake form full screen</a></p></div>`;
+ toast("Preview saved. Finish step 2 to send to moderators.")});
+function copyPost(id){const p=mine().find(x=>x.id===id);if(!p)return;navigator.clipboard&&navigator.clipboard.writeText([p.sec,p.name,p.title,p.body,p.price,p.where,p.photos].join("\n"));toast("Post text copied")}
+function like(id){const l=likes();l[id]=!l[id];localStorage.setItem("hsHubLikes",JSON.stringify(l));render()}
+function sharePost(title){const data={title:"Hot Springs Hub",text:title,url:location.href};if(navigator.share)navigator.share(data).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(location.href);toast("Hub link copied")}}
+function comment(id){const t=prompt("Comment, saved on this device until public comments launch:");if(!t)return;const c=JSON.parse(localStorage.getItem("hsHubComments")||"{}");(c[id]=c[id]||[]).push(t);localStorage.setItem("hsHubComments",JSON.stringify(c));render()}
+function postCard(p,i){const id=p.id||("seed"+i);const c=(JSON.parse(localStorage.getItem("hsHubComments")||"{}")[id]||[]);
+ return `<article class="post"><div class="phead"><div class="ava">${esc((p.name||"?").charAt(0).toUpperCase())}</div><div><b>${esc(p.name)}</b> <span class="badge">${esc(p.sec)}</span><div class="mut">${esc(p.when)}${p.where?" · "+esc(p.where):""}</div></div></div>
+ <div class="ptitle">${esc(p.title)}</div><div class="pbody">${esc(p.body)}</div>
+ ${p.price?`<div class="meta">💰 ${esc(p.price)}</div>`:""}${p.photos?`<div class="meta">Photos: ${esc(p.photos)}</div>`:""}
+ ${c.map(x=>`<div class="meta">💬 ${esc(x)}</div>`).join("")}
+ <div class="pacts"><button class="${likes()[id]?"liked":""}" onclick="like('${id}')">👍 Like</button><button onclick="comment('${id}')">💬 Comment</button><button onclick="sharePost('${esc(p.title).replace(/'/g,"")}')">↗ Share</button><button onclick="openComposer('Report a Post')">⚑ Report</button></div></article>`}
+const VIEWMAP={feed:null,market:["Trading / Marketplace","Sell For Me"],jobs:["Jobs Available","Wanted Work"],events:["Event","Bulletin Board"],needs:["Needs Board","I Can Help","Donations / Give Supplies"],feeding:["Feeding / Resource Update"],groups:[],resources:[],rules:[]};
+function setView(v){view=v;document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view===v));render();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+$("q").addEventListener("input",render);
+function render(){
+ const q=$("q").value.trim().toLowerCase();
+ $("chips").innerHTML=["All",...SECTIONS].map(s=>`<button class="chip ${chip===s?"on":""}" onclick="chip='${s}';render()">${s}</button>`).join("");
+ let posts=[...mine(),...SEED];
+ const secs=VIEWMAP[view];if(secs)posts=posts.filter(p=>secs.includes(p.sec));
+ if(chip!=="All")posts=posts.filter(p=>p.sec===chip);
+ if(q)posts=posts.filter(p=>JSON.stringify(p).toLowerCase().includes(q));
+ const titles={feed:"Feed",market:"Marketplace / Trading",jobs:"Jobs & Work",events:"Events & Bulletin",needs:"Needs & Help",feeding:"Feeding Places",groups:"Groups",resources:"Community Resources",rules:"Rules & Safety"};
+ $("viewTitle").innerHTML=`<h2>${titles[view]}</h2>`;
+ let extra="";
+ if(view==="market")extra=`<div class="box"><h3>Post in Marketplace</h3><button class="ghost" onclick="openComposer('Trading / Marketplace')">Sell or Trade an Item</button><button class="ghost" onclick="openComposer('Sell For Me')">Sell For Me Form</button></div>`;
+ if(view==="jobs")extra=`<div class="box"><button class="ghost" onclick="openComposer('Jobs Available')">Post a Job, pay range required</button><button class="ghost" onclick="openComposer('Wanted Work')">Post Wanted Work</button></div>`;
+ if(view==="feeding")extra=`<p class="mut">Checked December 11, 2026. Call before you go. Photo ID at pantries. Plain listings, no affiliation.</p><div class="grid">${FEEDING.map(f=>`<div class="tile"><b>${f[0]}</b><div class="mut">${f[1]}</div><p>${f[2]}</p></div>`).join("")}</div><div class="box" style="margin-top:14px"><button class="ghost" onclick="openComposer('Feeding / Resource Update')">Send a Feeding Update</button></div>`;
+ if(view==="groups")extra=`<div class="grid">${GROUPS.map(g=>`<div class="tile"><b>${g[0]}</b><p class="mut">${g[1]}</p><button class="ghost" onclick="openComposer('Feed Post')">Post to Group</button></div>`).join("")}</div>`;
+ if(view==="resources")extra=`<div class="grid">${RESOURCES.map(f=>`<div class="tile"><b>${f[0]}</b><div class="mut">${f[1]}</div><p>${f[2]}</p></div>`).join("")}</div>`;
+ if(view==="rules")extra=`<div class="box"><h3>Moderation rules</h3><ul><li>18 plus. Curated moderation, report and takedown, three strikes.</li><li>Nothing personal about another person without asking them first.</li><li>No weapons, drugs, alcohol, animals, adult items, counterfeit, stolen goods, medical items, or gift cards.</li><li>Jobs show pay range. No application fees. Arkansas floor $11 per hour.</li><li>Meet in public. Never send money ahead to a stranger. Barter is taxable income, keep your own records.</li><li>Sponsored posts are labeled Sponsored.</li><li>HHH Foundation in formation. No nonprofit or tax deductible claim. No affiliation with listed resources.</li></ul><button class="ghost" onclick="openComposer('Report a Post')">Report a Post</button></div>`;
+ $("extra").innerHTML=extra;
+ $("feed").innerHTML=(view==="groups"||view==="resources"||view==="rules")?"":(posts.length?posts.map(postCard).join(""):`<div class="box">Nothing here yet. Be the first to post.</div>`);
+}
+paintProfile();render();
+</script></body></html>
