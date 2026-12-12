@@ -4630,3 +4630,36 @@ if 'bookkeeping.html' not in _svbk:
     assert _svbk.count(_anchor_bk) == 1
     open('services.html','w').write(_svbk.replace(_anchor_bk, _bk_sec + _anchor_bk, 1))
     print('services.html + bookkeeping section', os.path.getsize('services.html'))
+
+# ---- AI adoption service page (2026-12-11) ----
+ai_body = card(FBP, "AI THAT WORKS IN YOUR BUSINESS, NOT AROUND IT.", "Most owners do not need another app. They need the right tools set up right, trained on their real work, with plain instructions the crew will actually use. Irish + Nova audits your workflow, sets up your AI stack, and trains you monthly. Delivered online, priced flat, no hype.", True)
+ai_body += '<div class="sec">What we handle</div>'
+ai_body += card(FBP, "WORKFLOW AUDIT", "We map where your week actually goes: quotes, customer replies, scheduling, invoices, content, follow up. You get a written plan naming the exact tools, what each one does, what it costs, and what to skip.")
+ai_body += card(FBP, "SETUP AND PROMPTS", "Accounts created in your name, tools configured, prompt packs written for your trade and your voice, templates for replies, quotes, posts, and reviews. You own every account and every file.")
+ai_body += card(FBP, "TRAINING AND SUPPORT", "Live walkthroughs for you and your crew, recorded for rewatching, plus a monthly check in to fix what is not sticking and add the next workflow when you are ready.")
+ai_body += '<div class="sec">Pricing, flat and in writing</div>'
+ai_body += card(FBP, "AUDIT $99. SETUP $249. TRAINING $149 PER MONTH.", "Start with the $99 audit. See the plan, see the math, then decide. Setup is $249 flat. Training and support is $149 per month, cancel any month. Tool subscriptions are paid by you direct to the tool, at cost, named in the audit before you spend a dollar. No hourly surprises. Price agreed in writing before work starts.")
+ai_body += '<details class="wyg"><summary>Audit, $99, what you get</summary><div class="wygb"><p>A 45 minute call about your business and your week, a review of the tools you already pay for, and a written AI plan: the workflows worth automating first, the exact tools recommended, monthly tool costs, setup steps in order, and what we advise you not to buy. Timeline is three business days from the call. Fit is any owner who wants a clear plan before spending. Excluded are tool subscription fees, custom software development, and any guarantee of revenue or savings. Results depend on your business and your follow through.</p></div></details>'
+ai_body += '<details class="wyg"><summary>Setup, $249, what you get</summary><div class="wygb"><p>Everything in your audit plan built for you: accounts set up in your name, up to five tools configured, prompt packs and templates written for your trade, your business details loaded where the tools allow, and a one hour live handover walking through every workflow. Timeline is seven business days from audit approval and account access. Fit is an owner ready to use AI daily. Excluded are tool subscription fees, paid advertising spend, custom coding, and data migration beyond the five tools in the plan.</p></div></details>'
+ai_body += '<details class="wyg"><summary>Training, $149 per month, what you get</summary><div class="wygb"><p>Two live training sessions a month for you or your crew, recordings of every session, prompt fixes and new templates as your work changes, and message support on business days. Timeline starts the week after setup, or the week you join if your tools are already in place. Fit is a crew that needs habits, not just logins. Cancel any month with a message. Excluded are tool subscription fees, done for you daily operations, and legal, tax, or financial advice.</p></div></details>'
+ai_body += '<div class="sec">Start here</div>'
+ai_body += card(FBP, "MESSAGE US TO START", "Tell us your trade and the job that eats your week. We reply with the audit times and the exact next step.")
+ai_body += card("bookkeeping.html", "BOOKKEEPING FROM $25", "Monthly bookkeeping, reconciliations, cleanup, reports, 1099 prep support, and sales tax filing help. Starter $25, Standard $99 per month, Full $249 per month.")
+ai_body += card("legal.html", "SERVICE TERMS AND DISCLAIMERS", "Irish + Nova provides AI setup and training support. We hold no vendor certification and claim none. We make no income, savings, or results guarantee. Tool terms, pricing, and outputs are controlled by each tool provider, and final business decisions stay with the client. Review AI output before sending it to customers or filing anything.")
+ai_body += card("services.html", "ALL OUR SERVICES", "Every way to hire Irish + Nova in one place.")
+_ai_desc = "Irish + Nova AI adoption for small business owners. Workflow audit $99, setup $249, training $149 monthly. Tools in your name, plain instructions daily."
+_ai_html = page("AI Adoption for Small Business | Irish + Nova", _ai_desc, "services.html", "AI adoption that fits your work", "Audit, setup, training. <b>Audit $99, delivered online.</b>", ai_body)
+assert 150 <= len(_ai_desc) <= 160, len(_ai_desc)
+assert 'og:title' in _ai_html and 'og:description' in _ai_html
+assert '\u2014' not in _ai_html and '\u2013' not in _ai_html
+assert '$99' in _ai_html and '$249' in _ai_html and '$149' in _ai_html
+open('ai-adoption.html','w').write(_ai_html)
+print('ai-adoption.html', os.path.getsize('ai-adoption.html'))
+_svai = open('services.html').read()
+if 'ai-adoption.html' not in _svai:
+    _ai_sec = '<div class="sec">AI adoption for small business</div>'
+    _ai_sec += card("ai-adoption.html", "AI AUDIT, SETUP, AND TRAINING", "Workflow audit $99, setup $249, training $149 per month. Tools set up in your name, prompt packs for your trade, live training for your crew, delivered online.")
+    _anchor_ai = '<div class="sec">Bookkeeping for trades and small business</div>'
+    assert _svai.count(_anchor_ai) == 1
+    open('services.html','w').write(_svai.replace(_anchor_ai, _ai_sec + _anchor_ai, 1))
+    print('services.html + ai adoption section', os.path.getsize('services.html'))
