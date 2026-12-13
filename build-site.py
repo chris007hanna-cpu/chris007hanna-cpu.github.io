@@ -4773,6 +4773,11 @@ print("sitemap.xml", len(_urls), "urls; robots.txt written")
 exec(open('academy_lessons_build.py').read())
 # Academy expansion tracks (2026-12-13, Irish ruling, N1413)
 exec(open('academy_tracks_build.py').read())
+# Academy member reader, gated delivery on our site (2026-12-13, Irish ruling)
+# Runs after lessons and tracks so its member sign in links land on the
+# fresh pages, and before the sitemap rebuild below so academy-member.html
+# is listed. Lesson bodies stay in Supabase behind row level security.
+exec(open('academy_member_build.py').read())
 # Robin and Billy home hunt (2026-12-13, Irish order)
 exec(open('runyan_homes_build.py').read())
 import glob as _glob_ac
@@ -4784,3 +4789,24 @@ for _u in _ac_urls:
 _sm.append("</urlset>")
 open("sitemap.xml", "w").write("\n".join(_sm) + "\n")
 print("sitemap.xml rebuilt with academy lessons", len(_ac_urls))
+
+# ---- SEO perfect post pass (2026-12-13, Irish order) ----
+# Canonical + og:url on every page, idempotent. Runs last so every
+# generator output is covered. Noindex pages keep their robots meta.
+import glob as _glob_seo2, re as _re_seo2
+_seo_fixed = 0
+for _p in sorted(_glob_seo2.glob("*.html")):
+    _h = open(_p, encoding="utf-8").read()
+    _url = "https://chris007hanna-cpu.github.io/" if _p == "index.html" else "https://chris007hanna-cpu.github.io/" + _p
+    _add = ""
+    if 'rel="canonical"' not in _h:
+        _add += '<link rel="canonical" href="%s">' % _url
+    if 'property="og:url"' not in _h:
+        _add += '<meta property="og:url" content="%s">' % _url
+    if 'name="twitter:card"' not in _h:
+        _add += '<meta name="twitter:card" content="summary">'
+    if _add and "</head>" in _h:
+        _h = _h.replace("</head>", _add + "</head>", 1)
+        open(_p, "w", encoding="utf-8").write(_h)
+        _seo_fixed += 1
+print("seo post pass canonical/og:url/twitter on", _seo_fixed, "pages")
