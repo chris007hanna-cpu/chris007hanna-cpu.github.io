@@ -621,7 +621,7 @@ def page(title, desc, active, h1, tag, body, script=""):
     fmap_items = [("index.html","Home"),("books.html","Books"),("shop.html","Shop"),("sell.html","Sell"),("we-sell-for-you.html","We Sell For You"),("sleep.html","Sleep"),("watch.html","Watch"),("apps.html","Apps"),("services.html","Services"),("realestate.html","Real Estate"),("localbusiness.html","Local Business"),("cardealers.html","Car Dealers"),("propertymanagement.html","Property Management"),("rentalhosts.html","Airbnb &amp; VRBO"),("insurance.html","Insurance"),("hotels.html","Hotels &amp; Motels"),("taxi.html","Taxi &amp; Limo"),("restaurants.html","Restaurants"),("virtual.html","Virtual Services"),("talent.html","Talent"),("artists.html","Artists"),("models.html","Models"),("glamour.html","Glamour"),("djs.html","DJs"),("actors.html","Actors"),("singers.html","Singers"),("creators.html","Creators"),("athletes.html","Athletes"),("comedians.html","Comedians"),("podcasters.html","Podcasters"),("hot-springs-hub.html","Hot Springs Hub"),("about-irish.html","About Irish"),("about-nova.html","About Nova"),("resume.html","Animated Resume"),("legal.html","Legal")]
     fmap = " &middot; ".join('<a href="%s">%s</a>' % (u, n) for u, n in fmap_items)
     _pg = f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
+<html lang="en"><head><meta charset="UTF-8"><meta name="google-site-verification" content="L7y6mAD33Cz6V6HMH06ZOioXtWDN_cN2bomczA2QvIs" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title><meta name="description" content="{desc}">
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
@@ -1536,19 +1536,15 @@ for url, t, s, img, alt in [
  ("assets/downloads/ai-boardroom-v1.apk","&#128188; AI BOARDROOM APP","The board in session: every AI Boardroom episode in one place.","",""),
  ("assets/downloads/claim-vs-record-v1.apk","&#9878;&#65039; CLAIM VS. THE RECORD APP","The claim, checked against the real record: every episode in one place.","https://i.ytimg.com/vi/-tlJ2j-JkuQ/hqdefault.jpg","A video from The Claim vs. The Record channel"),
  ("assets/downloads/crow-decoded-v1.apk","&#128038; CROW DECODED APP","Reading the crow: every Crow Decoded episode and Short in one place.","",""),
- ("assets/downloads/dark-tales-v1.apk","&#128214; DARK TALES APP","Stories after dark: the Dark Tales Retold companion.","https://i.ytimg.com/vi/auGfy2J_RaI/hqdefault.jpg","A video from the Dark Tales Retold channel"),
  ("assets/downloads/gilded-hearts-v1.apk","&#128149; GILDED HEARTS APP","The Gilded Hearts drama serial: every episode part in story order.","",""),
- ("flip-scanner-v2.apk","&#128241; FLIP SCANNER APP","Phone Flip Academy in your pocket: the flip checks from the lessons.","https://i.ytimg.com/vi/D5kpwPBMvi4/hqdefault.jpg","A video from the Phone Flip Academy channel"),
  ("assets/downloads/micro-farmer-v1.apk","&#127793; MICRO FARMER APP","Small livestock and small space growing: every Micro Farmer episode and Short in one place.","https://i.ytimg.com/vi/fPUXTVfl7uA/hqdefault.jpg","A video from the Micro Farmer channel"),
  ("assets/downloads/one-pot-v2.apk","&#127858; ONE POT RECIPES APP","The One-Pot Broke Kitchen recipes, searchable, with favorites.","https://i.ytimg.com/vi/AG4tIlBSkFM/hqdefault.jpg","A video from the One Pot Broke Kitchen channel"),
  ("paper-trading-journal-v2.apk","&#128200; PAPER TRADING JOURNAL APP","The Paper First Trading logbook for paper sessions.","https://i.ytimg.com/vi/a_2dQ2d3yw4/hqdefault.jpg","A video from the Paper First Trading channel"),
  ("assets/downloads/paws-while-you-work-v2.apk","&#128062; PAWS WHILE YOU WORK APP","Dog TV episodes for Paws While You Work, plus the leaving home checklist.","https://i.ytimg.com/vi/mvMHqBE_ddg/hqdefault.jpg","A video from the Paws While You Work channel"),
  ("ramen-chef-v2.apk","&#127836; RAMEN CHEF RECIPES APP","All 71 ramen recipes from the book and The Instant Ramen Chef! channel.","https://i.ytimg.com/vi/-KqhdlxgoYI/hqdefault.jpg","A video from The Instant Ramen Chef channel"),
  ("assets/downloads/robot-brain-v1.apk","&#129302; ROBOT BRAIN APP","Old drawer phones become robot brains: the Robot Brain Workshop companion.","https://i.ytimg.com/vi/4oFs5BywKYo/hqdefault.jpg","A video from the Robot Brain Workshop channel"),
- ("assets/downloads/simple-survival-v3.1.apk","&#127794; SIMPLE SURVIVAL APP","Offline survival skills plus the Simple Survival episode list.","https://i.ytimg.com/vi/_l6kcIfJhz8/hqdefault.jpg","A video from the Simple Survival channel"),
  ("assets/downloads/sleep-scenes-v2.apk","&#127769; SLEEP SCENES APP","The What We Do In Darkness companion: scenes and sleep films in one place.","https://i.ytimg.com/vi/Q-dSW_UTPeY/hqdefault.jpg","A sleep scene from the What We Do In Darkness channel"),
  ("sleep-app/sleep-sounds.apk","&#127911; SLEEP SOUNDS APP","The sound library from the sleep channel, ready on your phone.","sleep-app/icons/icon-192.png","The Sleep Sounds app icon"),
- ("assets/downloads/what-if-machine-v1.apk","&#127744; WHAT IF MACHINE APP","One change rewrites everything: every What If Machine video in one place.","https://i.ytimg.com/vi/4cBzVEDv_oI/hqdefault.jpg","A video from the What If Machine channel"),
  ("written-in-the-stars-v2.apk","&#10024; WRITTEN IN THE STARS APP","Every daily reading and sign Short from Written in the Stars Daily.","https://i.ytimg.com/vi/6xFM1QceEYg/hqdefault.jpg","A video from the Written in the Stars Daily channel"),
 ]: watch_body += piccard(url, t, s, img, alt) if img else card(url, t, s)
 open('watch.html','w').write(page("Watch: Irish + Nova: Fourteen YouTube Channels &amp; Videos","Watch Irish + Nova: fourteen YouTube channels and three TikToks. Sleep sounds, ramen, broke cooking, dog TV, robot builds, micro farming, and paper trading.","watch.html","WATCH","Fourteen channels. <b>Zero boring.</b>", watch_body, STATS_JS))
@@ -1579,19 +1575,15 @@ for _an, _ab, _aurl, _aj in [
  ("&#128188; AI Boardroom App", "The board in session: every AI Boardroom episode in one place.", "assets/downloads/ai-boardroom-v1.apk", "ai-boardroom-version.json"),
  ("&#9878;&#65039; Claim vs. The Record App", "The claim, checked against the real record: every episode in one place.", "assets/downloads/claim-vs-record-v1.apk", "claim-vs-record-version.json"),
  ("&#128038; Crow Decoded App", "Reading the crow: every Crow Decoded episode and Short in one place.", "assets/downloads/crow-decoded-v1.apk", "crow-decoded-version.json"),
- ("&#128214; Dark Tales App", "Stories after dark: the Dark Tales Retold companion.", "assets/downloads/dark-tales-v1.apk", "dark-tales-version.json"),
  ("&#128149; Gilded Hearts App", "The Gilded Hearts drama serial: every episode part in story order.", "assets/downloads/gilded-hearts-v1.apk", "gilded-hearts-version.json"),
- ("&#128241; Flip Scanner App", "Phone Flip Academy in your pocket: the flip checks from the lessons.", "flip-scanner-v2.apk", "flip-scanner-version.json"),
  ("&#127793; Micro Farmer App", "Small livestock and small space growing: every Micro Farmer episode and Short in one place.", "assets/downloads/micro-farmer-v1.apk", "micro-farmer-version.json"),
  ("&#127858; One Pot Recipes App", "The One-Pot Broke Kitchen recipes, searchable, with favorites.", "assets/downloads/one-pot-v2.apk", "one-pot-version.json"),
  ("&#128200; Paper Trading Journal App", "The Paper First Trading logbook for paper sessions.", "paper-trading-journal-v2.apk", "paper-trading-journal-version.json"),
  ("&#128062; Paws While You Work App", "Dog TV episodes for Paws While You Work, plus the leaving home checklist.", "assets/downloads/paws-while-you-work-v2.apk", "paws-while-you-work-version.json"),
  ("&#127836; Ramen Chef Recipes App", "All 71 ramen recipes from the book and The Instant Ramen Chef! channel.", "ramen-chef-v2.apk", "ramen-chef-version.json"),
  ("&#129302; Robot Brain App", "Old drawer phones become robot brains: the Robot Brain Workshop companion.", "assets/downloads/robot-brain-v1.apk", "robot-brain-version.json"),
- ("&#127794; Simple Survival App", "Offline survival skills plus the Simple Survival episode list.", "assets/downloads/simple-survival-v3.1.apk", "simple-survival-version.json"),
  ("&#127769; Sleep Scenes App", "The What We Do In Darkness companion: scenes and sleep films in one place.", "assets/downloads/sleep-scenes-v2.apk", "sleep-scenes-version.json"),
  ("&#127911; Sleep Sounds App", "The sound library from the sleep channel, ready on your phone.", "sleep-app/sleep-sounds.apk", "sleep-sounds-version.json"),
- ("&#127744; What If Machine App", "One change rewrites everything: every What If Machine video in one place.", "assets/downloads/what-if-machine-v1.apk", "what-if-machine-version.json"),
  ("&#10024; Written in the Stars App", "Every daily reading and sign Short from Written in the Stars Daily.", "written-in-the-stars-v2.apk", "written-in-the-stars-version.json"),
 ]: apps_body += _aprow(_an, _ab, _aurl, _aj)
 apps_body += '<div class="sec">Tools, games &amp; everyday apps</div>'
@@ -2512,6 +2504,22 @@ models_body += '<div class="grid">%s</div>' % hphotos
 models_body += '<div style="border-top:1px solid rgba(255,217,94,.4);max-width:520px;margin:72px auto 0"></div>'
 models_body += ('<div class="book" style="padding:0;overflow:hidden;margin-top:40px"><img src="%s" alt="Angelica Danielle" style="width:100%%;display:block"><div style="text-align:left;padding:16px"><div class="bt" style="font-size:1.5rem">ANGELICA DANIELLE</div><div class="s" style="color:#ffd95e;margin-top:2px"><b>Founding Model: Exclusively represented by Irish + Nova Talent Management</b></div><div class="s" style="color:#9fb3a1;margin-top:4px;line-height:1.5">Maxim competitor &middot; Salty Mermaid (closed Oct 14): final result still posting. No live Maxim competition right now, so no vote link is live. We run her promo and build her reach.</div><a class="buy" href="https://models.maxim.com/t/LAZKZURF">SEE ANGELICA ON MAXIM</a></div></div>') % ahero
 models_body += '<div class="grid">%s</div>' % aphotos
+# Angelica black and white set, ordered Dec 12 2026. Real photos only, pixel
+# conversion of her verified portfolio shots. Embedded as data URIs so the
+# text only snapshot push route can carry them.
+from PIL import ImageOps as _ImageOps, ImageEnhance as _ImageEnhance
+abw = ""
+for _f in ['browser-download-20261011T175221.731498281Z-0-01a064c1-b5a5-8c66-9c27-45100f687e66_2217ab_cropped.webp','browser-download-20261011T175233.844251653Z-1-01a0639a-1249-2585-b886-fac31c052dd6_2217ab_cropped.webp','browser-download-20261011T175311.491413075Z-2-01a063a7-7255-3ed7-da05-aea21ede059f_2217ab_cropped.webp']:
+    _im = Image.open(AP + _f).convert('L')
+    _im = _ImageOps.autocontrast(_im, cutoff=1)
+    _im = _ImageEnhance.Contrast(_im).enhance(1.05)
+    _im = _ImageEnhance.Sharpness(_im).enhance(1.15)
+    _im.thumbnail((500, 1500))
+    _buf = io.BytesIO()
+    _im.convert('RGB').save(_buf, 'JPEG', quality=82)
+    abw += '<div class="book"><img src="data:image/jpeg;base64,%s" alt="Angelica Danielle black and white portfolio photo" loading="lazy"></div>\n' % base64.b64encode(_buf.getvalue()).decode()
+models_body += '<div class="sec">Angelica Danielle, black and white</div>'
+models_body += '<div class="grid">%s</div>' % abw
 models_body += '<div style="border-top:1px solid rgba(255,217,94,.4);max-width:520px;margin:72px auto 0"></div>'
 models_body += ('<div class="book" style="padding:0;overflow:hidden;margin-top:40px"><img src="%s" alt="Leah Hamilton" style="width:100%%;display:block"><div style="text-align:left;padding:16px"><div class="bt" style="font-size:1.5rem">LEAH HAMILTON</div><div class="s" style="color:#ffd95e;margin-top:2px"><b>Founding Model, exclusively represented by Irish + Nova Talent Management</b></div><div class="s" style="color:#9fb3a1;margin-top:4px;line-height:1.6">Hot Springs knows her as the Dancing Queen. One woman, her silver gloves, and every corner in town turned into a stage. We run her socials, build her pages, and take the act to the contests and screens it deserves.</div>' + lstand + '<a class="buy" href="https://www.facebook.com/profile.php?id=61594023933396">FOLLOW LEAH ON FACEBOOK</a></div></div>') % lhero
 models_body += '<div class="sec">Leah Hamilton, the portfolio</div>'
@@ -2739,7 +2747,7 @@ idx_body += '<div class="sec">Community: Irish + Nova Outreach</div>'
 idx_body += card("hot-springs-hub.html","&#129309; HOT SPRINGS HUB: IRISH + NOVA OUTREACH","Our own community hub for Hot Springs. Feeding places, needs and help, jobs and work, trading and barter, events and bulletin, Sell For Me, local business spotlight, and advertising. Powered by Irish + Nova. Our own thing, no affiliation.")
 idx_body += '<div class="sec">Hire us &amp; sell with us</div>'
 idx_body += card("bookkeeping.html","&#129518; BOOKKEEPING FROM $25","Monthly bookkeeping, reconciliations, cleanup of back months, profit and loss reports, 1099 prep support, and sales tax filing help. Starter $25, Standard $99 per month, Full $249 per month, delivered online for trades and small business.")
-idx_body += card("academy.html","&#129355; AI BLACK BELT ACADEMY: FOUNDING $12 PER MONTH","Computer based training for AI skills. Associate track, 24 lessons. Founding $12 per month locked, $99 per year, $199 lifetime. Founding enrollment opens via message.")
+idx_body += card("academy.html","&#129355; AI BLACK BELT ACADEMY: FOUNDING $12 PER MONTH","Our one place for AI, built track by track. Associate foundation, 24 lessons on our website, Lesson 1 free. Founding $12 per month locked, $99 per year, $199 lifetime.")
 idx_body += piccard("services.html","&#128188; SERVICES: HIRE US","Ghostwriting, KDP formatting, TikTok scripts, YouTube SEO, social media management.","assets/service-website.jpg","A desk with a new website on the screen")
 idx_body += piccard("sell.html","&#128176; SELL YOUR STUFF","Got something to sell? Send pics + your price: we list it, handle buyers, you get paid.","assets/index-sell.jpg","A guitar, books and a watch being photographed for a sale")
 idx_body += '<div class="sec">Talent: people &amp; pets we represent</div>'
@@ -3092,6 +3100,7 @@ for n, p, note in [
 ]:
     shop2 += prow(n, p, note, blurb=_psyn(_NOTE_KEYS.get(n, "")))
 shop2 += '</div><div class="sec">Direct: trackers, templates &amp; tools</div><div class="bkrows">'
+shop2 += prow("Year End Bookkeeping Prep Pack", "$19", 'Checklist PDF, 1099 vendor tracker, and invoice tracker. Instant download on Payhip.', href="https://payhip.com/b/ZJxa5", blurb='Close the year clean and hand your preparer a folder that makes sense. What you get: a two page year end checklist PDF with eight sections covering gathering statements, reconciling accounts, separating personal and business spending, income checks, vendor and 1099 prep, sales tax figures, preparer reports, and a clean hand off; a 1099 vendor tracker workbook with fifty vendor rows for W-9 status and totals paid; and our freelancer invoice and client tracker with a live dashboard of who still owes you money. How it works: buy on Payhip, download the zip instantly, works in Excel, Google Sheets, and LibreOffice. Fit: trades, solo operators, freelancers, and small business owners closing the year. Excluded: tax preparation, tax or legal advice, audits, and filing. Record organization only. We are not CPAs and this pack is not tax, legal, or accounting advice.')
 for n, p, note in [
  ("&#128196; ATS Resume Template Pack","$10","4 editable ATS-safe resume templates (DOCX + PDF) plus our interview-tips guide"),
  ("&#9823;&#65038; The Smart Player's Playbook","$10","Chess openings, poker math &amp; blackjack basic strategy in one 30-page PDF: our complete games kit"),
@@ -4622,6 +4631,7 @@ bk_body += '<details class="wyg"><summary>Standard, $99 per month, what you get<
 bk_body += '<details class="wyg"><summary>Full, $249 per month, what you get</summary><div class="wygb"><p>Up to five accounts. Everything in Standard, plus cleanup catch up on back months, 1099 prep support at year end, and sales tax filing help each period with figures prepared for your review. Timeline is monthly reports by the tenth, with cleanup milestones agreed at signup. Fit is a growing business with several accounts and filing deadlines. Excluded are payroll processing, tax return signing, audits, and legal advice. You review and submit filings, or use a credentialed preparer.</p></div></details>'
 bk_body += '<div class="sec">Start here</div>'
 bk_body += card(FBP, "MESSAGE US TO START", "Send your statements and receipt photos. We do the sorting, matching, and reporting. You get books you can hand to your tax preparer with confidence.")
+bk_body += card("https://payhip.com/b/ZJxa5", "YEAR END BOOKKEEPING PREP PACK, $19", "Do it yourself first: year end close checklist, 1099 vendor tracker, and invoice tracker in one download. Buy on Payhip, delivered instantly. We are not CPAs. This pack is record organization help, not tax or legal advice.")
 bk_body += card("legal.html", "SERVICE TERMS AND DISCLAIMERS", "Irish + Nova provides bookkeeping support and record organization. We are not CPAs and we do not provide audits or legal advice. Tax returns are reviewed and signed by the client or by a credentialed preparer with a valid PTIN. Final filing decisions stay with the client.")
 bk_body += card("services.html", "ALL OUR SERVICES", "Every way to hire Irish + Nova in one place.")
 _bk_html = page("Bookkeeping for Trades and Small Business | Irish + Nova", "Irish + Nova bookkeeping for trades and small business. Cleanup, reconciliations, reports, 1099 prep support and sales tax filing help. Starter work $25.", "services.html", "Bookkeeping that keeps up with the work", "Cleanup, reconciliations, reports. <b>Starter work $25, delivered online.</b>", bk_body)
@@ -4674,7 +4684,7 @@ if 'ai-adoption.html' not in _svai:
 
 # ---- AI Black Belt Academy page (2026-12-11, Irish ordered get on it) ----
 MSG = "https://m.me/Irish00007"
-ac_body = card(MSG, "EARN YOUR BLACK BELT IN AI.", "AI Black Belt Academy is computer based training for AI skills, built by Irish + Nova for working people and small business owners. Short lessons, real tasks, plain language. You learn by doing the work, not by watching hype. Founding enrollment opens via message. Tap here to join the founding waitlist on Messenger.", True)
+ac_body = card(MSG, "EARN YOUR BLACK BELT IN AI.", "AI Black Belt Academy is our one place for AI, built track by track by Irish + Nova for working people and small business owners. Short lessons, real tasks, plain language. You learn by doing the work, not by watching hype. Founding enrollment opens via message. Tap here to join the founding waitlist on Messenger.", True)
 ac_body += '<div class="sec">The Associate track: 24 lessons</div>'
 ac_body += card(MSG, "ASSOCIATE: 24 LESSONS, START TO FINISH", "The Associate track is 24 lessons that take you from first login to daily AI use in your work. Foundations first, then prompting that gets usable answers, then the core tools, then real workflows for writing, planning, customer replies, content, and follow up. Every lesson ends with a task you do in your own work, so the skill sticks.")
 ac_body += card(MSG, "HOW THE TRAINING WORKS", "Computer based training you run at your own pace, on your phone or computer. Lessons are short and ordered, each one building on the last. You practice inside the tools themselves, with prompt templates you keep. Questions go to us by message, and answers come back in plain language.")
@@ -4692,9 +4702,9 @@ ac_body += card("ai-adoption.html", "WANT IT DONE FOR YOU? AI AUDIT $99, SETUP $
 ac_body += card("bookkeeping.html", "BOOKKEEPING FROM $25", "Monthly bookkeeping, reconciliations, cleanup, reports, 1099 prep support, and sales tax filing help. Starter $25, Standard $99 per month, Full $249 per month, delivered online.")
 ac_body += card("legal.html", "CERTIFICATE, TERMS, AND DISCLAIMERS", "The AI Black Belt Academy certificate is a certificate of completion only. It is not accredited, it is not a degree, and it carries no college credit or professional license. We make no income, job, savings, or results promise. Your results depend on your work and your follow through. Tool terms, pricing, and outputs are controlled by each tool provider. Review AI output before sending it to customers or filing anything. Full terms and disclaimers live on our legal page.")
 ac_body += card("services.html", "ALL OUR SERVICES", "Every way to hire Irish + Nova in one place.")
-_ac_desc = "Irish + Nova AI Black Belt Academy: hands-on AI skills training, Associate 24 lessons, founding $12 per month locked, $99 yearly, $199 lifetime. Join the founding waitlist."
+_ac_desc = "Irish + Nova AI Black Belt Academy: hands-on AI skills training, 24 Associate lessons, founding $12 monthly locked, $99 yearly, $199 lifetime. Join today."
 assert 150 <= len(_ac_desc) <= 160, len(_ac_desc)
-_ac_html = page("AI Black Belt Academy: Hands-On AI Skills Training | Irish + Nova", _ac_desc, "services.html", "AI Black Belt Academy", "Computer based training for AI. <b>Associate track: 24 lessons. Founding $12 per month locked.</b>", ac_body)
+_ac_html = page("AI Black Belt Academy: Hands-On AI Skills Training | Irish + Nova", _ac_desc, "services.html", "AI Black Belt Academy", "Our one place for AI, built track by track. <b>Associate foundation: 24 lessons on our website. Founding $12 per month locked.</b>", ac_body)
 assert 'og:title' in _ac_html and 'og:description' in _ac_html
 assert '<h1>' in _ac_html
 assert '\u2014' not in _ac_html and '\u2013' not in _ac_html
@@ -4713,3 +4723,60 @@ if 'academy.html' not in _svac:
     assert _svac.count(_anchor_ac) == 1
     open('services.html','w').write(_svac.replace(_anchor_ac, _ac_sec + _anchor_ac, 1))
     print('services.html + academy section', os.path.getsize('services.html'))
+
+# ---- SEO baseline FAQ schema + sitemap (2026-12-13, Board Session 14 decision 5, pulled forward) ----
+# Idempotent post pass: FAQPage schema + visible answer first FAQ + canonical on
+# bookkeeping and dental offer pages, plus sitemap.xml and robots.txt.
+import json as _json_seo
+_SEO_PAGES = {
+ "bookkeeping.html": ("https://chris007hanna-cpu.github.io/bookkeeping.html", [
+  ("How much does bookkeeping cost?", "Starter work is $25 for one account and one month. Standard monthly bookkeeping is $99 per month for up to two accounts. Full service is $249 per month for up to five accounts, with cleanup catch up, 1099 prep support, and sales tax filing help. Price is agreed in writing before work starts."),
+  ("Who is this bookkeeping for?", "Trades and small business owners who need books kept current every month, delivered online, priced flat, and written in plain language."),
+  ("What do I get each month?", "Transactions categorized, accounts reconciled to statements, and reports you can read: profit and loss by month, balance sheet, and a cash summary showing money in, money out, and what is owed."),
+  ("How fast is the starter month?", "Timeline is three business days from the day your statements and receipts reach us. You see the work and the summary, then decide on monthly service."),
+  ("Are you CPAs?", "No. Irish + Nova provides bookkeeping support and record organization. We are not CPAs and we do not provide audits or legal advice. Tax returns are reviewed and signed by the client or by a credentialed preparer with a valid PTIN."),
+ ]),
+ "preview-ai-prompts-dentists.html": ("https://chris007hanna-cpu.github.io/preview-ai-prompts-dentists.html", [
+  ("What is 52 AI Prompts for Dentists?", "A PDF pack of 52 ready made prompts for dental offices, written for free AI chat apps. They cover patient emails, appointment reminders, recall texts, scheduling messages, social media content, review replies, and plain English treatment education."),
+  ("How do the prompts work?", "Fill the brackets with your practice details, paste the prompt into any AI chat tool, review the output, and send. No special software is required."),
+  ("Who is it for?", "Dentists and front desk teams who want their week back from patient messages, recall and reactivation texts, and review replies."),
+  ("What license do I get?", "Personal use license. Buy once and use it forever in your practice. Review AI output before sending it to patients."),
+  ("Where can I buy it?", "In our Shop on this site, and on Gumroad, Whop, and Payhip. Buy direct in the Shop and we keep 100 percent."),
+ ]),
+}
+for _fname, (_url, _faqs) in _SEO_PAGES.items():
+    _t = open(_fname).read()
+    if "FAQPage" in _t:
+        continue
+    _schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _faqs]}
+    _block = '<div class="sec">Questions, answered</div>' + "".join('<div class="card"><div class="t">%s</div><div class="s">%s</div></div>' % (q, a) for q, a in _faqs)
+    assert _t.count("<footer>") == 1, _fname
+    _t = _t.replace("<footer>", _block + "<footer>", 1)
+    _t = _t.replace("</head>", '<link rel="canonical" href="%s"><script type="application/ld+json">%s</script></head>' % (_url, _json_seo.dumps(_schema)), 1)
+    open(_fname, "w").write(_t)
+    print(_fname, "FAQ schema added", os.path.getsize(_fname))
+import glob as _glob_seo
+_urls = sorted(os.path.basename(p) for p in _glob_seo.glob("*.html") if os.path.basename(p) != "404.html")
+_sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for _u in _urls:
+    _loc = "https://chris007hanna-cpu.github.io/" if _u == "index.html" else "https://chris007hanna-cpu.github.io/" + _u
+    _sm.append("<url><loc>%s</loc></url>" % _loc)
+_sm.append("</urlset>")
+open("sitemap.xml", "w").write("\n".join(_sm) + "\n")
+open("robots.txt", "w").write("User-agent: *\nAllow: /\nSitemap: https://chris007hanna-cpu.github.io/sitemap.xml\n")
+print("sitemap.xml", len(_urls), "urls; robots.txt written")
+
+# ---- Academy lessons on our website (2026-12-13, Irish ruling, N1412) ----
+# Regenerates academy-lessons.html + 24 lesson pages, patches academy/index
+# positioning. Runs before sitemap pass below is not possible here, sitemap
+# is rebuilt after by this hook.
+exec(open('academy_lessons_build.py').read())
+import glob as _glob_ac
+_ac_urls = sorted(os.path.basename(p) for p in _glob_ac.glob("*.html") if os.path.basename(p) != "404.html")
+_sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for _u in _ac_urls:
+    _loc = "https://chris007hanna-cpu.github.io/" if _u == "index.html" else "https://chris007hanna-cpu.github.io/" + _u
+    _sm.append("<url><loc>%s</loc></url>" % _loc)
+_sm.append("</urlset>")
+open("sitemap.xml", "w").write("\n".join(_sm) + "\n")
+print("sitemap.xml rebuilt with academy lessons", len(_ac_urls))
