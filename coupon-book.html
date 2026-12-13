@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Spa City Deal Book 2027 | Irish + Nova Outreach</title>
-<meta name="description" content="Spa City Deal Book 2027 by Irish + Nova: $30 digital only, buy on the Hub, one time phone coupons for local restaurants, shops, attractions, and services.">
-<meta property="og:type" content="website"><meta property="og:title" content="Spa City Deal Book 2027 | Irish + Nova Outreach"><meta property="og:description" content="Spa City Deal Book 2027 by Irish + Nova: $30 digital only, buy on the Hub, one time phone coupons for local restaurants, shops, attractions, and services.">
+<meta name="description" content="Spa City Deal Book 2027 by Irish + Nova: $30 digital now, square 8.5 by 8.5 print edition coming, one time phone coupons for Hot Springs local deals in town.">
+<meta property="og:type" content="website"><meta property="og:title" content="Spa City Deal Book 2027 | Irish + Nova Outreach"><meta property="og:description" content="Spa City Deal Book 2027 by Irish + Nova: $30 digital now, square 8.5 by 8.5 print edition coming, one time phone coupons for Hot Springs local deals in town.">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -16,14 +16,14 @@ h1{font-family:Oswald,sans-serif;font-size:clamp(2rem,6vw,3.2rem);text-align:cen
 .tag{text-align:center;color:var(--mut);margin:8px 0 6px;font-size:1.08rem}.tag b{color:var(--gold)}
 .early{display:block;width:fit-content;margin:12px auto 22px;background:linear-gradient(90deg,#8a6d1c,var(--gold),#8a6d1c);color:#141003;font-weight:800;padding:8px 18px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
 /* Flip book */
-.stage{perspective:1800px;margin:8px auto 10px;max-width:880px}
-.book{position:relative;margin:0 auto;width:min(880px,96vw);aspect-ratio:16/10.4;filter:drop-shadow(0 30px 50px rgba(0,0,0,.65))}
-@media(max-width:640px){.book{aspect-ratio:4/5.1}}
+.stage{perspective:1800px;margin:8px auto 10px;max-width:720px}
+.book{position:relative;margin:0 auto;width:min(700px,96vw);aspect-ratio:1/1;filter:drop-shadow(0 30px 50px rgba(0,0,0,.65))}/* square-print-cover-v2: 8.5x8.5in trim */
+@media(max-width:640px){.book{aspect-ratio:1/1}}
 .sheet{position:absolute;inset:0;display:none}
 .sheet.on{display:block}
 .spread{display:grid;grid-template-columns:1fr 1fr;height:100%;border-radius:14px;overflow:hidden;border:1px solid #4a3f1d;background:#f7f1dd;color:#221d10}
 @media(max-width:640px){.spread{grid-template-columns:1fr}}
-.page{padding:clamp(16px,3.4vw,34px);position:relative;overflow:hidden}
+.page{padding:clamp(16px,3.4vw,34px);position:relative;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
 .page.left{background:linear-gradient(100deg,#efe5c8,#f9f4e2 70%);box-shadow:inset -28px 0 34px -22px rgba(90,70,20,.55)}
 .page.right{background:linear-gradient(260deg,#efe5c8,#fbf6e6 70%);box-shadow:inset 28px 0 34px -22px rgba(90,70,20,.55)}
 @media(max-width:640px){.page.left{display:none}}
@@ -39,16 +39,16 @@ h1{font-family:Oswald,sans-serif;font-size:clamp(2rem,6vw,3.2rem);text-align:cen
 .coupon small{display:block;color:#6d6244;margin-top:5px;line-height:1.45}
 .stamp{display:inline-block;transform:rotate(-7deg);border:3px solid #1e7a46;color:#1e7a46;font-weight:800;text-transform:uppercase;letter-spacing:.12em;padding:5px 12px;border-radius:8px;margin-top:14px}
 .cover{position:relative;overflow:hidden;height:100%;border-radius:14px;border:2px solid var(--gold);color:#f5edd2;background:radial-gradient(900px 520px at 82% -10%,rgba(20,120,120,.55),transparent 60%),radial-gradient(700px 500px at 8% 110%,rgba(212,175,55,.35),transparent 60%),linear-gradient(135deg,#050807 0%,#0c1410 45%,#1a1405 100%);box-shadow:inset 0 0 0 6px #050807,inset 0 0 0 8px rgba(212,175,55,.55),inset 0 0 90px rgba(0,0,0,.8)}
-.cover .dragon{position:absolute;right:-4%;top:0;height:100%;width:52%;object-fit:cover;object-position:center 18%;opacity:.96;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
-.cover .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,5,4,.96) 0%,rgba(3,5,4,.82) 42%,rgba(3,5,4,.08) 72%,rgba(3,5,4,.28) 100%),linear-gradient(0deg,rgba(0,0,0,.88),transparent 42%)}
-.cover .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,4.5vw,44px);max-width:68%}
+.cover .dragon{position:absolute;right:-14%;bottom:52px;top:auto;height:74%;width:84%;object-fit:cover;object-position:center 22%;opacity:.97;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(0deg,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,4,.94) 0%,rgba(3,5,4,.72) 34%,rgba(3,5,4,.05) 62%,rgba(3,5,4,.55) 100%),linear-gradient(90deg,rgba(3,5,4,.88) 0%,rgba(3,5,4,.35) 52%,transparent 78%)}
+.cover .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(20px,4.5vw,40px);max-width:100%}
 .cover .kick{color:var(--gold2);font-size:clamp(.66rem,1.6vw,.82rem)}
-.cover h2{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(2.6rem,8.5vw,5.6rem);line-height:.92;letter-spacing:.005em;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.55),0 14px 34px rgba(0,0,0,.8);margin:8px 0 4px}
+.cover h2{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(2.7rem,11vw,5.1rem);line-height:.92;letter-spacing:.005em;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.55),0 14px 34px rgba(0,0,0,.8);margin:8px 0 4px}
 .cover h2 em{font-style:normal;background:linear-gradient(180deg,#fff3b0 0%,#ffd95e 34%,#b8860b 58%,#ffe98a 82%,#8a6d1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.6))}
 .cover .yr{display:inline-flex;align-items:center;gap:12px;font-family:Oswald,sans-serif;font-size:clamp(1.1rem,3vw,1.7rem);letter-spacing:.42em;color:#0fd8c8;text-shadow:0 0 18px rgba(15,216,200,.65)}
 .cover .yr:before,.cover .yr:after{content:"";height:2px;width:44px;background:linear-gradient(90deg,transparent,var(--gold))}
 .cover .yr:after{background:linear-gradient(90deg,var(--gold),transparent)}
-.cover p{color:#e8dfc2;max-width:470px;line-height:1.5;font-size:clamp(.92rem,2vw,1.06rem);margin-top:10px;text-shadow:0 2px 8px #000}
+.cover p{color:#e8dfc2;max-width:430px;line-height:1.5;font-size:clamp(.92rem,2vw,1.06rem);margin-top:10px;text-shadow:0 2px 8px #000}
 .cover .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
 .cover .chips span{border:1.5px dashed rgba(255,217,94,.85);color:#ffe98a;border-radius:999px;padding:5px 12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.74rem;background:rgba(0,0,0,.45)}
 .cover .stub{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;align-items:center;gap:16px;padding:12px clamp(18px,4vw,40px);background:linear-gradient(90deg,#8a6d1c,#ffd95e 45%,#d4af37 70%,#8a6d1c);color:#171003;border-top:3px dashed #171003}
@@ -56,7 +56,7 @@ h1{font-family:Oswald,sans-serif;font-size:clamp(2rem,6vw,3.2rem);text-align:cen
 .cover .stub .what{font-weight:800;text-transform:uppercase;letter-spacing:.05em;line-height:1.25;font-size:clamp(.78rem,2vw,.98rem)}
 .cover .stub .works{margin-left:auto;transform:rotate(-6deg);border:3px solid #0b5c34;color:#0b5c34;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:5px 12px;border-radius:8px;background:rgba(255,255,255,.35);white-space:nowrap;font-size:clamp(.7rem,1.8vw,.9rem)}
 .cover .skyline{position:absolute;z-index:1;left:0;right:0;bottom:64px;width:100%;height:86px;opacity:.5}
-@media(max-width:640px){.cover .inner{max-width:100%;justify-content:flex-start;padding-top:26px}.cover .dragon{width:100%;opacity:.42;right:0}.cover .shade{background:linear-gradient(180deg,rgba(3,5,4,.88),rgba(3,5,4,.45) 55%,rgba(0,0,0,.9))}.cover .stub{gap:10px}.cover .stub .works{display:none}}
+@media(max-width:640px){.cover .inner{padding:20px}.cover h2{font-size:clamp(2.5rem,14vw,4rem)}.cover p{font-size:.9rem;max-width:78%}.cover .dragon{width:92%;height:68%;right:-22%;opacity:.9}.cover .stub{gap:10px;padding:10px 14px}.cover .stub .works{display:none}.cover .chips span{font-size:.66rem;padding:4px 9px}}
 .controls{display:flex;align-items:center;justify-content:center;gap:14px;margin:16px 0 6px}
 .controls button{background:transparent;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:11px 22px;font-weight:800;cursor:pointer;font-size:1rem}
 .controls button:hover{background:var(--gold);color:#141003}
@@ -87,8 +87,8 @@ details p,details li{color:#c9d2c7;line-height:1.55;margin-top:8px}details ul{pa
 <body><div class="wrap">
 <nav><a href="index.html">Home</a><a href="hot-springs-hub.html">Hub</a><a href="outreach.html">Outreach</a><a href="roster.html">Roster</a><a href="sponsor.html">Sponsor</a><a href="coupon-book.html">Deal Book</a><a href="search.html">Search</a><a href="contact.html">Contact</a></nav>
 <h1>Spa City Deal Book 2027</h1>
-<p class="tag">Digital only. <b>Buy and sell it on the Hot Springs Hub.</b> Flip through it.</p>
-<span class="early">2027 Edition · Early Access Open · Coupons Work Now</span>
+<p class="tag">Digital now. <b>Square print edition coming.</b> Buy and sell it on the Hot Springs Hub. Flip through it.</p>
+<span class="early">2027 Edition · Early Access Open · Coupons Work Now · Square 8.5 × 8.5 Print Coming</span>
 
 <div class="stage"><div class="book" id="book">
 <!-- Cover -->
@@ -103,7 +103,7 @@ details p,details li{color:#c9d2c7;line-height:1.55;margin-top:8px}details ul{pa
 <p>Hot Springs in your pocket. One time phone coupons for restaurants, shops, attractions, and services. Tap Redeem at the register, show the code, coupon burns.</p>
 <div class="chips"><span>Eat</span><span>Shop</span><span>Play</span><span>Save</span></div>
 </div>
-<div class="stub"><div class="amt">$30</div><div class="what">Digital only<br>Early access open now</div><div class="works">Coupons work now</div></div>
+<div class="stub"><div class="amt">$30</div><div class="what">Digital now · Early access open<br>Square 8.5 × 8.5 print edition coming</div><div class="works">Coupons work now</div></div>
 </div></section>
 <!-- How -->
 <section class="sheet"><div class="spread">
@@ -175,12 +175,12 @@ details p,details li{color:#c9d2c7;line-height:1.55;margin-top:8px}details ul{pa
 <p class="tag" id="pageno">Cover</p>
 
 <div class="grid">
-<div class="card"><h2>Buy Early Access, $30</h2><p>Digital only, bought and sold on the Hot Springs Hub. Coupons activate and work now as businesses sign, valid through December 31, 2027. Full refund within 30 days.</p><a class="btn" href="hot-springs-hub.html">Buy on the Hub</a><a class="btn" href="https://cash.app/$Irish0007/30" target="_blank" rel="noopener">Cash App $30</a><a class="btn btn2" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=chris007hanna%40gmail.com&amp;item_name=Spa%20City%20Deal%20Book%202027%20Early%20Access&amp;amount=30&amp;currency_code=USD" target="_blank" rel="noopener">PayPal $30</a></div>
+<div class="card"><h2>Buy Early Access, $30</h2><p>Digital now, bought and sold on the Hot Springs Hub. Square print edition coming. Coupons activate and work now as businesses sign, valid through December 31, 2027. Full refund within 30 days.</p><a class="btn" href="hot-springs-hub.html">Buy on the Hub</a><a class="btn" href="https://cash.app/$Irish0007/30" target="_blank" rel="noopener">Cash App $30</a><a class="btn btn2" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=chris007hanna%40gmail.com&amp;item_name=Spa%20City%20Deal%20Book%202027%20Early%20Access&amp;amount=30&amp;currency_code=USD" target="_blank" rel="noopener">PayPal $30</a></div>
 <div class="card"><h2>Businesses: Shared 9 Coupon Page</h2><p>Shared pages hold 9 coupons. Bottom row $19, middle row $25, top row $35, each additional coupon $15. Digital one time code, name, address, phone, hours, category listing. You set the offer, exclusions, and any shorter window.</p><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Coupon%20listing">Reserve a Coupon</a></div>
 <div class="card"><h2>Businesses: Page Ads</h2><p>Quarter page $79. Half page $149. Full page $249. Back page $249. Front cover $299. Ad page in the digital book with photo and logo, top of category, Hub feed post labeled Sponsored. Coupons priced separately.</p><a class="btn btn2" href="sponsor.html">Sponsor Spots</a><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Page%20ad">Reserve a Page Ad</a></div>
 </div>
 
-<div class="card"><h2>Physical Print Order Option</h2><p>Want paper too? A print companion edition is coming through Amazon print on demand, fulfilled by Amazon, no inventory pile. Print pages show the offer and a QR to the Hub, and your digital one time code still governs redemption, so copies cannot be reused. Join the print order list and we email you the Amazon link the day it lists. Digital early access works now either way.</p><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Print%20order">Join Print Order List</a></div>
+<div class="card"><h2>Physical Print Order Option</h2><p>Want paper too? A square 8.5 by 8.5 inch print companion edition is coming through Amazon print on demand, fulfilled by Amazon, no inventory pile. Same square cover, made to print. Print pages show the offer and a QR to the Hub, and your digital one time code still governs redemption, so copies cannot be reused. Join the print order list and we email you the Amazon link the day it lists. Digital early access works now either way.</p><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Print%20order">Join Print Order List</a></div>
 <details><summary>What you get, full breakdown</summary><ul>
 <li>Goal for the 2027 edition: 60 to 80 signed Hot Springs businesses and 120 to 200 coupons across restaurants, shops, attractions, and services.</li>
 <li>Savings value counted only from signed offers, goal $600 or more in face value. No business listed before it signs in writing.</li>
