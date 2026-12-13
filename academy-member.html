@@ -338,7 +338,7 @@ a.lk:hover{color:#ffe98a;text-decoration-color:#ffd95e}
     return null;
   }
   function lessonNumber(row, idx) {
-    var n = pick(row, ["lesson_number", "number", "lesson_no", "sort_order", "position"]);
+    var n = pick(row, ["n", "lesson_number", "number", "lesson_no", "sort_order", "position"]);
     n = parseInt(n, 10);
     return isNaN(n) ? idx + 1 : n;
   }

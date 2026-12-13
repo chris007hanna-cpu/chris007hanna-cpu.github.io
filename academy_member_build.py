@@ -41,6 +41,8 @@ def make(fname, title, desc, h1, tag, body):
         h += '<link rel="canonical" href="https://chris007hanna-cpu.github.io/%s">' % fname
     else:
         h = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="https://chris007hanna-cpu.github.io/%s">' % fname, h, count=1)
+    if 'property="og:url"' in h:
+        h = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="https://chris007hanna-cpu.github.io/%s">' % fname, h, count=1)
     page = h + "</head>" + pre_header + '<header><h1>%s</h1><p class="tag">%s</p></header>' % (h1, tag) + body + "<footer>" + footer
     assert "\u2014" not in page and "\u2013" not in page, fname
     assert "og:title" in page and "og:description" in page and "<h1>" in page
@@ -240,7 +242,7 @@ SCRIPT = """
     return null;
   }
   function lessonNumber(row, idx) {
-    var n = pick(row, ["lesson_number", "number", "lesson_no", "sort_order", "position"]);
+    var n = pick(row, ["n", "lesson_number", "number", "lesson_no", "sort_order", "position"]);
     n = parseInt(n, 10);
     return isNaN(n) ? idx + 1 : n;
   }
