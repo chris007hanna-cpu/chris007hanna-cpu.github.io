@@ -61,6 +61,14 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 summary{color:var(--gold2);font-weight:700;cursor:pointer}
 details p,details li{color:#c9d2c7;line-height:1.55;margin-top:8px}details ul{padding-left:18px}
 .note{color:var(--mut);font-size:.92rem;line-height:1.55;margin-top:22px}
+.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.nine div{border:2px dashed #8a6d1c;border-radius:9px;background:#fffdf4;padding:10px 7px;text-align:center;font-size:.78rem;line-height:1.35;color:#6d6244}
+.nine b{display:block;font-family:Oswald,sans-serif;color:#1d1808;font-size:.92rem}
+.nine .top{background:#fdf3cf;border-color:#b8912a}
+.fullmock{border:2px solid #8a6d1c;border-radius:12px;background:linear-gradient(160deg,#fffdf4,#f3ead0);padding:20px;text-align:center;margin-top:12px}
+.fullmock b{font-family:"Playfair Display",serif;font-size:1.7rem;color:#1d1808;display:block}
+.tier{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #c9b978;padding:8px 0;color:#453d27}
+.tier b{color:#1d1808}.tier span{font-family:Oswald,sans-serif;color:#8a6d1c;white-space:nowrap}
 .qr{width:118px;height:118px;background:#fff;padding:7px;border-radius:10px;margin-top:12px}
 </style></head>
 <body><div class="wrap">
@@ -100,13 +108,44 @@ details p,details li{color:#c9d2c7;line-height:1.55;margin-top:8px}details ul{pa
 <section class="sheet"><div class="spread">
 <div class="page left"><div class="kick">Businesses</div><h2>Your page.<br>Your coupons.</h2><p>You pick the offer. You approve the exact wording in writing. Every coupon sends a paying customer to your door, and your coupon works in early access as soon as you sign.</p><div class="stamp">Recruiting Now</div></div>
 <div class="page right"><div class="kick">Page ads and coupons</div><h2>Pricing</h2><ul>
-<li><b>Coupon:</b> $25 each, extra coupons $15 each, 2027 edition.</li>
+<li><b>Shared 9 coupon page:</b> bottom $19, middle $25, top $35. Extra coupons $15 each.</li>
 <li><b>Quarter page ad:</b> $79</li>
 <li><b>Half page ad:</b> $149</li>
 <li><b>Full page ad:</b> $249</li>
 <li><b>Cover:</b> $299, front or back, one each.</li>
-</ul><p style="margin-top:10px">Example: half page plus two coupons is $189 for the edition.</p></div>
+</ul><p style="margin-top:10px">Example: half page plus two coupons is $189. Full page plus two coupons is $289. Top row shared slot plus one extra coupon is $50.</p></div>
 </div></section>
+<!-- Shared 9 coupon page -->
+<section class="sheet"><div class="spread">
+<div class="page left"><div class="kick">Inside pages · Shared</div><h2>9 coupons<br>to a page</h2><p>Shared pages hold nine coupons in a 3 by 3 grid. You buy your slot, pick your offer, approve the exact wording. Top row is seen first, so top row costs more. That is the visibility tier, plain and fair.</p><div class="stamp">From $19</div></div>
+<div class="page right"><div class="kick">Shared page · 9 slots</div>
+<div class="nine">
+<div class="top"><b>TOP ROW</b>Your coupon here<br>$35</div><div class="top"><b>TOP ROW</b>Your coupon here<br>$35</div><div class="top"><b>TOP ROW</b>Your coupon here<br>$35</div>
+<div><b>MIDDLE</b>Your coupon here<br>$25</div><div><b>MIDDLE</b>Your coupon here<br>$25</div><div><b>MIDDLE</b>Your coupon here<br>$25</div>
+<div><b>BOTTOM</b>Your coupon here<br>$19</div><div><b>BOTTOM</b>Your coupon here<br>$19</div><div><b>BOTTOM</b>Your coupon here<br>$19</div>
+</div><p style="margin-top:10px"><small>Slots shown empty on purpose. No business is listed before it signs. Extra coupons $15 each.</small></p></div>
+</div></section>
+<!-- Full page -->
+<section class="sheet"><div class="spread">
+<div class="page left"><div class="kick">Inside pages · Full page</div><h2>Buy the<br>whole page</h2><p>One business, one full page, nobody else on it. Your photo, logo, story, hours, and your coupons right on your page. First pages in your category go to full page buyers.</p><div class="price">$249</div><p>Coupons priced separately, extra coupons $15 each.</p></div>
+<div class="page right"><div class="kick">Full page · Yours alone</div>
+<div class="fullmock"><small>YOUR BUSINESS HERE</small><b>Your Name<br>In Big Letters</b><p>Photo, logo, story, menu or services, hours, address, phone.</p>
+<div class="coupon"><b>Your Coupon Offer</b><small>One time code, works now in early access, valid through Dec 31, 2027.</small></div>
+<div class="coupon"><b>Your Second Coupon</b><small>Add as many as you want, $15 each extra.</small></div></div></div>
+</div></section>
+<!-- Visibility tiers -->
+<section class="sheet"><div class="spread">
+<div class="page left"><div class="kick">Pay for visibility</div><h2>Seen first<br>costs more</h2><p>Every tier gets the digital one time code, category listing, and early access activation as soon as you sign. Higher tiers buy placement: earlier pages, bigger space, top of category, Hub feed post labeled Sponsored.</p><p style="margin-top:10px">No traffic, sales, or redemption numbers promised at any tier.</p></div>
+<div class="page right"><div class="kick">Visibility tiers · 2027 edition</div>
+<div class="tier"><b>Shared page, bottom row</b><span>$19</span></div>
+<div class="tier"><b>Shared page, middle row</b><span>$25</span></div>
+<div class="tier"><b>Shared page, top row</b><span>$35</span></div>
+<div class="tier"><b>Quarter page ad</b><span>$79</span></div>
+<div class="tier"><b>Half page ad</b><span>$149</span></div>
+<div class="tier"><b>Full page, yours alone</b><span>$249</span></div>
+<div class="tier"><b>Cover, front or back</b><span>$299</span></div>
+<div class="tier"><b>Each extra coupon</b><span>$15</span></div>
+</div></div></section>
 <!-- Sell -->
 <section class="sheet"><div class="spread">
 <div class="page left"><div class="kick">Fundraisers</div><h2>Sell it<br>with us</h2><p>Schools, churches, teams, and community groups sell the digital book through the Hub with your own resale code. Buyers pay $30, your group keeps $10 a book. No boxes of books to store.</p></div>
@@ -118,7 +157,7 @@ details p,details li{color:#c9d2c7;line-height:1.55;margin-top:8px}details ul{pa
 
 <div class="grid">
 <div class="card"><h2>Buy Early Access, $30</h2><p>Digital only, bought and sold on the Hot Springs Hub. Coupons activate and work now as businesses sign, valid through December 31, 2027. Full refund within 30 days.</p><a class="btn" href="hot-springs-hub.html">Buy on the Hub</a><a class="btn" href="https://cash.app/$Irish0007/30" target="_blank" rel="noopener">Cash App $30</a><a class="btn btn2" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=chris007hanna%40gmail.com&amp;item_name=Spa%20City%20Deal%20Book%202027%20Early%20Access&amp;amount=30&amp;currency_code=USD" target="_blank" rel="noopener">PayPal $30</a></div>
-<div class="card"><h2>Businesses: Coupons $25</h2><p>$25 per coupon for the 2027 edition, each additional coupon $15. Digital one time code, name, address, phone, hours, category listing. You set the offer, exclusions, and any shorter window.</p><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Coupon%20listing">Reserve a Coupon</a></div>
+<div class="card"><h2>Businesses: Shared 9 Coupon Page</h2><p>Shared pages hold 9 coupons. Bottom row $19, middle row $25, top row $35, each additional coupon $15. Digital one time code, name, address, phone, hours, category listing. You set the offer, exclusions, and any shorter window.</p><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Coupon%20listing">Reserve a Coupon</a></div>
 <div class="card"><h2>Businesses: Page Ads</h2><p>Quarter page $79. Half page $149. Full page $249. Cover $299. Ad page in the digital book with photo and logo, top of category, Hub feed post labeled Sponsored. Coupons priced separately.</p><a class="btn btn2" href="sponsor.html">Sponsor Spots</a><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Page%20ad">Reserve a Page Ad</a></div>
 </div>
 
@@ -132,8 +171,8 @@ details p,details li{color:#c9d2c7;line-height:1.55;margin-top:8px}details ul{pa
 <li>Full refund within 30 days of purchase. After paying, email your receipt to irishandnova@gmail.com for account activation.</li>
 </ul></details>
 <details><summary>Business pricing, full breakdown</summary><ul>
-<li>Coupon: $25 first coupon, $15 each additional, 2027 edition through December 31, 2027. Digital one time code included for every coupon.</li>
-<li>Page ad: quarter $79, half $149, full $249, cover $299. Separate line items. Example half page plus two coupons: $189.</li>
+<li>Shared 9 coupon page: 3 by 3 grid, bottom row $19, middle row $25, top row $35 per coupon slot, $15 each additional coupon, 2027 edition through December 31, 2027. Digital one time code included for every coupon.</li><li>Visibility tiers: shared bottom, middle, top, then quarter page $79, half page $149, full page $249 yours alone, cover $299. Higher tiers buy earlier placement, bigger space, top of category, and a Hub feed post labeled Sponsored at page ad tiers and up.</li>
+<li>Page ad: quarter $79, half $149, full $249, cover $299. Separate line items. Example half page plus two coupons: $189. Full page plus two coupons: $289.</li>
 <li>How it works: reserve now, approve exact offer and ad wording in writing, pay only after written confirmation. Your coupon activates and works in early access as soon as you sign.</li>
 <li>Timeline: recruiting now, early access buyers already buying, edition good through December 31, 2027.</li>
 <li>Fit: restaurants, shops, attractions, services that want local customers. Slow day and weekday only offers welcome.</li>
@@ -151,7 +190,7 @@ details p,details li{color:#c9d2c7;line-height:1.55;margin-top:8px}details ul{pa
 <script>
 (function(){
 var sheets=[].slice.call(document.querySelectorAll('.sheet'));
-var labels=['Cover','How It Works','Inside the Book','Buy Early Access','Businesses','Sell With Us'];
+var labels=['Cover','How It Works','Inside the Book','Buy Early Access','Businesses','Shared 9 Coupon Page','Full Page','Visibility Tiers','Sell With Us'];
 var i=0,dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next'),pageno=document.getElementById('pageno'),book=document.getElementById('book');
 sheets.forEach(function(){var d=document.createElement('i');dots.appendChild(d)});
 function show(n){
