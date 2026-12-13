@@ -4773,6 +4773,8 @@ print("sitemap.xml", len(_urls), "urls; robots.txt written")
 exec(open('academy_lessons_build.py').read())
 # Academy expansion tracks (2026-12-13, Irish ruling, N1413)
 exec(open('academy_tracks_build.py').read())
+# Robin and Billy home hunt (2026-12-13, Irish order)
+exec(open('runyan_homes_build.py').read())
 import glob as _glob_ac
 _ac_urls = sorted(os.path.basename(p) for p in _glob_ac.glob("*.html") if os.path.basename(p) != "404.html")
 _sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
