@@ -64,6 +64,13 @@ h1{font-family:Oswald,sans-serif;font-size:clamp(2rem,6vw,3.2rem);text-align:cen
 .dots{display:flex;gap:7px}.dots i{width:9px;height:9px;border-radius:50%;background:#3a4438;display:block}.dots i.on{background:var(--gold2)}
 .flip{animation:flip .55s ease}
 @keyframes flip{from{transform:rotateY(-14deg) translateX(18px);opacity:.25}to{transform:rotateY(0) translateX(0);opacity:1}}
+.buysell{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:720px;margin:0 auto 22px}
+@media(max-width:640px){.buysell{grid-template-columns:1fr}}
+.buysell a{display:block;text-decoration:none;border-radius:14px;padding:18px 20px;border:2px solid var(--gold)}
+.buysell .buyit{background:linear-gradient(135deg,#8a6d1c,var(--gold2));color:#171003}
+.buysell .sellit{background:#10130f;color:var(--ink)}
+.buysell b{font-family:Oswald,sans-serif;font-size:1.7rem;text-transform:uppercase;display:block;line-height:1.05}
+.buysell span{display:block;margin-top:6px;line-height:1.45;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:19px}
 .card h2{color:var(--gold2);font-size:1.18rem;margin-bottom:7px;font-family:Oswald,sans-serif;letter-spacing:.02em}
@@ -87,8 +94,13 @@ details p,details li{color:#c9d2c7;line-height:1.55;margin-top:8px}details ul{pa
 <body><div class="wrap">
 <nav><a href="index.html">Home</a><a href="hot-springs-hub.html">Hub</a><a href="outreach.html">Outreach</a><a href="roster.html">Roster</a><a href="sponsor.html">Sponsor</a><a href="coupon-book.html">Deal Book</a><a href="search.html">Search</a><a href="contact.html">Contact</a></nav>
 <h1>Spa City Deal Book 2027</h1>
-<p class="tag">Digital now. <b>Square print edition coming.</b> Buy and sell it on the Hot Springs Hub. Flip through it.</p>
+<p class="tag">Digital now. <b>Square print edition coming.</b> Two ways in: <b>buy it</b> and save, or <b>sell it</b> and earn. Flip through it.</p>
 <span class="early">2027 Edition · Early Access Open · Coupons Work Now · Square 8.5 × 8.5 Print Coming</span>
+<div class="buysell" aria-label="Buy it or sell it">
+<a class="buyit" href="#buy-it"><b>Buy It · $30</b><span>For shoppers. Get the digital book, tap Redeem at local businesses, save all through 2027.</span></a>
+<a class="sellit" href="#sell-it"><b>Sell It · Keep $10</b><span>For fundraisers and groups. Sell the book with your own code, keep $10 from every $30 sale.</span></a>
+</div>
+<p class="tag">Businesses: put your coupon or page ad inside it. <a href="#businesses" style="color:var(--gold2);font-weight:800">See business pricing</a>.</p>
 
 <div class="stage"><div class="book" id="book">
 <!-- Cover -->
@@ -120,7 +132,7 @@ details p,details li{color:#c9d2c7;line-height:1.55;margin-top:8px}details ul{pa
 <!-- Buy -->
 <section class="sheet"><div class="spread">
 <div class="page left"><div class="kick">Early access</div><h2>Buy it on<br>the Hub</h2><div class="price">$30</div><p style="margin-top:8px">Buy now and your coupons work as soon as each business signs and its coupon activates in your account. No waiting for launch day. Every coupon added to the 2027 edition is yours, valid through December 31, 2027.</p></div>
-<div class="page right"><div class="kick">Get yours</div><h2>Full refund,<br>30 days</h2><p>Change your mind within 30 days of purchase, full refund. After paying, email your receipt to irishandnova@gmail.com so we activate your account. Put Deal Book in the payment note.</p><p style="margin-top:12px"><a class="btn" href="https://cash.app/$Irish0007/30" target="_blank" rel="noopener">Cash App $30</a><a class="btn btn2" style="color:#8a6d1c;border-color:#8a6d1c" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=chris007hanna%40gmail.com&amp;item_name=Spa%20City%20Deal%20Book%202027%20Early%20Access&amp;amount=30&amp;currency_code=USD" target="_blank" rel="noopener">PayPal $30</a></p><img class="qr" src="assets/qr-hub.png" alt="QR code to the Hot Springs Hub"><p><small>Scan for the Hub. Buy and sell there.</small></p></div>
+<div class="page right"><div class="kick">Get yours</div><h2>Full refund,<br>30 days</h2><p>Change your mind within 30 days of purchase, full refund. After paying, email your receipt to irishandnova@gmail.com so we activate your account. Put Deal Book in the payment note.</p><p style="margin-top:12px"><a class="btn" href="https://cash.app/$Irish0007/30" target="_blank" rel="noopener">Cash App $30</a><a class="btn btn2" style="color:#8a6d1c;border-color:#8a6d1c" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=chris007hanna%40gmail.com&amp;item_name=Spa%20City%20Deal%20Book%202027%20Early%20Access&amp;amount=30&amp;currency_code=USD" target="_blank" rel="noopener">PayPal $30</a></p><img class="qr" src="assets/qr-hub.png" alt="QR code to the Hot Springs Hub"><p><small>Scan for the Hub. Buy it there, or sell it with us there.</small></p></div>
 </div></section>
 <!-- Businesses -->
 <section class="sheet"><div class="spread">
@@ -175,9 +187,10 @@ details p,details li{color:#c9d2c7;line-height:1.55;margin-top:8px}details ul{pa
 <p class="tag" id="pageno">Cover</p>
 
 <div class="grid">
-<div class="card"><h2>Buy Early Access, $30</h2><p>Digital now, bought and sold on the Hot Springs Hub. Square print edition coming. Coupons activate and work now as businesses sign, valid through December 31, 2027. Full refund within 30 days.</p><a class="btn" href="hot-springs-hub.html">Buy on the Hub</a><a class="btn" href="https://cash.app/$Irish0007/30" target="_blank" rel="noopener">Cash App $30</a><a class="btn btn2" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=chris007hanna%40gmail.com&amp;item_name=Spa%20City%20Deal%20Book%202027%20Early%20Access&amp;amount=30&amp;currency_code=USD" target="_blank" rel="noopener">PayPal $30</a></div>
-<div class="card"><h2>Businesses: Shared 9 Coupon Page</h2><p>Shared pages hold 9 coupons. Bottom row $19, middle row $25, top row $35, each additional coupon $15. Digital one time code, name, address, phone, hours, category listing. You set the offer, exclusions, and any shorter window.</p><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Coupon%20listing">Reserve a Coupon</a></div>
+<div class="card" id="buy-it"><h2>Buy It: Early Access, $30</h2><p>Buy the digital book here or on the Hot Springs Hub. Square print edition coming. Coupons activate and work now as businesses sign, valid through December 31, 2027. Full refund within 30 days.</p><a class="btn" href="hot-springs-hub.html">Buy on the Hub</a><a class="btn" href="https://cash.app/$Irish0007/30" target="_blank" rel="noopener">Cash App $30</a><a class="btn btn2" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=chris007hanna%40gmail.com&amp;item_name=Spa%20City%20Deal%20Book%202027%20Early%20Access&amp;amount=30&amp;currency_code=USD" target="_blank" rel="noopener">PayPal $30</a></div>
+<div class="card" id="businesses"><h2>Businesses: Shared 9 Coupon Page</h2><p>Shared pages hold 9 coupons. Bottom row $19, middle row $25, top row $35, each additional coupon $15. Digital one time code, name, address, phone, hours, category listing. You set the offer, exclusions, and any shorter window.</p><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Coupon%20listing">Reserve a Coupon</a></div>
 <div class="card"><h2>Businesses: Page Ads</h2><p>Quarter page $79. Half page $149. Full page $249. Back page $249. Front cover $299. Ad page in the digital book with photo and logo, top of category, Hub feed post labeled Sponsored. Coupons priced separately.</p><a class="btn btn2" href="sponsor.html">Sponsor Spots</a><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Page%20ad">Reserve a Page Ad</a></div>
+<div class="card" id="sell-it"><h2>Sell It: Fundraisers Keep $10</h2><p>Schools, churches, teams, and community groups: sell the Spa City Deal Book 2027 with your own resale code. Buyers pay $30, your group keeps $10 a book. No boxes of books to store, buyers get digital coupons that work now.</p><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Fundraiser%20resale">Start Selling It</a></div>
 </div>
 
 <div class="card"><h2>Physical Print Order Option</h2><p>Want paper too? A square 8.5 by 8.5 inch print companion edition is coming through Amazon print on demand, fulfilled by Amazon, no inventory pile. Same square cover, made to print. Print pages show the offer and a QR to the Hub, and your digital one time code still governs redemption, so copies cannot be reused. Join the print order list and we email you the Amazon link the day it lists. Digital early access works now either way.</p><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Print%20order">Join Print Order List</a></div>
