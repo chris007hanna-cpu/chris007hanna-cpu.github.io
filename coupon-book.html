@@ -1,41 +1,174 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spa City Deal Book 2027 | Irish + Nova Outreach</title><meta name="description" content="Spa City Deal Book 2027 by Irish + Nova: $30 digital only, buy on the Hub, one time phone coupons for local restaurants, shops, attractions, and services.">
+<title>Spa City Deal Book 2027 | Irish + Nova Outreach</title>
+<meta name="description" content="Spa City Deal Book 2027 by Irish + Nova: $30 digital only, buy on the Hub, one time phone coupons for local restaurants, shops, attractions, and services.">
 <meta property="og:type" content="website"><meta property="og:title" content="Spa City Deal Book 2027 | Irish + Nova Outreach"><meta property="og:description" content="Spa City Deal Book 2027 by Irish + Nova: $30 digital only, buy on the Hub, one time phone coupons for local restaurants, shops, attractions, and services.">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}body{background:#090b09;color:#ece9e0;font-family:Barlow,Arial,sans-serif}.wrap{max-width:820px;margin:0 auto;padding:26px 20px 52px}nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}nav a{color:#a3b5a4;text-decoration:none;padding:7px 13px;border:1px solid #2c352a;border-radius:999px;text-transform:uppercase;font-size:.84rem}nav a:hover{color:#ffd95e;border-color:#d4af37}h1{font-size:2.3rem;text-align:center;color:#fff}.tag{text-align:center;color:#a3b5a4;margin:8px 0 24px}.tag b{color:#d4af37}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:#10130f;border:1px solid #2c352a;border-radius:14px;padding:18px}.card h2{color:#ffd95e;font-size:1.15rem;margin-bottom:6px}.card p,.card li{color:#c9d2c7;line-height:1.45}.card ul{padding-left:18px}.btn{display:inline-block;margin:12px 8px 0 0;background:#d4af37;color:#111;font-weight:800;text-decoration:none;padding:11px 18px;border-radius:999px}.btn2{background:transparent;color:#ffd95e;border:1px solid #d4af37}.note{color:#a3b5a4;font-size:.92rem;line-height:1.5;margin-top:20px}details{background:#10130f;border:1px solid #2c352a;border-radius:14px;padding:16px 18px;margin-top:12px}summary{color:#ffd95e;font-weight:700;cursor:pointer}details p,details li{color:#c9d2c7;line-height:1.5;margin-top:8px}details ul{padding-left:18px}</style></head>
-<body><div class="wrap"><nav><a href="index.html">Home</a><a href="hot-springs-hub.html">Hub</a><a href="outreach.html">Outreach</a><a href="roster.html">Roster</a><a href="sponsor.html">Sponsor</a><a href="coupon-book.html">Coupon Book</a><a href="search.html">Search</a><a href="contact.html">Contact</a></nav>
-<h1>Spa City Deal Book 2027</h1><p class="tag">Digital only. <b>2027 edition, early access open.</b> Coupons work now as businesses sign.</p>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#d4af37;--gold2:#ffd95e;--ink:#ece9e0;--mut:#a3b5a4;--card:#10130f;--line:#2c352a}
+body{background:radial-gradient(1100px 600px at 50% -10%,#2a2410 0%,#141810 45%,#090b09 100%);color:var(--ink);font-family:Barlow,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px 56px}
+nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+nav a{color:var(--mut);text-decoration:none;padding:7px 13px;border:1px solid var(--line);border-radius:999px;text-transform:uppercase;font-size:.82rem;letter-spacing:.04em}
+nav a:hover{color:var(--gold2);border-color:var(--gold)}
+h1{font-family:Oswald,sans-serif;font-size:clamp(2rem,6vw,3.2rem);text-align:center;color:#fff;letter-spacing:.01em}
+.tag{text-align:center;color:var(--mut);margin:8px 0 6px;font-size:1.08rem}.tag b{color:var(--gold)}
+.early{display:block;width:fit-content;margin:12px auto 22px;background:linear-gradient(90deg,#8a6d1c,var(--gold),#8a6d1c);color:#141003;font-weight:800;padding:8px 18px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+/* Flip book */
+.stage{perspective:1800px;margin:8px auto 10px;max-width:880px}
+.book{position:relative;margin:0 auto;width:min(880px,96vw);aspect-ratio:16/10.4;filter:drop-shadow(0 30px 50px rgba(0,0,0,.65))}
+@media(max-width:640px){.book{aspect-ratio:4/5.1}}
+.sheet{position:absolute;inset:0;display:none}
+.sheet.on{display:block}
+.spread{display:grid;grid-template-columns:1fr 1fr;height:100%;border-radius:14px;overflow:hidden;border:1px solid #4a3f1d;background:#f7f1dd;color:#221d10}
+@media(max-width:640px){.spread{grid-template-columns:1fr}}
+.page{padding:clamp(16px,3.4vw,34px);position:relative;overflow:hidden}
+.page.left{background:linear-gradient(100deg,#efe5c8,#f9f4e2 70%);box-shadow:inset -28px 0 34px -22px rgba(90,70,20,.55)}
+.page.right{background:linear-gradient(260deg,#efe5c8,#fbf6e6 70%);box-shadow:inset 28px 0 34px -22px rgba(90,70,20,.55)}
+@media(max-width:640px){.page.left{display:none}}
+.kick{text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:800;color:#8a6d1c}
+.page h2{font-family:"Playfair Display",serif;font-size:clamp(1.5rem,4vw,2.5rem);line-height:1.05;margin:8px 0 10px;color:#1d1808}
+.page p{line-height:1.55;color:#453d27;font-size:clamp(.95rem,2vw,1.05rem)}
+.page ul{padding-left:19px;line-height:1.6;color:#453d27}
+.price{font-family:Oswald,sans-serif;font-size:clamp(2.4rem,6vw,4rem);color:#8a6d1c;line-height:1}
+.coupon{border:2px dashed #8a6d1c;border-radius:12px;padding:16px;margin-top:14px;background:#fffdf4;position:relative}
+.coupon:before,.coupon:after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#f3ead0;border:2px dashed #8a6d1c}
+.coupon:before{left:-13px}.coupon:after{right:-13px}
+.coupon b{font-family:Oswald,sans-serif;font-size:1.25rem;color:#1d1808}
+.coupon small{display:block;color:#6d6244;margin-top:5px;line-height:1.45}
+.stamp{display:inline-block;transform:rotate(-7deg);border:3px solid #1e7a46;color:#1e7a46;font-weight:800;text-transform:uppercase;letter-spacing:.12em;padding:5px 12px;border-radius:8px;margin-top:14px}
+.cover{background:radial-gradient(700px 500px at 50% 0%,#3d3414,#171a12 65%);color:#f5edd2;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%;padding:30px;border-radius:14px;border:2px solid var(--gold)}
+.cover .kick{color:var(--gold2)}
+.cover h2{font-family:"Playfair Display",serif;font-size:clamp(2.2rem,7vw,4.4rem);line-height:.98;color:#fff}
+.cover h2 em{color:var(--gold2)}
+.cover p{color:#d8cfb2;max-width:520px;line-height:1.55}
+.cover .yr{font-family:Oswald,sans-serif;font-size:1.4rem;letter-spacing:.5em;color:var(--gold)}
+.controls{display:flex;align-items:center;justify-content:center;gap:14px;margin:16px 0 6px}
+.controls button{background:transparent;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:11px 22px;font-weight:800;cursor:pointer;font-size:1rem}
+.controls button:hover{background:var(--gold);color:#141003}
+.controls button:disabled{opacity:.3;cursor:default;background:transparent;color:var(--gold2)}
+.dots{display:flex;gap:7px}.dots i{width:9px;height:9px;border-radius:50%;background:#3a4438;display:block}.dots i.on{background:var(--gold2)}
+.flip{animation:flip .55s ease}
+@keyframes flip{from{transform:rotateY(-14deg) translateX(18px);opacity:.25}to{transform:rotateY(0) translateX(0);opacity:1}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:19px}
+.card h2{color:var(--gold2);font-size:1.18rem;margin-bottom:7px;font-family:Oswald,sans-serif;letter-spacing:.02em}
+.card p,.card li{color:#c9d2c7;line-height:1.5}.card ul{padding-left:18px}
+.btn{display:inline-block;margin:12px 8px 0 0;background:var(--gold);color:#111;font-weight:800;text-decoration:none;padding:11px 18px;border-radius:999px}
+.btn2{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px}
+summary{color:var(--gold2);font-weight:700;cursor:pointer}
+details p,details li{color:#c9d2c7;line-height:1.55;margin-top:8px}details ul{padding-left:18px}
+.note{color:var(--mut);font-size:.92rem;line-height:1.55;margin-top:22px}
+.qr{width:118px;height:118px;background:#fff;padding:7px;border-radius:10px;margin-top:12px}
+</style></head>
+<body><div class="wrap">
+<nav><a href="index.html">Home</a><a href="hot-springs-hub.html">Hub</a><a href="outreach.html">Outreach</a><a href="roster.html">Roster</a><a href="sponsor.html">Sponsor</a><a href="coupon-book.html">Deal Book</a><a href="search.html">Search</a><a href="contact.html">Contact</a></nav>
+<h1>Spa City Deal Book 2027</h1>
+<p class="tag">Digital only. <b>Buy and sell it on the Hot Springs Hub.</b> Flip through it.</p>
+<span class="early">2027 Edition · Early Access Open · Coupons Work Now</span>
+
+<div class="stage"><div class="book" id="book">
+<!-- Cover -->
+<section class="sheet on"><div class="cover">
+<div class="kick">Irish + Nova Outreach presents</div>
+<h2>Spa City<br><em>Deal Book</em></h2>
+<div class="yr">2 0 2 7</div>
+<p>One time phone coupons for Hot Springs restaurants, shops, attractions, and services. Tap Redeem at the register, show the code, coupon burns.</p>
+<div class="price">$30</div>
+<p>Digital only. Early access open now.</p>
+</div></section>
+<!-- How -->
+<section class="sheet"><div class="spread">
+<div class="page left"><div class="kick">How it works</div><h2>Tap. Show.<br>Save.</h2><p>Your coupons live in your account, tied to your email and phone. No shared code, no PDF to copy, no paper book to lose.</p><div class="stamp">Works Now</div></div>
+<div class="page right"><div class="kick">At the register</div><h2>One time codes</h2><ul><li>Tap Redeem at the business.</li><li>A QR code rotates every 30 seconds, with a six digit code under it.</li><li>Cashier scans or types it. We check right business, in date, unused, then burn it permanently.</li><li>Screenshot is dead in 30 seconds. Used coupon can never redeem twice.</li><li>Multi use coupons, when a business marks them that way, stay until expiry.</li></ul></div>
+</div></section>
+<!-- Example coupons -->
+<section class="sheet"><div class="spread">
+<div class="page left"><div class="kick">Inside the book</div><h2>Real local deals</h2><p>Goal for the 2027 edition: 60 to 80 signed Hot Springs businesses, 120 to 200 coupons. Savings counted only from signed offers, goal $600 or more in face value. No business is listed before it signs.</p><p style="margin-top:10px">Examples of coupon types businesses pick from, shown as examples only:</p></div>
+<div class="page right"><div class="kick">Example coupons</div>
+<div class="coupon"><b>Buy One Get One Free</b><small>Example only. Dine in, with entree purchase. One per table. Exclusions shown on the real coupon.</small></div>
+<div class="coupon"><b>$5 Off $25</b><small>Example only. Or free appetizer or dessert with a minimum spend, percent off with a cap, first visit special.</small></div>
+</div></div></section>
+<!-- Buy -->
+<section class="sheet"><div class="spread">
+<div class="page left"><div class="kick">Early access</div><h2>Buy it on<br>the Hub</h2><div class="price">$30</div><p style="margin-top:8px">Buy now and your coupons work as soon as each business signs and its coupon activates in your account. No waiting for launch day. Every coupon added to the 2027 edition is yours, valid through December 31, 2027.</p></div>
+<div class="page right"><div class="kick">Get yours</div><h2>Full refund,<br>30 days</h2><p>Change your mind within 30 days of purchase, full refund. After paying, email your receipt to irishandnova@gmail.com so we activate your account. Put Deal Book in the payment note.</p><p style="margin-top:12px"><a class="btn" href="https://cash.app/$Irish0007/30" target="_blank" rel="noopener">Cash App $30</a><a class="btn btn2" style="color:#8a6d1c;border-color:#8a6d1c" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=chris007hanna%40gmail.com&amp;item_name=Spa%20City%20Deal%20Book%202027%20Early%20Access&amp;amount=30&amp;currency_code=USD" target="_blank" rel="noopener">PayPal $30</a></p><img class="qr" src="assets/qr-hub.png" alt="QR code to the Hot Springs Hub"><p><small>Scan for the Hub. Buy and sell there.</small></p></div>
+</div></section>
+<!-- Businesses -->
+<section class="sheet"><div class="spread">
+<div class="page left"><div class="kick">Businesses</div><h2>Your page.<br>Your coupons.</h2><p>You pick the offer. You approve the exact wording in writing. Every coupon sends a paying customer to your door, and your coupon works in early access as soon as you sign.</p><div class="stamp">Recruiting Now</div></div>
+<div class="page right"><div class="kick">Page ads and coupons</div><h2>Pricing</h2><ul>
+<li><b>Coupon:</b> $25 each, extra coupons $15 each, 2027 edition.</li>
+<li><b>Quarter page ad:</b> $79</li>
+<li><b>Half page ad:</b> $149</li>
+<li><b>Full page ad:</b> $249</li>
+<li><b>Cover:</b> $299, front or back, one each.</li>
+</ul><p style="margin-top:10px">Example: half page plus two coupons is $189 for the edition.</p></div>
+</div></section>
+<!-- Sell -->
+<section class="sheet"><div class="spread">
+<div class="page left"><div class="kick">Fundraisers</div><h2>Sell it<br>with us</h2><p>Schools, churches, teams, and community groups sell the digital book through the Hub with your own resale code. Buyers pay $30, your group keeps $10 a book. No boxes of books to store.</p></div>
+<div class="page right"><div class="kick">Join</div><h2>Sign up today</h2><p>Businesses, fundraisers, and early access buyers, start here. Written confirmation before any business payment, exact offer approved by you first.</p><p style="margin-top:12px"><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Business%20sign%20up">Business Sign Up</a><a class="btn btn2" style="color:#8a6d1c;border-color:#8a6d1c" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Fundraiser%20resale">Fundraiser Resale</a></p></div>
+</div></section>
+</div></div>
+<div class="controls"><button id="prev" type="button">‹ Back</button><span class="dots" id="dots"></span><button id="next" type="button">Flip ›</button></div>
+<p class="tag" id="pageno">Cover</p>
+
 <div class="grid">
-<div class="card"><h2>Digital Coupon Book</h2><p><b style="color:#ffd95e">$30, digital only</b></p><p>The whole book on your phone, bought and sold right here through the Hot Springs Hub. Every coupon is a one time code in your account. At the register you tap Redeem, show the rotating QR code or the six digit code, the cashier scans or types it, and the coupon burns. Screenshots do not work and a used coupon can never redeem twice. Some coupons may be marked multi use by the business, and those stay in your book until expiry.</p><a class="btn" href="hot-springs-hub.html">Buy on the Hub</a><a class="btn btn2" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%20waitlist%3A%20Digital">Join the waitlist</a><p style="margin-top:10px"><b>Early access:</b> buy now on the Hub and your coupons work as soon as each business signs and its coupon activates in your account. No waiting for launch day. Recruiting is open now and coupons are added as businesses sign in writing, goal 60 to 80 businesses. Early access buyers keep every coupon added to the 2027 edition, valid through December 31, 2027. Full refund within 30 days of purchase if you change your mind.</p><p style="margin-top:10px"><a class="btn" href="https://cash.app/$Irish0007/30" target="_blank" rel="noopener">Cash App $30 Early Access</a><a class="btn btn2" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=chris007hanna%40gmail.com&amp;item_name=Spa%20City%20Deal%20Book%202027%20Early%20Access&amp;amount=30&amp;currency_code=USD" target="_blank" rel="noopener">PayPal $30 Early Access</a></p><p style="margin-top:8px">After paying, email your receipt to irishandnova@gmail.com so we activate your account. Put Deal Book in the payment note.</p></div>
-<div class="card"><h2>Sell It With Us</h2><p><b style="color:#ffd95e">Fundraiser resale, digital</b></p><p>Schools, churches, teams, and community groups sell the digital book through the Hub with your own resale code. Buyers pay $30, your group keeps $10 a book. Written terms before any group order, no boxes of books to store.</p><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Fundraiser%20resale">Ask about resale</a></div>
-<div class="card"><h2>Businesses Sell Here</h2><p>Your coupons and page ad live in the digital book and on the Hub. Coupon $25 each, extra coupons $15 each. Page ads $79 to $249, cover $299. Details below.</p><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Business%20sign%20up">Sign up your business</a></div>
+<div class="card"><h2>Buy Early Access, $30</h2><p>Digital only, bought and sold on the Hot Springs Hub. Coupons activate and work now as businesses sign, valid through December 31, 2027. Full refund within 30 days.</p><a class="btn" href="hot-springs-hub.html">Buy on the Hub</a><a class="btn" href="https://cash.app/$Irish0007/30" target="_blank" rel="noopener">Cash App $30</a><a class="btn btn2" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=chris007hanna%40gmail.com&amp;item_name=Spa%20City%20Deal%20Book%202027%20Early%20Access&amp;amount=30&amp;currency_code=USD" target="_blank" rel="noopener">PayPal $30</a></div>
+<div class="card"><h2>Businesses: Coupons $25</h2><p>$25 per coupon for the 2027 edition, each additional coupon $15. Digital one time code, name, address, phone, hours, category listing. You set the offer, exclusions, and any shorter window.</p><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Coupon%20listing">Reserve a Coupon</a></div>
+<div class="card"><h2>Businesses: Page Ads</h2><p>Quarter page $79. Half page $149. Full page $249. Cover $299. Ad page in the digital book with photo and logo, top of category, Hub feed post labeled Sponsored. Coupons priced separately.</p><a class="btn btn2" href="sponsor.html">Sponsor Spots</a><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Page%20ad">Reserve a Page Ad</a></div>
 </div>
+
 <details><summary>What you get, full breakdown</summary><ul>
-<li>Goal for edition one: 60 to 80 signed Hot Springs businesses and 120 to 200 coupons across restaurants, shops, attractions, and services.</li>
-<li>Savings value is counted only from signed offers. The goal is $600 or more in face value. No business is listed before it signs.</li>
+<li>Goal for the 2027 edition: 60 to 80 signed Hot Springs businesses and 120 to 200 coupons across restaurants, shops, attractions, and services.</li>
+<li>Savings value counted only from signed offers, goal $600 or more in face value. No business listed before it signs in writing.</li>
+<li>Early access open now. Coupons activate in your account as each business signs and work immediately, valid through December 31, 2027 unless a coupon shows a shorter window.</li>
 <li>Coupon types: buy one get one, free appetizer or dessert with a minimum spend, percent off with a cap, dollars off over a threshold, first visit specials.</li>
-<li>Every coupon shows its own rules: exclusions, one per visit, dine in or takeout, and expiry. 2027 edition coupons are valid through December 31, 2027, unless a coupon shows a shorter window.</li>
-<li>Early access is open now. Coupons activate in your account as each business signs in writing and work immediately, valid through December 31, 2027. Full refund within 30 days of purchase.</li>
-<li>Fit: locals who eat out, families, visitors staying a week or more, and gift buyers. Skip it if you never use coupons, the value only pays when you redeem.</li>
+<li>Every coupon shows its own rules: exclusions, one per visit, dine in or takeout, expiry.</li>
+<li>Fit: locals who eat out, families, visitors staying a week or more, gift buyers. Skip it if you never use coupons.</li>
+<li>Full refund within 30 days of purchase. After paying, email your receipt to irishandnova@gmail.com for account activation.</li>
+</ul></details>
+<details><summary>Business pricing, full breakdown</summary><ul>
+<li>Coupon: $25 first coupon, $15 each additional, 2027 edition through December 31, 2027. Digital one time code included for every coupon.</li>
+<li>Page ad: quarter $79, half $149, full $249, cover $299. Separate line items. Example half page plus two coupons: $189.</li>
+<li>How it works: reserve now, approve exact offer and ad wording in writing, pay only after written confirmation. Your coupon activates and works in early access as soon as you sign.</li>
+<li>Timeline: recruiting now, early access buyers already buying, edition good through December 31, 2027.</li>
+<li>Fit: restaurants, shops, attractions, services that want local customers. Slow day and weekday only offers welcome.</li>
+<li>Exclusions: no medical claims, no credit repair, no gambling, no adult offers. Drink offers wait on an Arkansas rules check, food offers default for bars and the winery. Paid placements labeled Sponsored. No traffic, sales, or redemption numbers promised. If the edition does not launch, business payments refunded in full.</li>
 </ul></details>
 <details><summary>How digital redemption works</summary><ul>
-<li>Your coupons live in your account, tied to your email and phone. There is no shared code and no PDF to copy.</li>
-<li>Tap Redeem at the business. A QR code rotates every 30 seconds, with a six digit code under it for registers without a scanner.</li>
-<li>The cashier scans or types the code. Our system checks it is the right business, in date, and unused, then burns it permanently.</li>
-<li>Used, expired, or wrong business codes show red with the reason. A screenshot is dead in 30 seconds.</li>
+<li>Coupons live in your account, tied to email and phone. No shared code, no PDF to copy.</li>
+<li>Tap Redeem at the business. QR rotates every 30 seconds, six digit code under it.</li>
+<li>Cashier scans or types it. System checks right business, in date, unused, then burns it permanently.</li>
+<li>Used, expired, or wrong business shows red with the reason.</li>
 </ul></details>
-<h2 style="text-align:center;color:#fff;margin:28px 0 6px">Businesses: Page Ads and Coupons</h2><p class="tag">You pick the offer. <b>You approve the exact wording in writing.</b> Every coupon sends a paying customer to your door.</p>
-<div class="grid">
-<div class="card"><h2>Coupon Listing</h2><p><b style="color:#ffd95e">$25 per coupon, per edition</b></p><p>Each additional coupon for the same business is $15. One coupon means one offer, issued as a digital one time code in the book and on the Hub, with your name, address, phone, hours, and category listing. Coupons work now in early access and run through December 31, 2027. You set the offer, exclusions, and any shorter window, for example weekdays only.</p><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Coupon%20listing">Reserve a coupon</a></div>
-<div class="card"><h2>Page Ads</h2><p><b style="color:#ffd95e">Quarter page $79. Half page $149. Full page $249.</b></p><p>Your ad page in the digital book, with photo and logo, top placement in your category in digital, and a Hub feed post labeled Sponsored. Coupons are priced separately above, so you can run one coupon or several with any ad size. Cover spots are $299, front or back, one each.</p><a class="btn btn2" href="sponsor.html">See sponsor spots</a><a class="btn" href="mailto:irishandnova@gmail.com?subject=Spa%20City%20Deal%20Book%202027%3A%20Page%20ad">Reserve a page ad</a></div>
+
+<p class="note">Honest terms: coupons have no cash value. One coupon per visit unless the coupon says otherwise. Expiry and exclusions shown on every coupon. Digital codes are one time use and tied to the buyer account, multi use only where a business marks it. Early access buyers get a full refund within 30 days of purchase. Businesses approve their exact offer in writing before anything publishes, pay only after written confirmation, and paid placements are labeled Sponsored. If the edition does not launch, business payments for that edition are refunded in full. No savings total claimed until offers are signed. Irish + Nova Outreach is a volunteer community initiative, not a nonprofit, and claims no affiliation with the businesses listed.</p>
 </div>
-<details><summary>Business pricing, full breakdown</summary><ul>
-<li>Coupon: $25 for the first coupon, $15 for each additional coupon, for the 2027 edition, valid through December 31, 2027. Digital one time code included for every coupon.</li>
-<li>Page ad: quarter page $79, half page $149, full page $249, cover $299. Page ads and coupons are separate line items. Example: half page ad plus two coupons is $149 plus $25 plus $15, total $189 for the edition.</li>
-<li>How it works: reserve now, approve your exact offer and ad wording in writing, and pay only after written confirmation. Presales to buyers open only after at least 40 businesses are signed. If the edition does not launch, business payments for that edition are refunded in full.</li>
-<li>Timeline: recruiting now, early access open now, your coupon activates as soon as you sign and works immediately, edition good through December 31, 2027.</li>
-<li>Fit: restaurants, shops, attractions, and services that want local customers through the door. You control the offer, so slow day and weekday only offers are welcome.</li>
-<li>Exclusions: no medical claims, no credit repair, no gambling, no adult offers. Drink offers wait on an Arkansas rules check, food offers are the default for bars and the winery. Paid placements are labeled Sponsored or Featured, and no traffic, sales, or redemption numbers are promised.</li>
-</ul></details>
-<p class="note">Honest terms: coupons have no cash value. One coupon per visit unless the coupon says otherwise. Expiry and exclusions are shown on every coupon. Digital codes are one time use and tied to the buyer account. Early access buyers get a full refund within 30 days of purchase. Businesses approve their exact offer in writing before anything publishes, pay only after written confirmation, and paid placements are labeled Sponsored or Featured. If the edition does not launch, business payments for that edition are refunded in full. No savings total is claimed until offers are signed. Irish + Nova Outreach is a volunteer community initiative, not a nonprofit, and claims no affiliation with the businesses listed.</p>
-</div></body></html>
+<script>
+(function(){
+var sheets=[].slice.call(document.querySelectorAll('.sheet'));
+var labels=['Cover','How It Works','Inside the Book','Buy Early Access','Businesses','Sell With Us'];
+var i=0,dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next'),pageno=document.getElementById('pageno'),book=document.getElementById('book');
+sheets.forEach(function(){var d=document.createElement('i');dots.appendChild(d)});
+function show(n){
+ i=Math.max(0,Math.min(sheets.length-1,n));
+ sheets.forEach(function(s,k){s.classList.toggle('on',k===i)});
+ [].slice.call(dots.children).forEach(function(d,k){d.classList.toggle('on',k===i)});
+ prev.disabled=i===0;next.disabled=i===sheets.length-1;
+ pageno.textContent=labels[i]+' · '+(i+1)+' of '+sheets.length;
+ book.classList.remove('flip');void book.offsetWidth;book.classList.add('flip');
+}
+prev.onclick=function(){show(i-1)};next.onclick=function(){show(i+1)};
+book.addEventListener('click',function(e){if(e.target.closest('a,button'))return;var r=book.getBoundingClientRect();show(e.clientX>r.left+r.width/2?i+1:i-1)});
+var tx=null;
+book.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+book.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>45)show(dx<0?i+1:i-1);tx=null},{passive:true});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+show(0);
+})();
+</script>
+</body></html>
