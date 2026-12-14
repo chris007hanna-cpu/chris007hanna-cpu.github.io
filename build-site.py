@@ -4854,3 +4854,12 @@ _sc_anchor = '<a class="lookbtn" href="preview-ai-prompts-photographers.html">&#
 if "sampler-card-photographers" not in _sc_h and _sc_h.count(_sc_anchor) == 1:
     open("shop.html", "w", encoding="utf-8").write(_sc_h.replace(_sc_anchor, _sc_anchor + _sc_card, 1))
     print("sampler card added to shop.html")
+
+
+# ---- Free sampler card, Short-Form Video (2026-12-14, hero pack priority) ----
+_sf_card = '<!-- sampler-card-short-form-video --><div class="book srow" style="text-align:left"><div class="bt"><a class="pvlink" href="https://ko-fi.com/s/ce7dab2095">Free Sampler, 5 AI Prompts for Short-Form Video</a></div><div class="tp" style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.25rem;margin-top:4px">FREE</div><p class="bkblurb">New to AI? Start here. Five basic prompts with plain language teaching: a scroll stopping hook, a 45 second script, captions that work on mute, a week of video ideas, and a comment reply video. Share it freely. The full pack has 54 prompts for $19.</p><div class="s" style="color:#9fb3a1;font-size:.9rem;margin-top:2px">8 page PDF, instant download, no email needed to read it. No promise of views, followers, or income.</div><a class="lookbtn" href="https://ko-fi.com/s/ce7dab2095">Get the free sampler</a></div>'
+_sf_h = open("shop.html", encoding="utf-8").read()
+_sf_anchor = 'Hooks, scripts, captions and content calendars for Reels, TikTok and Shorts. Full details on Gumroad.</div></div>'
+if "sampler-card-short-form-video" not in _sf_h and _sf_h.count(_sf_anchor) == 1:
+    open("shop.html", "w", encoding="utf-8").write(_sf_h.replace(_sf_anchor, _sf_anchor + _sf_card, 1))
+    print("short-form sampler card added to shop.html")
