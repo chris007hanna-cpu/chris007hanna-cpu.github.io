@@ -4863,3 +4863,12 @@ _sf_anchor = 'Hooks, scripts, captions and content calendars for Reels, TikTok a
 if "sampler-card-short-form-video" not in _sf_h and _sf_h.count(_sf_anchor) == 1:
     open("shop.html", "w", encoding="utf-8").write(_sf_h.replace(_sf_anchor, _sf_anchor + _sf_card, 1))
     print("short-form sampler card added to shop.html")
+
+
+# ---- Free sampler card, YouTubers and Podcasters (2026-12-14, hero pack priority) ----
+_yt_card = '<!-- sampler-card-youtubers-podcasters --><div class="book srow" style="text-align:left"><div class="bt"><a class="pvlink" href="https://ko-fi.com/s/2c328dab62">Free Sampler, 5 AI Prompts for YouTubers and Podcasters</a></div><div class="tp" style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.25rem;margin-top:4px">FREE</div><p class="bkblurb">New to AI? Start here. Five basic prompts with plain language teaching: 10 honest title options, a 30 second cold open, podcast show notes from your notes, 5 clip moments from a long episode, and a community post with replies. Share it freely. The full pack has 54 prompts for $19.</p><div class="s" style="color:#9fb3a1;font-size:.9rem;margin-top:2px">8 page PDF, instant download, no email needed to read it. No promise of views, subscribers, or income.</div><a class="lookbtn" href="https://ko-fi.com/s/2c328dab62">Get the free sampler</a></div>'
+_yt_h = open("shop.html", encoding="utf-8").read()
+_yt_anchor = 'Titles, scripts, show notes and clip plans that grow a channel honestly. Full details on Gumroad.</div></div>'
+if "sampler-card-youtubers-podcasters" not in _yt_h and _yt_h.count(_yt_anchor) == 1:
+    open("shop.html", "w", encoding="utf-8").write(_yt_h.replace(_yt_anchor, _yt_anchor + _yt_card, 1))
+    print("youtubers sampler card added to shop.html")
