@@ -77,7 +77,7 @@ TRACKS = [
   "People breaking into IT support, networking, and security roles.",
   "Hardware, operating systems, networking, and security fundamentals with hands on labs in plain language and practice questions.",
   "Track by track in demand order once the wave opens.",
-  "The classic IT entry ladder, our CBT Nuggets style breadth in tech.",
+  "The classic IT entry ladder, our full breadth in tech.",
   "Official exams and fees through CompTIA. No exam dumps, ever."),
  ("CISCO, MICROSOFT, AND APPLE PREP", "COMING, TECH WAVE",
   "Network, systems, and support staff aiming at vendor certifications.",
