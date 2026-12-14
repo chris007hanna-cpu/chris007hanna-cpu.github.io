@@ -4810,3 +4810,37 @@ for _p in sorted(_glob_seo2.glob("*.html")):
         open(_p, "w", encoding="utf-8").write(_h)
         _seo_fixed += 1
 print("seo post pass canonical/og:url/twitter on", _seo_fixed, "pages")
+
+# ---- Internal linking 35/35 post pass (2026-12-14, Board Session 17) ----
+# 7 source pages x 5 tailored targets. Idempotent via marker comment.
+_il_labels = {
+    "academy-tracks.html": ("Academy Tracks", "See every learning track in the Irish + Nova Academy."),
+    "academy-lesson-01.html": ("Academy Lesson 1", "Start with the first Academy lesson."),
+    "bookkeeping.html": ("Bookkeeping", "Monthly bookkeeping, cleanup, and reports for small business."),
+    "hot-springs-hub.html": ("Hot Springs Hub", "Local businesses, deals, and community listings in Hot Springs."),
+    "shop.html": ("Shop", "Books, prompt packs, and digital products, direct from us."),
+    "services.html": ("Services", "Hire Irish + Nova for bookkeeping, AI setup, and more."),
+    "ai-adoption.html": ("AI Adoption", "Practical AI setup help for small teams."),
+    "academy.html": ("The Academy", "AI lessons and career tracks, built to be used."),
+}
+_il_matrix = {
+    "index.html": ["academy-tracks.html", "academy-lesson-01.html", "bookkeeping.html", "hot-springs-hub.html", "shop.html"],
+    "shop.html": ["bookkeeping.html", "academy-tracks.html", "academy-lesson-01.html", "services.html", "hot-springs-hub.html"],
+    "services.html": ["bookkeeping.html", "academy-tracks.html", "shop.html", "hot-springs-hub.html", "academy-lesson-01.html"],
+    "academy.html": ["academy-tracks.html", "academy-lesson-01.html", "bookkeeping.html", "shop.html", "ai-adoption.html"],
+    "ai-adoption.html": ["academy-tracks.html", "academy-lesson-01.html", "bookkeeping.html", "services.html", "shop.html"],
+    "books.html": ["academy-lesson-01.html", "academy-tracks.html", "shop.html", "bookkeeping.html", "academy.html"],
+    "apps.html": ["academy-tracks.html", "academy-lesson-01.html", "shop.html", "services.html", "hot-springs-hub.html"],
+}
+_il_marker = "<!-- internal-linking-35 -->"
+for _il_src, _il_targets in _il_matrix.items():
+    _il_h = open(_il_src, encoding="utf-8").read()
+    if _il_marker in _il_h or _il_h.count("<footer>") != 1:
+        continue
+    _il_cards = "".join(
+        '<a class="card" href="%s"><div class="t">%s</div><div class="s">%s</div></a>' % (_t, _il_labels[_t][0], _il_labels[_t][1])
+        for _t in _il_targets
+    )
+    _il_block = _il_marker + '<div class="sec">Keep exploring</div><div class="row">' + _il_cards + "</div>"
+    open(_il_src, "w", encoding="utf-8").write(_il_h.replace("<footer>", _il_block + "<footer>", 1))
+    print("internal linking block added to", _il_src)
