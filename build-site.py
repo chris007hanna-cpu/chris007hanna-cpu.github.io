@@ -1712,12 +1712,13 @@ DETAILS.update({
  ["Nothing is ordered from this card: each service is scoped on the Virtual Services page first"],
  how=["Open the Virtual Services page for the full breakdown of each service.", "Message us with the job.", "We confirm the package and price with you, then we do the work."]),
 # ================= VIRTUAL =================
-('*','AUDIOBOOK-PRODUCTION'): _D(
- ["Your book professionally narrated", "Mastered, ACX-ready files", "Handled end to end", "Produced with the exact pipeline behind our 16 audiobooks"],
- "Authors with a finished book that needs an audio edition.",
- ["Writing or editing the book (see Become an Author)", "Your own ACX or Audible account setup"],
- price="From $149 per finished hour",
- timeline="Priced per finished hour of audio: we confirm your total from your word count before we start."),
+('*','AUDIOBOOK-PRODUCTION-SAMPLE-FIRST'): _D(
+ ["Free 3 minute sample first: send one chapter you own the rights to and hear your book before you pay anything", "Full production from $149 per finished hour, quoted in writing from your word count", "AI narration, disclosed plainly up front and in every delivery", "Mastered audio files delivered direct to you", "Produced with the exact pipeline behind our 17 audiobooks"],
+ "Authors with a finished book that needs an audio edition and who want to hear it before committing.",
+ ["Writing or editing the book (see Become an Author)", "Platform acceptance: you confirm your chosen platform accepts AI narration before you pay. We make no ACX or Audible acceptance promise", "Your platform account setup and uploads"],
+ price="Free 3 minute sample. Full production from $149 per finished hour",
+ timeline="Samples are capped at 2 per week, first confirmed first served. Full production is priced per finished hour of audio: we confirm your total and delivery date in writing before we start.",
+ how=["Send one chapter you own the rights to, with the rights attestation on our Audiobook Sample page.", "We return your free 3 minute sample with plain AI narration disclosure.", "Love it? We quote the full book in writing from your word count, from $149 per finished hour.", "You confirm your chosen platform accepts AI narration, then pay by PayPal or Cash App. We produce and deliver the mastered files direct to you."]),
 ('*','BECOME-AN-AUTHOR'): _D(
  ["A book with your name on it", "We write it with you", "Formatted for Amazon", "Cover designed", "Walked onto Amazon through Hanna Press"],
  "Founders and professionals who want the authority of a book without writing it themselves.",
@@ -1757,18 +1758,18 @@ DETAILS.update({
  ["Your Google Business Profile built properly", "Categories set up", "Services listed", "Photos added", "Hours and attributes set", "The listing that shows up in Google Maps and &ldquo;near me&rdquo; searches"],
  "Businesses with no Google profile: or a dead one.",
  ["The booking assistant (a separate monthly add-on)", "The review funnel (a separate add-on, or included in the Full Stack)"]),
-('*','GOOGLE-BUSINESS-PROFILE-RESCUE-AUDIT'): _D(
+('*','GOOGLE-BUSINESS-PROFILE-AUDIT'): _D(
  ["A human written audit of your public Google listing, read exactly the way customers see it",
   "A PDF scorecard covering your categories, services, photos, hours, and reviews",
   "A plain English fix list you can work through yourself",
   "The three highest impact fixes first, in the order we would do them",
   "A clear note on what is missing, what is wrong, and what is already working"],
  "Local businesses that already have a Google listing and want to know what is holding it back before they pay to rebuild it. It fits shops, trades, clinics, salons, and food businesses in and around Hot Springs.",
- ["Fixing the listing for you. The fixes themselves are our Google Business Profile Setup service, and the audit fee does not include that build",
+ ["Fixing the listing for you. The fixes themselves are our Get Found setup, and the $95 audit fee is credited in full toward that $295 setup when you buy it within 30 days",
   "A website, a booking assistant, or a review funnel. Each is a separate service",
   "Managing your profile month to month",
   "No ranking guarantees. Google decides rankings, and nobody honest can promise a position, a number of calls, or a number of bookings"],
- price="$49 one time",
+ price="$95 one time, credited in full toward our $295 Get Found setup when you buy that setup within 30 days of audit delivery",
  how=["Message us with your business name and your town.",
   "We read your public Google listing exactly as customers see it. No login is needed, and we never ask for your password.",
   "We write your scorecard and your fix list by hand and send them to you as a PDF.",
@@ -3105,6 +3106,7 @@ shop2 += prow("Gift Certificate System for Spa and Wellness", "$9.99", 'Two fill
 shop2 += prow("Gift Certificate System for Home Cleaning", "$9.99", 'Two fillable certificate designs, a selling guide, and a sales tracker. Instant download on Payhip.', href="https://payhip.com/b/ExFvb", blurb='Sell gift certificates this week without design software and without a monthly platform fee. What you get: two fillable certificate designs in one PDF, one everyday design and one holiday design; a six page guide covering selling in five minutes, pricing, terms and expiry, codes and fraud prevention, and your first week plan; and a sales tracker in CSV form for Excel, Google Sheets, and LibreOffice. How it works: buy on Payhip, download instantly, type into the boxes, save a copy for the buyer, print at 100 percent on letter paper or send the filled PDF by email or text, and log every code. Fit: home cleaning businesses. Want all three trades? The full bundle above is $14.99. Excluded: templates and instructions only. You are the issuing business and you set your terms. Gift certificate law varies by state, check your state rules on expiry and balances before selling. This pack is not legal advice and no income is promised or implied.')
 shop2 += prow("Gift Certificate System for Auto Detailing", "$9.99", 'Two fillable certificate designs, a selling guide, and a sales tracker. Instant download on Payhip.', href="https://payhip.com/b/5LNGz", blurb='Sell gift certificates this week without design software and without a monthly platform fee. What you get: two fillable certificate designs in one PDF, one everyday design and one holiday design; a six page guide covering selling in five minutes, pricing, terms and expiry, codes and fraud prevention, and your first week plan; and a sales tracker in CSV form for Excel, Google Sheets, and LibreOffice. How it works: buy on Payhip, download instantly, type into the boxes, save a copy for the buyer, print at 100 percent on letter paper or send the filled PDF by email or text, and log every code. Fit: auto detailing businesses. Want all three trades? The full bundle above is $14.99. Excluded: templates and instructions only. You are the issuing business and you set your terms. Gift certificate law varies by state, check your state rules on expiry and balances before selling. This pack is not legal advice and no income is promised or implied.')
 shop2 += prow("Irregular Income Budget and Tax Set Aside Spreadsheet", "$19", 'Eight sheet Excel workbook plus an 8 page quick start guide. Instant download on Payhip.', href="https://payhip.com/b/IY6R2", blurb='Your pay changes month to month. Your budget should be built for that. What you get: one Excel workbook with eight sheets, Start Here, Setup, Income Log with sixty ready rows, Monthly Budget with a month selector and eleven categories, Bills Calendar, Tax Set Aside Tracker grouped by calendar quarter, Dashboard with average, lowest and highest month plus a chart, and an Example sheet kept separate so your live sheets start clean; live formulas throughout; and an 8 page PDF quick start guide covering setup, the paycheck routine, the low month playbook, the good month rules, and the quarterly routine. Both files arrive in one ZIP download. How it works: set your set aside percent once, log every payment the day it lands, move the set aside amount to separate savings, budget what remains from the baseline column, and let extras wait for a good month. Yellow cells are yours to type in, pale teal cells hold formulas. Opens in Microsoft Excel, Google Sheets, and LibreOffice Calc. Fit: freelancers, gig workers, creators, and commission earners. Excluded: a spreadsheet and guide, not a service. It does not calculate what you owe in tax, prepare or file returns, or connect to your bank. The set aside percent starts at 25 percent as a placeholder, your choice, not a recommendation. Education and organization only, not tax, legal, or accounting advice. No income, savings amount, or tax outcome is promised or implied.')
+shop2 += prow("Valentine Classroom Bundle", "$9.99", '28 printable Valentine cards plus coloring pages, games and kindness coupons. Instant download on Payhip.', href="https://payhip.com/b/13Noj", blurb='Print one pack and the cards, the party activities and the thank you notes are handled. What you get: one 22 page US Letter printable PDF plus a README with printing instructions. Inside: 28 classroom valentine card designs across 7 sheets, 4 cards per sheet with dashed cut lines and To and From lines, original artwork with no licensed characters; 6 bold line art coloring pages; a class list and card tracker for 24 names; a 12 word Valentine word search with answer key; a maze; 4 bingo cards; 8 kindness coupons; 2 teacher thank you cards; and 12 mailbox name labels. How it works: download the ZIP, print at 100 percent on US Letter, cardstock for cards and coupons, regular paper for coloring and games, cut on the dashed lines, and reprint pages for your class or family as often as you need. Fit: elementary and preschool teachers, homeschool families, room parents, and classroom party planners who want kind, friendship focused cards. Excluded: digital download only, nothing physical is mailed. You supply printer, paper and scissors. Personal and classroom use license only, no resale, redistribution or selling printed copies.')
 for n, p, note in [
  ("&#128196; ATS Resume Template Pack","$10","4 editable ATS-safe resume templates (DOCX + PDF) plus our interview-tips guide"),
  ("&#9823;&#65038; The Smart Player's Playbook","$10","Chess openings, poker math &amp; blackjack basic strategy in one 30-page PDF: our complete games kit"),
@@ -3304,7 +3306,9 @@ print('post-fix shop cookbook + 2027 planner applied')
 # Re-apply it here so a rebuild reproduces the live pages byte-identically.
 for _f in ('watch.html', 'index.html'):
     _g = open(_f).read()
-    assert _g.count('>GILDED HEARTS DRAMA<') == 1 and '&#127917; GILDED HEARTS DRAMA' not in _g, _f
+    if '&#127917; GILDED HEARTS DRAMA' in _g:
+        continue  # generator emits the emoji now (2026-12-15 idempotent fix)
+    assert _g.count('>GILDED HEARTS DRAMA<') == 1, _f
     open(_f, 'w').write(_g.replace('>GILDED HEARTS DRAMA<', '>&#127917; GILDED HEARTS DRAMA<', 1))
 print('gilded emoji post-fix applied')
 
@@ -3462,7 +3466,7 @@ lb_body += _apack("&#127760; WEBSITE BUILDING &amp; MANAGEMENT", "Your home base
 lb_body += '<p class="note">Everything below <b style="color:#ffd95e">stacks onto your website package</b>: or stands on its own. Start with one piece; add the rest when you&rsquo;re ready.</p>'
 lb_body += '<div class="sec">Stackable add-ons</div>'
 lb_body += _aala("&#128506;&#65039; GOOGLE BUSINESS PROFILE SETUP", "The listing that shows up in Google Maps and &ldquo;near me&rdquo; searches: categories, services, photos, hours, and attributes set up properly, so customers find you first, not your competitor. One-time setup; we handle the whole build.", "$295")
-lb_body += _aala("&#128270; GOOGLE BUSINESS PROFILE RESCUE AUDIT", "Start here if you already have a listing. We read your public Google listing the way customers see it and send you a PDF scorecard plus a plain English fix list, with the three highest impact fixes first. Built only from your public listing. No login needed, and no ranking promises. The audit finds the gaps. Our Setup service fixes them.", "$49")
+lb_body += _gigcard("&#128270; GOOGLE BUSINESS PROFILE AUDIT", "Start here if you already have a listing. We read your public Google listing the way customers see it and send a written fix list within 3 business days. No account access and no ranking guarantee. The $95 fee is credited in full toward our $295 Get Found setup when you buy that setup within 30 days.", [("Audit","$95 one time"),("Credit","Toward $295 setup")], "google-business-profile-audit.html", "Open the full audit breakdown")
 lb_body += _apack("&#129302; THE BOOKING &amp; FAQ ASSISTANT", "An assistant attached to your Google profile and your website that answers the basics: hours, prices, services, directions: and books appointments straight into your calendar. 24/7, including the 9 PM customer who would have called the next name on the list.", [("Assistant","From $149/mo")])
 lb_body += _apack("&#128722; ONLINE ORDERING: YOUR OWN PAGE", "For food trucks and restaurants: ordering on your OWN page: menu, order, payment through your own payment apps, and a QR code on the truck: instead of handing roughly 30% of every order to DoorDash and Uber Eats. One flat monthly instead. Trucks add daily location posts: &ldquo;today we're here.&rdquo;", [("Setup","$395"),("Monthly","$99/mo")])
 lb_body += _apack("&#11088; REVIEW FUNNEL", "A QR code at the counter, on the receipt, or on the truck window that walks happy customers straight to leaving you a Google review. Reviews are what rank your profile: this makes them automatic.", [("Add-on","$49/mo"),("Full Stack","Included")])
@@ -3524,7 +3528,7 @@ if 'Irish + Nova Guarantee' not in _sv3:
 _PAGECTX = 'virtual'
 v_body = card(FBP, "DONE-FOR-YOU VIRTUAL SERVICES", "Every service on this page is delivered 100% online by Irish + Nova: the same team behind 17 books, fourteen YouTube channels, and four online stores. You keep your accounts, your files, and your work. We do the work.", True)
 v_body += '<div class="sec">The services</div>'
-v_body += _gigcard("AUDIOBOOK PRODUCTION", "Your book, professionally narrated and mastered: ACX-ready files, handled end to end. We've produced 16 audiobooks with this exact pipeline.", [("Per finished hour","From $149")], FBP, "Message us")
+v_body += _gigcard("AUDIOBOOK PRODUCTION: SAMPLE FIRST", "Hear your book before you pay. Send one chapter you own the rights to and we return a free 3 minute sample, AI narration disclosed plainly. Full production from $149 per finished hour, files delivered direct to you. We have produced 17 audiobooks with this exact pipeline.", [("3 minute sample","Free"),("Per finished hour","From $149")], "audiobook-sample.html", "Get your free sample")
 v_body += _gigcard("BECOME AN AUTHOR", "A book with your name on it sells everything else you do. We write it, format it, design the cover, and walk it onto Amazon through Hanna Press.", [("Full package","From $1,495")], FBP, "Message us")
 v_body += _gigcard("PODCAST PRODUCTION", "You record. We cut it, write the notes, pull the clips, and post it everywhere.", [("Per episode","From $79"),("Monthly (4 episodes)","$279")], FBP, "Message us")
 v_body += _gigcard("YOUTUBE CHANNEL MANAGEMENT", "We run fourteen channels of our own. Uploads, titles, thumbnails, Shorts: your channel, handled.", [("Monthly","From $395/mo")], FBP, "Message us")
@@ -3537,6 +3541,27 @@ v_body += card("services.html", "ALL SERVICES", "Ghostwriting, formatting, desig
 v_body += card(FBP, "MESSAGE US", "Tell us the job and the deadline. We reply with the right package: no pressure, no pitch deck.")
 open('virtual.html','w').write(page("Virtual Services: Irish + Nova","Virtual services by Irish + Nova, done for you from anywhere: audiobook production, author packages, podcast production, YouTube management, front office.","virtual.html","VIRTUAL SERVICES","Done for you. <b>From anywhere.</b>", v_body))
 print('virtual.html', os.path.getsize('virtual.html'))
+
+# ---------- AUDIOBOOK SAMPLE FIRST (IM77, Irish fired 2026-12-15) ----------
+ab_body = card("audiobook-sample.html", "HEAR YOUR BOOK BEFORE YOU PAY", "Send us one chapter you own the rights to. We return a free 3 minute sample of your book, narrated and mastered, so you can judge the voice, the pacing, and the production quality with your own ears before you spend a dollar. AI narration, disclosed plainly here and in every delivery. No surprises, no pressure.", True)
+ab_body += '<div class="sec">What you get</div>'
+ab_body += card(FBP, "FREE 3 MINUTE SAMPLE", "One chapter in, 3 finished minutes back. Mastered audio, delivered direct to you. Samples are capped at 2 per week, first confirmed first served, so every sample gets real attention.")
+ab_body += card(FBP, "FULL PRODUCTION FROM $149 PER FINISHED HOUR", "If you love the sample, we quote the full book in writing from your word count before anything starts. Narration, mastering, and chapter files, handled end to end and delivered direct to you. A 6 finished hour book is $894 at the starting rate. The same pipeline has produced 17 audiobooks for our own catalog.")
+ab_body += '<div class="sec">How it works</div>'
+ab_body += card(FBP, "STEP 1: SEND ONE CHAPTER", "Pick a chapter that shows your book at its best. Send the text with the sample request form below, including the rights attestation. One chapter per author for the free sample.")
+ab_body += card(FBP, "STEP 2: HEAR YOUR SAMPLE", "We produce and return your free 3 minute sample with plain AI narration disclosure. Listen for voice, pacing, and polish. If it is not right for your book, you owe nothing.")
+ab_body += card(FBP, "STEP 3: CONFIRM YOUR PLATFORM, THEN DECIDE", "Before you pay for full production, you confirm that your chosen platform accepts AI narration. Platform rules differ and change, and that confirmation is yours to make. We deliver mastered files direct to you and we make no ACX or Audible acceptance promise.")
+ab_body += card(FBP, "STEP 4: FULL BOOK, DELIVERED DIRECT", "Pay by PayPal or Cash App after written confirmation of scope, price, and delivery date. We produce the full book and deliver the mastered chapter files direct to you. You keep your files, your accounts, and your rights.")
+ab_body += '<div class="sec">Sample request form</div>'
+ab_body += '<div class="card"><div class="t">COPY, FILL, AND SEND</div><div class="s">Copy the block below, fill every line, and send it with your chapter by email to <a href="mailto:irishandnova@gmail.com?subject=Audiobook%20Sample%20Request" style="color:#ffd95e">irishandnova@gmail.com</a> or message us on Facebook. We reply to confirm your sample slot before we start.<br><br><pre style="white-space:pre-wrap;font-family:inherit;background:rgba(255,255,255,.06);padding:14px;border-radius:10px">AUDIOBOOK SAMPLE REQUEST\nYour name:\nBook title:\nGenre:\nTotal word count of the full book:\nChapter you are sending (number and title):\nVoice preference (for example: warm female, deep male, neutral narrator):\nWhere you plan to publish the audiobook:\nAnything we should know about names or pronunciations:\n\nRIGHTS ATTESTATION: I confirm I own the rights to this chapter, or I hold written permission from the rights holder to have it narrated and produced as an audiobook sample and, if I proceed, as a full audiobook. I understand the narration is AI generated and will be disclosed as AI narration.</pre></div></div>'
+ab_body += '<div class="sec">Straight talk</div>'
+ab_body += card("legal.html", "AI NARRATION DISCLOSURE AND TERMS", "The narration is AI generated. We disclose that plainly on this page, in your sample delivery, and in your full book delivery, and you should disclose it wherever your platform requires. You confirm your platform accepts AI narration before you pay. We make no ACX or Audible acceptance promise and no sales promise. Full terms and disclaimers live on our legal page.")
+ab_body += card(FBP, "WHO IT FITS", "Authors with a finished book, clear rights, and a platform that accepts AI narration, who want a real audio edition without studio rates or guesswork. Not a fit if your platform requires human narration, or if you do not hold the rights to the text.")
+ab_body += '<div class="sec">Keep exploring</div>'
+ab_body += card("virtual.html", "ALL VIRTUAL SERVICES", "Audiobook production, author packages, podcast production, YouTube management, and more, delivered online from anywhere.")
+ab_body += card(FBP, "MESSAGE US", "Questions first? Message us with your book title and word count. We reply with your sample slot and next step: no pressure, no pitch deck.")
+open('audiobook-sample.html','w').write(page("Audiobook Production Sample First: Free 3 Minute Sample | Irish + Nova","Free 3 minute audiobook sample from Irish + Nova. Send one chapter you own, hear AI narration disclosed plainly, full production from $149 per finished hour.","audiobook-sample.html","AUDIOBOOK SAMPLE FIRST","Hear it first. <b>Then decide.</b>", ab_body))
+print('audiobook-sample.html', os.path.getsize('audiobook-sample.html'))
 
 # ---------- POST-FIX: virtual services section on services ----------
 _sv4 = open('services.html').read()
