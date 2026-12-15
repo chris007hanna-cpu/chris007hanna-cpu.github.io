@@ -4872,3 +4872,12 @@ _yt_anchor = 'Titles, scripts, show notes and clip plans that grow a channel hon
 if "sampler-card-youtubers-podcasters" not in _yt_h and _yt_h.count(_yt_anchor) == 1:
     open("shop.html", "w", encoding="utf-8").write(_yt_h.replace(_yt_anchor, _yt_anchor + _yt_card, 1))
     print("youtubers sampler card added to shop.html")
+
+
+# ---- Free sampler card, Local Business Marketing (2026-12-14, hero pack priority) ----
+_lb_card = '<!-- sampler-card-local-business-marketing --><div class="book srow" style="text-align:left"><div class="bt"><a class="pvlink" href="https://ko-fi.com/s/2a469db3b9">Free Sampler, 5 AI Prompts for Local Business Marketing</a></div><div class="tp" style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.25rem;margin-top:4px">FREE</div><p class="bkblurb">New to AI? Start here. Five basic prompts with plain language teaching: a Google Business Profile update post, a week of social media posts, a reply to a customer review, a customer email, and homepage copy for your business. Share it freely. The full pack has 54 prompts for $19.</p><div class="s" style="color:#9fb3a1;font-size:.9rem;margin-top:2px">8 page PDF, instant download, no email needed to read it. No promise of customers, rankings, or income.</div><a class="lookbtn" href="https://ko-fi.com/s/2a469db3b9">Get the free sampler</a></div>'
+_lb_h = open("shop.html", encoding="utf-8").read()
+_lb_anchor = 'Google posts, social content, review replies and customer emails for any local business. Full details on Gumroad.</div></div>'
+if "sampler-card-local-business-marketing" not in _lb_h and _lb_h.count(_lb_anchor) == 1:
+    open("shop.html", "w", encoding="utf-8").write(_lb_h.replace(_lb_anchor, _lb_anchor + _lb_card, 1))
+    print("local business sampler card added to shop.html")
