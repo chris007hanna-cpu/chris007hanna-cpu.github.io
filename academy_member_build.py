@@ -22,8 +22,8 @@ MSG = "https://m.me/Irish00007"
 # ---- Supabase config: fill these two values in, then rerun this file ----
 # SUPABASE_URL example shape: https://YOURPROJECTREF.supabase.co
 # SUPABASE_ANON_KEY: the public anon key only, never the service role key.
-SUPABASE_URL = ""
-SUPABASE_ANON_KEY = ""
+SUPABASE_URL = "https://bsxkzkljkhlqnismhfub.supabase.co"
+SUPABASE_ANON_KEY = "sb_publishable__T8wNzg_x0cXSnQ_Z4UbFg_I4L6QkVh"
 
 def esc(s): return html.escape(s, quote=True)
 shell = open(os.path.join(ROOT, "academy.html")).read()
