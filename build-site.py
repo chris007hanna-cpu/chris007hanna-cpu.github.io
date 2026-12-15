@@ -2733,7 +2733,7 @@ talent_body += '<p class="note">Every division keeps the same promise: talent ke
 open('talent.html','w').write(page("Irish + Nova Talent Management","Irish + Nova Talent Management: one agency for artists, models, glamour, DJs, actors, singers, creators, athletes, comedians, podcasters, and star pets.","talent.html","TALENT MANAGEMENT","Every kind of talent. <b>One machine behind them.</b>", talent_body))
 
 # ---------- INDEX ----------
-idx_body = '<div id="bf-banner" style="display:none;margin:0 0 14px;border:2px solid #ffd95e;background:#1a2a1e;border-radius:12px;padding:14px 16px;text-align:center"><div style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.3rem;letter-spacing:.06em">BLACK FRIDAY SALE, NOV 23 TO 30</div><div style="color:#e8f0e9;margin-top:6px;line-height:1.5">30% off single items, courses included, with code <b style="color:#ffd95e">BLACKFRIDAY30</b>. Master Bundle <b style="color:#ffd95e">$34.99</b> this week only, was $49. Shop direct in <a href="shop.html" style="color:#ffd95e">the shop</a> or on <a href="https://whop.com/irish007/products" style="color:#ffd95e">Whop</a>.</div></div>' + '\n' + PROOF_TALENT
+idx_body = PROOF_TALENT
 idx_body += '<div class="topbtns">'
 idx_body += '<div class="topcol"><a class="topbtn gold" href="https://chris007hanna-cpu.github.io/sleep-app/">&#127769; Free Sleep Sounds App</a></div>'
 idx_body += '<div class="topcol"><a class="topbtn" href="https://www.amazon.com/dp/B09K4WZGVD?tag=hannaenterpri-20">&#127911; Sleep Headphones We Recommend</a><div class="affdisc">As an Amazon Associate, we earn from qualifying purchases.</div></div>'
@@ -3001,9 +3001,7 @@ def _psyn(slug):
 def shop_pv(slug):
     return pv_link(slug)
 
-shop2 = BKROW_STYLE + '''<div id="bf-banner" style="display:none;margin:0 0 14px;border:2px solid #ffd95e;background:#1a2a1e;border-radius:12px;padding:14px 16px;text-align:center"><div style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.3rem;letter-spacing:.06em">BLACK FRIDAY SALE, NOV 23 TO 30</div><div style="color:#e8f0e9;margin-top:6px;line-height:1.5">30% off single items, courses included, with code <b style="color:#ffd95e">BLACKFRIDAY30</b>. Master Bundle <b style="color:#ffd95e">$34.99</b> this week only, was $49. Shop direct here or on <a href="https://whop.com/irish007/products" style="color:#ffd95e">Whop</a>.</div></div>
-<div id="thanks-banner" style="display:none;margin:0 0 14px;border:2px solid #ffd95e;background:#1a2a1e;border-radius:12px;padding:14px 16px;text-align:center"><div style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.3rem;letter-spacing:.06em">THANKSGIVING SALE, THROUGH NOV 22</div><div style="color:#e8f0e9;margin-top:6px;line-height:1.5">20% off single items with code <b style="color:#ffd95e">THANKS20</b>. Bundles excluded. Enter it at checkout on <a href="https://irish007.gumroad.com" style="color:#ffd95e">Gumroad</a>, <a href="https://whop.com/irish007/products" style="color:#ffd95e">Whop</a>, or <a href="https://payhip.com/irish007" style="color:#ffd95e">Payhip</a>, or put it in your payment note when you buy direct here.</div></div>
-<a class="card hero" href="#direct">
+shop2 = BKROW_STYLE + '''<a class="card hero" href="#direct">
 <div class="t">BUY DIRECT = WE KEEP 100%</div>
 <div class="s">Every marketplace takes a cut: Amazon up to 70%. Buy straight from us and the price is the same, but Irish keeps it all. Here's how:</div>
 <div class="s" style="margin-top:8px"><b style="color:#ffd95e">1.</b> Send payment on <b>Cash App: $Irish0007</b>, <b>Zelle: chris007hanna@gmail.com</b>, <b>Chime: $Irish007</b>, or <b>PayPal: chris007hanna@gmail.com</b><br>
@@ -3304,15 +3302,6 @@ for _f in ('watch.html', 'index.html'):
     open(_f, 'w').write(_g.replace('>GILDED HEARTS DRAMA<', '>&#127917; GILDED HEARTS DRAMA<', 1))
 print('gilded emoji post-fix applied')
 
-# ---------- POST-FIX: index Black Friday banner script (N767) ----------
-# The index BF banner div is emitted in idx_body above; its date-gated display
-# script must sit after VID_JS, immediately before </body>, so it is applied here.
-_BF_IDX_SCRIPT = "<script>(function(){var d=new Date();if(d>=new Date(2026,10,23)&&d<=new Date(2026,10,30,23,59,59)){var b=document.getElementById('bf-banner');if(b)b.style.display='block';}})();</script>"
-_ixb = open('index.html').read()
-assert _ixb.count('</body></html>') == 1 and 'bf-banner' in _ixb
-open('index.html','w').write(_ixb.replace('</body></html>', _BF_IDX_SCRIPT + '\n</body></html>\n', 1))
-print('index Black Friday script applied')
-
 # ---------- POST-FIX: index footer links (N767) ----------
 # The Nov 20 Maxim edits added About Irish / About Nova / Resume / Contact to
 # the index footer only; the other pages keep the generated footer. Apply here
@@ -3346,13 +3335,12 @@ print('index founders section applied')
 
 # ---------- POST-FIX: trailing newline on hand-edited pages (N767) ----------
 # The Nov 20 web-UI edits left talent.html and models.html ending with a
-# trailing newline (index.html already carries its via the BF script post-fix
-# above). Reproduce it here so a rebuild is byte-identical to live.
-for _f in ('talent.html', 'models.html'):
+# trailing newline. Reproduce it here so a rebuild is byte-identical to live.
+for _f in ('talent.html', 'models.html', 'index.html'):
     _t = open(_f).read()
     assert _t.endswith('</body></html>') and not _t.endswith('</body></html>\n'), _f
     open(_f, 'w').write(_t + '\n')
-print('trailing newline applied to talent + models')
+print('trailing newline applied to talent + models + index')
 
 # ---------- POST-FIX: Latest Shorts wall on watch (site parity, 2026-11-07) ----------
 # Every public Short on the fleet, each tile carrying that Short's OWN thumbnail.
@@ -3771,17 +3759,6 @@ _bbb_links = ('<p style="margin-top:8px">Get it for $9 on '
 open('shop.html', 'w').write(_sh_bbb.replace(_bbb_foot, 'A planner that respects reality' + _bbb_links, 1))
 print('old planner preview buy path applied')
 
-# ---------- POST-FIX: Master Bundle preview gets the Black Friday sale price, Nov 23 to 30 only (2026-11-16) ----------
-_BF_PV = open('preview-ai-prompts-master-bundle.html').read()
-_BF_PV_OLD = 'The bundle is $49'
-assert _BF_PV.count(_BF_PV_OLD) == 1, 'bundle preview $49 sentence count changed'
-_BF_SCRIPT = ('<script>(function(){var d=new Date();if(d>=new Date(2026,10,23)&&d<=new Date(2026,10,30,23,59,59))'
- ' {var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);var n;'
- 'while((n=w.nextNode())){if(n.nodeValue&&n.nodeValue.indexOf("The bundle is $49")>=0){n.nodeValue=n.nodeValue.replace("The bundle is $49","The bundle is $34.99 Nov 23 to 30 (was $49)");}}}})();</script>')
-assert '</body>' in _BF_PV
-open('preview-ai-prompts-master-bundle.html', 'w').write(_BF_PV.replace('</body>', _BF_SCRIPT + '</body>', 1))
-print('bundle preview Black Friday script applied')
-
 # ---------- POST-FIX: Advent bundle gets its exact store product links (Whop + Gumroad, both live at $9; added 2026-11-06, QA FAIL 12 website leg) ----------
 _ADV_WHOP = "https://whop.com/irish007/advent-devotional-bible-in-a-year-2027-tracker-bundle/"
 _ADV_GUM = "https://irish007.gumroad.com/l/jiiooh"
@@ -3897,10 +3874,8 @@ _CART_SNIPPET = r'''
 /* IN-CART-V1 */
 (function(){
 "use strict";
-var LS='in_cart_v1', CODES={FIRST15:0.15, THANKS20:0.20, BLACKFRIDAY30:0.30}, MAXQ=99;
-/* BLACK FRIDAY 2026: BLACKFRIDAY30 runs Nov 23 to 30 only. It discounts single items only when the sale price stays at or above the 9.99 floor. */
-function bfOn(){var d=new Date();return d>=new Date(2026,10,23)&&d<=new Date(2026,10,30,23,59,59);}
-function codeRate(c){if(!c||!CODES[c])return 0;if(c==='BLACKFRIDAY30'&&!bfOn())return 0;return CODES[c];}
+var LS='in_cart_v1', CODES={FIRST15:0.15}, MAXQ=99;
+function codeRate(c){if(!c||!CODES[c])return 0;return CODES[c];}
 var CART='\uD83D\uDED2', GIFT='\uD83C\uDF81', MAIL='\uD83D\uDCE7', HOME='\uD83C\uDFE0', SHARE='\u2197', OK='\u2713', XX='\u2715';
 function qs(s,r){return (r||document).querySelector(s);}
 function qsa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
@@ -3910,8 +3885,7 @@ function load(){try{var c=JSON.parse(localStorage.getItem(LS));if(c&&typeof c===
 var cart=load();
 function save(){try{localStorage.setItem(LS,JSON.stringify(cart));}catch(e){}}
 function isBundle(t){return /bundle/i.test(t);}
-function bfEligible(it){if(isBundle(it.title))return false;if(/group license/i.test(it.title))return false;return it.price*0.7>=9.99;}
-function totals(){var sub=0,elig=0,n=0,k,it;for(k in cart.items){it=cart.items[k];sub+=it.price*it.qty;if(!isBundle(it.title)){if(cart.code==='BLACKFRIDAY30'){if(bfOn()&&bfEligible(it))elig+=it.price*it.qty;}else{elig+=it.price*it.qty;}}n+=it.qty;}var rate=codeRate(cart.code);var disc=Math.round(elig*rate*100)/100;return{sub:sub,disc:disc,total:sub-disc,n:n,rate:rate};}
+function totals(){var sub=0,elig=0,n=0,k,it;for(k in cart.items){it=cart.items[k];sub+=it.price*it.qty;if(!isBundle(it.title)){elig+=it.price*it.qty;}n+=it.qty;}var rate=codeRate(cart.code);var disc=Math.round(elig*rate*100)/100;return{sub:sub,disc:disc,total:sub-disc,n:n,rate:rate};}
 function addItem(title,price){var it=cart.items[title];if(it){it.qty=Math.min(MAXQ,it.qty+1);}else{cart.items[title]={title:title,price:price,qty:1,gift:{on:false,email:'',from:'',note:''}};}save();renderBar();}
 /* floating bar */
 var bar=document.createElement('div');bar.id='in-cartbar';document.body.appendChild(bar);
@@ -4000,7 +3974,7 @@ function renderPanel(){
   else{dr.style.display='none';}
   qs('#in-total',overlay).textContent=money(t.total);
   var msg=qs('#in-codemsg',overlay);
-  if(cart.code){var r=codeRate(cart.code);if(r>0){msg.textContent=OK+' '+cart.code+' applied, '+(r*100)+'% off eligible non-bundle items. Tap Apply with an empty box to clear.';}else if(cart.code==='BLACKFRIDAY30'){msg.textContent='BLACKFRIDAY30 runs Nov 23 to 30 only. It is not active right now. Tap Apply with an empty box to clear.';}else{msg.textContent=cart.code+' is not active right now. Tap Apply with an empty box to clear.';}}
+  if(cart.code){var r=codeRate(cart.code);if(r>0){msg.textContent=OK+' '+cart.code+' applied, '+(r*100)+'% off eligible non-bundle items. Tap Apply with an empty box to clear.';}else{msg.textContent=cart.code+' is not active right now. Tap Apply with an empty box to clear.';}}
   updateSummary();renderBar();
 }
 function updateSummary(){
@@ -4028,25 +4002,12 @@ itemsEl.addEventListener('input',function(e){
 qs('#in-apply',overlay).addEventListener('click',function(){
   var v=qs('#in-code',overlay).value.replace(/\s+/g,'').toUpperCase(),msg=qs('#in-codemsg',overlay);
   if(!v){cart.code=null;save();renderPanel();msg.textContent='Code cleared.';return;}
-  if(v==='BLACKFRIDAY30'&&!bfOn()){msg.textContent='BLACKFRIDAY30 starts Nov 23 and ends Nov 30.';return;}
   if(CODES[v]){cart.code=v;save();renderPanel();}
   else{msg.textContent='That code isn\'t active right now.';}
 });
 qs('#in-copy',overlay).addEventListener('click',function(){
   copyText(summaryText());qs('#in-copymsg',overlay).textContent='Copied '+OK;
 });
-/* BLACK FRIDAY 2026: show the banner and the bundle sale price Nov 23 to 30 only. Runs before card wiring so the cart reads the sale price. */
-(function bfSale(){
-  if(!bfOn())return;
-  var b=document.getElementById('bf-banner');if(b)b.style.display='block';
-  qsa('.book').forEach(function(card){
-    var bt=card.querySelector('.bt');if(!bt)return;
-    if(/MASTER BUNDLE/i.test(bt.textContent)){
-      var tp=card.querySelector('.tp');if(tp)tp.textContent='$34.99';
-      var s=card.querySelector('.s');if(s&&s.textContent.indexOf('Black Friday')<0)s.textContent+=' Black Friday Nov 23 to 30: was $49, now $34.99.';
-    }
-  });
-})();
 /* card wiring */
 function parseTp(txt){var m=/^\s*\$(\d+(?:\.\d{1,2})?)\s*$/.exec(txt||'');return m?parseFloat(m[1]):null;}
 function mkAdd(title,price,label){
@@ -4083,28 +4044,6 @@ for _cf in ('shop.html', 'books.html') + tuple(BOOK_DETAIL_FILES):
         _head, _tail = _ch.rsplit('</body>', 1)
         open(_cf, 'w').write(_head + _CART_SNIPPET + '</body>' + _tail)
         print(_cf + ' + cart', os.path.getsize(_cf))
-
-# ---------- POST-FIX: shop-only Thanksgiving sale JS (N767) ----------
-# thanksOn() and the thanks-banner line live in shop.html only (verified live:
-# GitHub code search finds thanksOn in shop.html alone). The shared cart JS on
-# the book pages does not carry them, so they are applied here, not in the snippet.
-_s3 = open('shop.html').read()
-_a_bf = "function bfOn(){var d=new Date();return d>=new Date(2026,10,23)&&d<=new Date(2026,10,30,23,59,59);}\nfunction codeRate(c)"
-assert _s3.count(_a_bf) == 1 and 'thanksOn' not in _s3
-_s3 = _s3.replace(_a_bf, "function bfOn(){var d=new Date();return d>=new Date(2026,10,23)&&d<=new Date(2026,10,30,23,59,59);}\nfunction thanksOn(){var d=new Date();return d>=new Date(2026,10,10)&&d<=new Date(2026,10,22,23,59,59);}\nfunction codeRate(c)", 1)
-_a_bs = "(function bfSale(){\n  if(!bfOn())return;"
-assert _s3.count(_a_bs) == 1
-_s3 = _s3.replace(_a_bs, "(function bfSale(){\n  if(thanksOn()){var t=document.getElementById('thanks-banner');if(t)t.style.display='block';}\n  if(!bfOn())return;", 1)
-# ---------- POST-FIX: gate THANKS20 in codeRate (universe audit 2026-11-23) ----------
-# THANKS20 expired Nov 22 but codeRate accepted it any time: only BLACKFRIDAY30
-# was date-gated, thanksOn() only hid the banner. Gate it here, shop-only (the
-# shared cart JS on book pages has no thanksOn), so the code dies with its banner.
-# Simulation-verified in the audit run; goes live on the next rebuild + push.
-_a_cr = "function codeRate(c){if(!c||!CODES[c])return 0;if(c==='BLACKFRIDAY30'&&!bfOn())return 0;return CODES[c];}"
-assert _s3.count(_a_cr) == 1
-_s3 = _s3.replace(_a_cr, "function codeRate(c){if(!c||!CODES[c])return 0;if(c==='BLACKFRIDAY30'&&!bfOn())return 0;if(c==='THANKS20'&&!thanksOn())return 0;return CODES[c];}", 1)
-open('shop.html','w').write(_s3)
-print('post-fix shop Thanksgiving JS applied')
 
 # ============ SERVICES EXPANSION: CAR DEALERS / PROPERTY / RENTAL HOSTS / INSURANCE (2026-10-13) ============
 def _guarantee_card():
