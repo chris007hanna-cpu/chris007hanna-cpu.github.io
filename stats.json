@@ -1,6 +1,6 @@
 {
-  "updated_iso": "2026-12-15T10:37:53.541331-06:00",
-  "updated_display": "Dec 15, 2026, 10:37 AM CT",
+  "updated_iso": "2026-12-15T11:14:02.449556-06:00",
+  "updated_display": "Dec 15, 2026, 11:14 AM CT",
   "source": "live pull",
   "totals": {
     "channels": 14,
@@ -11,24 +11,62 @@
     "comments": 111
   },
   "channels": {
-    "UCjEckDqnLQTCBIT4JaMP0VA": {
-      "name": "Paper First Trading",
-      "subs": 0,
-      "views": 45,
+    "UCodnwgPUqXfIMeLUTIZFmAw": {
+      "name": "Gilded Hearts Drama",
+      "subs": 2,
+      "views": 93,
       "likes": 1,
       "videos": 3,
-      "comments": 1,
-      "shorts": 1,
-      "longs": 2,
+      "comments": 3,
+      "shorts": 0,
+      "longs": 3,
       "breakout": {
-        "id": "Cf0bYKuVik0",
-        "title": "Real Money Stays Off the Table Until Paper Proves It",
-        "views": 20,
+        "id": "vKVxCQCMtAU",
+        "title": "Secret Identity Revealed: The Janitor Walked In as the Owner | Romance Drama Finale Part 3",
+        "views": 52,
         "likes": 0
       },
-      "engagement_pct": 2.22,
-      "handle": "@paperfirsttrading",
-      "avatar": "https://yt3.ggpht.com/ksbsAAR7QrOBMih1_u_GV1OgEnWm4wr8WhPAijW-wc291h9dPQpBGGU-6TkMhUHYlfXUT7GaGQ=s800-c-k-c0x00ffffff-no-rj"
+      "engagement_pct": 1.08,
+      "handle": "@gildedheartsdramaofficial",
+      "avatar": "https://yt3.ggpht.com/nDAFRSE8DUzfbsGid7FK8JOAAqyHoBr8trWK050mQY5Jxl7cFCSU-OXeFPSJ79yP5JiQE9Ui4bo=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UCXD_Tww1wi5pn2n3JxGhLtw": {
+      "name": "Robot Brain Workshop",
+      "subs": 0,
+      "views": 483,
+      "likes": 4,
+      "videos": 8,
+      "comments": 4,
+      "shorts": 3,
+      "longs": 5,
+      "breakout": {
+        "id": "VfgY8Cn1_lE",
+        "title": "It Copies You: The Pose Test #shorts",
+        "views": 241,
+        "likes": 0
+      },
+      "engagement_pct": 0.83,
+      "handle": "@robotbrainworkshop",
+      "avatar": "https://yt3.ggpht.com/Rn15Ca3sv8f2GdxgcaJ-Z9RBSZiPY-RQXiZs9FnNUc0jmO-_gVqbLv-78_BzeBYF3cAsBFkmAeY=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UCr4Chp7whht_UR9syZJ-1Ww": {
+      "name": "Micro Farmer",
+      "subs": 78,
+      "views": 17414,
+      "likes": 521,
+      "videos": 28,
+      "comments": 48,
+      "shorts": 15,
+      "longs": 13,
+      "breakout": {
+        "id": "qFIu4wTi5CE",
+        "title": "From a Store Cup to a Real Tank: A Betta's First 48 Hours #shorts",
+        "views": 2491,
+        "likes": 71
+      },
+      "engagement_pct": 2.99,
+      "handle": "@microfarmerofficial",
+      "avatar": "https://yt3.ggpht.com/CSwmSqRmgTz_MtJqW06RjB88hQ2vyUK14zIMdTGJsTbTnQewh56tYNKTrVOWOJ4txSxCu-YUtQ=s800-c-k-c0x00ffffff-no-rj"
     },
     "UC6M4P62to1D6jMt0smdqiNQ": {
       "name": "What We Do In Darkness",
@@ -49,43 +87,43 @@
       "handle": "@whatwedoindarkness",
       "avatar": "https://yt3.ggpht.com/9KXp2ewwpffNsT7DPavDr10bnuisbZqCnSHkK-RuLqExTygttW1ywyCDYhyx3anWEzH_cwtrQ-g=s800-c-k-c0x00ffffff-no-rj"
     },
-    "UC1os6Wse_GZEkUw10Y0WxBQ": {
-      "name": "AI Black Belt",
-      "subs": 1,
-      "views": 126,
-      "likes": 10,
-      "videos": 10,
-      "comments": 3,
-      "shorts": 4,
-      "longs": 6,
+    "UC5nNRc2NdXLV1FXln9TZh9g": {
+      "name": "The Instant Ramen Chef!",
+      "subs": 11,
+      "views": 3676,
+      "likes": 60,
+      "videos": 15,
+      "comments": 11,
+      "shorts": 8,
+      "longs": 7,
       "breakout": {
-        "id": "QhLUq3sPqU8",
-        "title": "Prompting Basics That Actually Work | AI Black Belt Lesson 1",
-        "views": 60,
-        "likes": 1
+        "id": "swrZ42-e9rM",
+        "title": "Cold Buldak: The Summer Bowl (Rinse Is the Whole Trick) #shorts",
+        "views": 1038,
+        "likes": 11
       },
-      "engagement_pct": 7.94,
-      "handle": "@aiblackbelthq",
-      "avatar": "https://yt3.ggpht.com/AEFQbdIiXMKCfBDWuxF77AotZvGbKsS-FrnOPc8v8nHzJp2fTAEwiDLWQOTEBtD4Y54J-9B6GA=s800-c-k-c0x00ffffff-no-rj"
+      "engagement_pct": 1.63,
+      "handle": "@theinstantramenchef",
+      "avatar": "https://yt3.ggpht.com/-wsuCUD90pwVB4W5zncbVvxRODC46QjDkST1YL_c1J_00QsIcYvhycAvwv7d8xS6AufQK3eo5A=s800-c-k-c0x00ffffff-no-rj"
     },
-    "UCodnwgPUqXfIMeLUTIZFmAw": {
-      "name": "Gilded Hearts Drama",
-      "subs": 2,
-      "views": 93,
-      "likes": 1,
-      "videos": 3,
-      "comments": 3,
-      "shorts": 0,
+    "UCEUUYLKRajxVicLbFP2Kflg": {
+      "name": "The Claim vs. The Record",
+      "subs": 0,
+      "views": 81,
+      "likes": 2,
+      "videos": 6,
+      "comments": 2,
+      "shorts": 3,
       "longs": 3,
       "breakout": {
-        "id": "vKVxCQCMtAU",
-        "title": "Secret Identity Revealed: The Janitor Walked In as the Owner | Romance Drama Finale Part 3",
-        "views": 52,
+        "id": "PgiKLmqXSL4",
+        "title": "There Is Only One Legal Identity: The All Caps Verdict #shorts",
+        "views": 18,
         "likes": 0
       },
-      "engagement_pct": 1.08,
-      "handle": "@gildedheartsdramaofficial",
-      "avatar": "https://yt3.ggpht.com/nDAFRSE8DUzfbsGid7FK8JOAAqyHoBr8trWK050mQY5Jxl7cFCSU-OXeFPSJ79yP5JiQE9Ui4bo=s800-c-k-c0x00ffffff-no-rj"
+      "engagement_pct": 2.47,
+      "handle": "@claimvsrecord",
+      "avatar": "https://yt3.ggpht.com/HEqJEDUgk0h1rLBJ07RaTewmE0iLlHlXbqmxotUWFhT-HNgfLKX0tf53wmFIk4KvAsmkvM8OWA=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCJ1YbFbuwBjJebnQb9ebboA": {
       "name": "Crow Decoded",
@@ -125,6 +163,44 @@
       "handle": "@pawswhileyouwork",
       "avatar": "https://yt3.ggpht.com/6IpQDe4MyesuVwtmkA-gbyFp60aNozIWp0SWg5ZH8zyJCiF54g6-g6e0UxC2X7vK16r3-rtAqA=s800-c-k-c0x00ffffff-no-rj"
     },
+    "UC1os6Wse_GZEkUw10Y0WxBQ": {
+      "name": "AI Black Belt",
+      "subs": 1,
+      "views": 126,
+      "likes": 10,
+      "videos": 10,
+      "comments": 3,
+      "shorts": 4,
+      "longs": 6,
+      "breakout": {
+        "id": "QhLUq3sPqU8",
+        "title": "Prompting Basics That Actually Work | AI Black Belt Lesson 1",
+        "views": 60,
+        "likes": 1
+      },
+      "engagement_pct": 7.94,
+      "handle": "@aiblackbelthq",
+      "avatar": "https://yt3.ggpht.com/AEFQbdIiXMKCfBDWuxF77AotZvGbKsS-FrnOPc8v8nHzJp2fTAEwiDLWQOTEBtD4Y54J-9B6GA=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UCjEckDqnLQTCBIT4JaMP0VA": {
+      "name": "Paper First Trading",
+      "subs": 0,
+      "views": 45,
+      "likes": 1,
+      "videos": 3,
+      "comments": 1,
+      "shorts": 1,
+      "longs": 2,
+      "breakout": {
+        "id": "Cf0bYKuVik0",
+        "title": "Real Money Stays Off the Table Until Paper Proves It",
+        "views": 20,
+        "likes": 0
+      },
+      "engagement_pct": 2.22,
+      "handle": "@paperfirsttrading",
+      "avatar": "https://yt3.ggpht.com/ksbsAAR7QrOBMih1_u_GV1OgEnWm4wr8WhPAijW-wc291h9dPQpBGGU-6TkMhUHYlfXUT7GaGQ=s800-c-k-c0x00ffffff-no-rj"
+    },
     "UCzPkgcxxy2-ZQxwtOHypjeQ": {
       "name": "One-Pot Broke Kitchen",
       "subs": 9,
@@ -162,82 +238,6 @@
       "engagement_pct": 4.25,
       "handle": "@writteninthestarsdaily",
       "avatar": "https://yt3.ggpht.com/Ecd0Ritbb87UzoNkXLDLmpTyVoSR5ull9DCvyuqhnWE2vCMkHPcVs2Ngrn02NZbovcf8BtBE=s800-c-k-c0x00ffffff-no-rj"
-    },
-    "UCXD_Tww1wi5pn2n3JxGhLtw": {
-      "name": "Robot Brain Workshop",
-      "subs": 0,
-      "views": 483,
-      "likes": 4,
-      "videos": 8,
-      "comments": 4,
-      "shorts": 3,
-      "longs": 5,
-      "breakout": {
-        "id": "VfgY8Cn1_lE",
-        "title": "It Copies You: The Pose Test #shorts",
-        "views": 241,
-        "likes": 0
-      },
-      "engagement_pct": 0.83,
-      "handle": "@robotbrainworkshop",
-      "avatar": "https://yt3.ggpht.com/Rn15Ca3sv8f2GdxgcaJ-Z9RBSZiPY-RQXiZs9FnNUc0jmO-_gVqbLv-78_BzeBYF3cAsBFkmAeY=s800-c-k-c0x00ffffff-no-rj"
-    },
-    "UC5nNRc2NdXLV1FXln9TZh9g": {
-      "name": "The Instant Ramen Chef!",
-      "subs": 11,
-      "views": 3676,
-      "likes": 60,
-      "videos": 15,
-      "comments": 11,
-      "shorts": 8,
-      "longs": 7,
-      "breakout": {
-        "id": "swrZ42-e9rM",
-        "title": "Cold Buldak: The Summer Bowl (Rinse Is the Whole Trick) #shorts",
-        "views": 1038,
-        "likes": 11
-      },
-      "engagement_pct": 1.63,
-      "handle": "@theinstantramenchef",
-      "avatar": "https://yt3.ggpht.com/-wsuCUD90pwVB4W5zncbVvxRODC46QjDkST1YL_c1J_00QsIcYvhycAvwv7d8xS6AufQK3eo5A=s800-c-k-c0x00ffffff-no-rj"
-    },
-    "UCr4Chp7whht_UR9syZJ-1Ww": {
-      "name": "Micro Farmer",
-      "subs": 78,
-      "views": 17414,
-      "likes": 521,
-      "videos": 28,
-      "comments": 48,
-      "shorts": 15,
-      "longs": 13,
-      "breakout": {
-        "id": "qFIu4wTi5CE",
-        "title": "From a Store Cup to a Real Tank: A Betta's First 48 Hours #shorts",
-        "views": 2491,
-        "likes": 71
-      },
-      "engagement_pct": 2.99,
-      "handle": "@microfarmerofficial",
-      "avatar": "https://yt3.ggpht.com/CSwmSqRmgTz_MtJqW06RjB88hQ2vyUK14zIMdTGJsTbTnQewh56tYNKTrVOWOJ4txSxCu-YUtQ=s800-c-k-c0x00ffffff-no-rj"
-    },
-    "UCEUUYLKRajxVicLbFP2Kflg": {
-      "name": "The Claim vs. The Record",
-      "subs": 0,
-      "views": 81,
-      "likes": 2,
-      "videos": 6,
-      "comments": 2,
-      "shorts": 3,
-      "longs": 3,
-      "breakout": {
-        "id": "PgiKLmqXSL4",
-        "title": "There Is Only One Legal Identity: The All Caps Verdict #shorts",
-        "views": 18,
-        "likes": 0
-      },
-      "engagement_pct": 2.47,
-      "handle": "@claimvsrecord",
-      "avatar": "https://yt3.ggpht.com/HEqJEDUgk0h1rLBJ07RaTewmE0iLlHlXbqmxotUWFhT-HNgfLKX0tf53wmFIk4KvAsmkvM8OWA=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCOO3mPBLqswzouZ2jP0cpFg": {
       "name": "After the Sirens",
