@@ -4881,3 +4881,12 @@ _lb_anchor = 'Google posts, social content, review replies and customer emails f
 if "sampler-card-local-business-marketing" not in _lb_h and _lb_h.count(_lb_anchor) == 1:
     open("shop.html", "w", encoding="utf-8").write(_lb_h.replace(_lb_anchor, _lb_anchor + _lb_card, 1))
     print("local business sampler card added to shop.html")
+
+
+# ---- Free sampler card, Etsy Sellers (2026-12-14, hero pack priority) ----
+_es_card = '<!-- sampler-card-etsy-sellers --><div class="book srow" style="text-align:left"><div class="bt"><a class="pvlink" href="https://ko-fi.com/s/f9e899b0cc">Free Sampler, 5 AI Prompts for Etsy Sellers</a></div><div class="tp" style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.25rem;margin-top:4px">FREE</div><p class="bkblurb">New to AI? Start here. Five basic prompts with plain language teaching: a listing title, a product description, a buyer review reply, a new product announcement, and a fair price check. Share it freely. The full pack has 53 prompts for $19.</p><div class="s" style="color:#9fb3a1;font-size:.9rem;margin-top:2px">8 page PDF, instant download, no email needed to read it. No promise of sales, rankings, traffic, or income.</div><a class="lookbtn" href="https://ko-fi.com/s/f9e899b0cc">Get the free sampler</a></div>'
+_es_h = open("shop.html", encoding="utf-8").read()
+_es_anchor = '<a class="lookbtn" href="preview-ai-prompts-etsy-sellers.html">&#128214; Look Inside: flip through it</a></div>'
+if "sampler-card-etsy-sellers" not in _es_h and _es_h.count(_es_anchor) == 1:
+    open("shop.html", "w", encoding="utf-8").write(_es_h.replace(_es_anchor, _es_anchor + _es_card, 1))
+    print("etsy sellers sampler card added to shop.html")
