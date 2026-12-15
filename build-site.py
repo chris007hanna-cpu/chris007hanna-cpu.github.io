@@ -4890,3 +4890,12 @@ _es_anchor = '<a class="lookbtn" href="preview-ai-prompts-etsy-sellers.html">&#1
 if "sampler-card-etsy-sellers" not in _es_h and _es_h.count(_es_anchor) == 1:
     open("shop.html", "w", encoding="utf-8").write(_es_h.replace(_es_anchor, _es_anchor + _es_card, 1))
     print("etsy sellers sampler card added to shop.html")
+
+
+# ---- Free sampler card, Restaurants (2026-12-14, hero pack priority) ----
+_rs_card = '<!-- sampler-card-restaurants --><div class="book srow" style="text-align:left"><div class="bt"><a class="pvlink" href="https://ko-fi.com/s/b59d0111cc">Free Sampler, 5 AI Prompts for Restaurants</a></div><div class="tp" style="font-family:Oswald,sans-serif;color:#ffd95e;font-size:1.25rem;margin-top:4px">FREE</div><p class="bkblurb">New to AI? Start here. Five basic prompts with plain language teaching: a reservation reply, a menu description, a daily special announcement, a tough review reply, and a catering inquiry reply. Share it freely. The full pack has 52 prompts for $19.</p><div class="s" style="color:#9fb3a1;font-size:.9rem;margin-top:2px">8 page PDF, instant download, no email needed to read it. No promise of customers, bookings, reviews, rankings, or income.</div><a class="lookbtn" href="https://ko-fi.com/s/b59d0111cc">Get the free sampler</a></div>'
+_rs_h = open("shop.html", encoding="utf-8").read()
+_rs_anchor = '<a class="lookbtn" href="preview-ai-prompts-restaurants.html">&#128214; Look Inside: flip through it</a></div>'
+if "sampler-card-restaurants" not in _rs_h and _rs_h.count(_rs_anchor) == 1:
+    open("shop.html", "w", encoding="utf-8").write(_rs_h.replace(_rs_anchor, _rs_anchor + _rs_card, 1))
+    print("restaurants sampler card added to shop.html")
