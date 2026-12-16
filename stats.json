@@ -1,11 +1,11 @@
 {
-  "updated_iso": "2026-12-15T21:56:25.191513-06:00",
-  "updated_display": "Dec 15, 2026, 9:56 PM CT",
+  "updated_iso": "2026-12-15T22:56:44.257367-06:00",
+  "updated_display": "Dec 15, 2026, 10:56 PM CT",
   "source": "live pull",
   "totals": {
     "channels": 14,
     "subs": 205,
-    "views": 54639,
+    "views": 54690,
     "likes": 1482,
     "videos": 302,
     "comments": 111
@@ -14,7 +14,7 @@
     "UCr4Chp7whht_UR9syZJ-1Ww": {
       "name": "Micro Farmer",
       "subs": 78,
-      "views": 17469,
+      "views": 17506,
       "likes": 521,
       "videos": 28,
       "comments": 48,
@@ -29,6 +29,25 @@
       "engagement_pct": 2.98,
       "handle": "@microfarmerofficial",
       "avatar": "https://yt3.ggpht.com/CSwmSqRmgTz_MtJqW06RjB88hQ2vyUK14zIMdTGJsTbTnQewh56tYNKTrVOWOJ4txSxCu-YUtQ=s800-c-k-c0x00ffffff-no-rj"
+    },
+    "UCEUUYLKRajxVicLbFP2Kflg": {
+      "name": "The Claim vs. The Record",
+      "subs": 0,
+      "views": 81,
+      "likes": 2,
+      "videos": 6,
+      "comments": 2,
+      "shorts": 3,
+      "longs": 3,
+      "breakout": {
+        "id": "PgiKLmqXSL4",
+        "title": "There Is Only One Legal Identity: The All Caps Verdict #shorts",
+        "views": 18,
+        "likes": 0
+      },
+      "engagement_pct": 2.47,
+      "handle": "@claimvsrecord",
+      "avatar": "https://yt3.ggpht.com/HEqJEDUgk0h1rLBJ07RaTewmE0iLlHlXbqmxotUWFhT-HNgfLKX0tf53wmFIk4KvAsmkvM8OWA=s800-c-k-c0x00ffffff-no-rj"
     },
     "UC5nNRc2NdXLV1FXln9TZh9g": {
       "name": "The Instant Ramen Chef!",
@@ -48,25 +67,6 @@
       "engagement_pct": 1.63,
       "handle": "@theinstantramenchef",
       "avatar": "https://yt3.ggpht.com/-wsuCUD90pwVB4W5zncbVvxRODC46QjDkST1YL_c1J_00QsIcYvhycAvwv7d8xS6AufQK3eo5A=s800-c-k-c0x00ffffff-no-rj"
-    },
-    "UCzPkgcxxy2-ZQxwtOHypjeQ": {
-      "name": "One-Pot Broke Kitchen",
-      "subs": 9,
-      "views": 762,
-      "likes": 37,
-      "videos": 11,
-      "comments": 1,
-      "shorts": 5,
-      "longs": 6,
-      "breakout": {
-        "id": "38980Am3g9Q",
-        "title": "One Pan Breakfast Lasagna: Hash Browns, Sausage, Egg and Cheese, About $3.30 a Pan #shorts",
-        "views": 345,
-        "likes": 17
-      },
-      "engagement_pct": 4.86,
-      "handle": "@onepotbrokekitchen",
-      "avatar": "https://yt3.ggpht.com/vPZ-T1yHtMvrxlPGB9NxGw20SenHBuRiUP0_iot49tVR6PL-bWVrIogAF5zAf4CadlUcWGhR=s800-c-k-c0x00ffffff-no-rj"
     },
     "UC1os6Wse_GZEkUw10Y0WxBQ": {
       "name": "AI Black Belt",
@@ -128,7 +128,7 @@
     "UCOa38iZ_dzxk98hBiQRsl6Q": {
       "name": "Paws While You Work",
       "subs": 43,
-      "views": 16611,
+      "views": 16623,
       "likes": 348,
       "videos": 25,
       "comments": 16,
@@ -163,10 +163,29 @@
       "handle": "@paperfirsttrading",
       "avatar": "https://yt3.ggpht.com/ksbsAAR7QrOBMih1_u_GV1OgEnWm4wr8WhPAijW-wc291h9dPQpBGGU-6TkMhUHYlfXUT7GaGQ=s800-c-k-c0x00ffffff-no-rj"
     },
+    "UCzPkgcxxy2-ZQxwtOHypjeQ": {
+      "name": "One-Pot Broke Kitchen",
+      "subs": 9,
+      "views": 762,
+      "likes": 37,
+      "videos": 11,
+      "comments": 1,
+      "shorts": 5,
+      "longs": 6,
+      "breakout": {
+        "id": "38980Am3g9Q",
+        "title": "One Pan Breakfast Lasagna: Hash Browns, Sausage, Egg and Cheese, About $3.30 a Pan #shorts",
+        "views": 345,
+        "likes": 17
+      },
+      "engagement_pct": 4.86,
+      "handle": "@onepotbrokekitchen",
+      "avatar": "https://yt3.ggpht.com/vPZ-T1yHtMvrxlPGB9NxGw20SenHBuRiUP0_iot49tVR6PL-bWVrIogAF5zAf4CadlUcWGhR=s800-c-k-c0x00ffffff-no-rj"
+    },
     "UC6M4P62to1D6jMt0smdqiNQ": {
       "name": "What We Do In Darkness",
       "subs": 15,
-      "views": 6788,
+      "views": 6790,
       "likes": 156,
       "videos": 79,
       "comments": 10,
@@ -194,7 +213,7 @@
       "breakout": {
         "id": "nphMmIbVlxo",
         "title": "Why Do Crows Rub Live Ants Into Their Feathers? Anting, Decoded #shorts",
-        "views": 4401,
+        "views": 4400,
         "likes": 172
       },
       "engagement_pct": 3.92,
@@ -219,25 +238,6 @@
       "engagement_pct": 4.25,
       "handle": "@writteninthestarsdaily",
       "avatar": "https://yt3.ggpht.com/Ecd0Ritbb87UzoNkXLDLmpTyVoSR5ull9DCvyuqhnWE2vCMkHPcVs2Ngrn02NZbovcf8BtBE=s800-c-k-c0x00ffffff-no-rj"
-    },
-    "UCEUUYLKRajxVicLbFP2Kflg": {
-      "name": "The Claim vs. The Record",
-      "subs": 0,
-      "views": 81,
-      "likes": 2,
-      "videos": 6,
-      "comments": 2,
-      "shorts": 3,
-      "longs": 3,
-      "breakout": {
-        "id": "PgiKLmqXSL4",
-        "title": "There Is Only One Legal Identity: The All Caps Verdict #shorts",
-        "views": 18,
-        "likes": 0
-      },
-      "engagement_pct": 2.47,
-      "handle": "@claimvsrecord",
-      "avatar": "https://yt3.ggpht.com/HEqJEDUgk0h1rLBJ07RaTewmE0iLlHlXbqmxotUWFhT-HNgfLKX0tf53wmFIk4KvAsmkvM8OWA=s800-c-k-c0x00ffffff-no-rj"
     },
     "UCOO3mPBLqswzouZ2jP0cpFg": {
       "name": "After the Sirens",
