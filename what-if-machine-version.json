@@ -3,7 +3,7 @@
  "versionName": "1.0",
  "latestVersionCode": 1,
  "latestVersionName": "1.0",
- "apkUrl": "https://chris007hanna-cpu.github.io/assets/downloads/what-if-machine-v1.apk",
- "notes": "First release of the What If Machine companion app: the full What If Machine catalog, refreshed from the channel feed at every launch, with search and favorites.",
- "package": "com.hannapress.whatifmachine"
+ "notes": "The What If Machine companion app is retired. Its video catalog is no longer available, and no new downloads are offered. Thank you for using it.",
+ "package": "com.hannapress.whatifmachine",
+ "retired": true
 }
