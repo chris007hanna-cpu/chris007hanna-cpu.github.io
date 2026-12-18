@@ -6,6 +6,6 @@
   "latestVersionCode": 8,
   "latestVersionName": "1.7",
   "apkUrl": "https://chris007hanna-cpu.github.io/sleep-app/sleep-sounds.apk",
-  "notes": "Version 1.7: the built-in video catalog holds the 69 videos current at the Nov 20 build. The live catalog is the same 69 videos (v7), so a fresh install shows the full list even before its first online refresh. Everything else is unchanged from the previous build: the launch time update check, background playback, duration and timer, black screen and full screen all unchanged.",
+  "notes": "Version 1.7: the built in video catalog holds the 69 videos current at the Nov 20 build. The live catalog grows online beyond that built in list, so a fresh install shows the built in videos until its first online refresh pulls the current catalog. Everything else is unchanged from the previous build: the launch time update check, background playback, duration and timer, black screen and full screen all unchanged.",
   "published": "2026-11-20"
 }
