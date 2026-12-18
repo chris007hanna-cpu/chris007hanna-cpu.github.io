@@ -1596,7 +1596,7 @@ for _an, _ab, _aurl, _aj in [
  ("Fishing Log", "Log, search, stats and guide features, and your catches carry over.", "fishing-log-v2.apk", "fishing-log-version.json"),
  ("Phone Butler", "Real storage breakdown, largest files, duplicate photos, app sizes and downloads review, with deletion only where you say so.", "phone-butler-v2.apk", "phone-butler-version.json"),
 ]: apps_body += _aprow(_an, _ab, _aurl, _aj)
-open('apps.html','w').write(page("Apps: Free Android Apps by Irish + Nova", "Free Android apps from Irish + Nova: Field Manuals offline survival library, Sleep Sounds, Dad Jokes Daily, Ramen Chef, Phone Butler, Fishing Log and more, to download.", "apps.html", "APPS", "Free Android apps. <b>Built by Irish + Nova.</b>", apps_body))
+open('apps.html','w').write(page("Apps: Free Android Apps by Irish + Nova", "Free Android apps from Irish + Nova: Field Manuals offline survival library, Sleep Sounds, Dad Jokes Daily, Ramen Chef, Phone Butler, Fishing Log and more.", "apps.html", "APPS", "Free Android apps. <b>Built by Irish + Nova.</b>", apps_body))
 print('apps.html', os.path.getsize('apps.html'))
 
 def _D(get, fits, notincl, **kw):
