@@ -1,5 +1,5 @@
 {
- "apkUrl": "https://chris007hanna-cpu.github.io/assets/downloads/simple-survival-v3.1.apk",
+ "apkUrl": "https://chris007hanna-cpu.github.io/assets/downloads/field-manuals-v3.1.apk",
  "app": "simple-survival",
  "notes": "The Field Manuals build: complete public domain manuals live inside the app, readable fully offline, with hyperlinked chapter contents. FM 21-76 (US Army, 1992) complete; AFR 64-4 Volume I (US Air Force, 1985) complete; the Ranger handbooks (SH 21-76 Chapter 14 and the full TC 3-21.76, 2017); the Navy survival library (Survival on Land and Sea, 1944, plus NAVEDTRA 14325 Chapter 15 and the water survival chapters of NETC P1552/16); and the 1911 Boy Scout Handbook complete with its original illustration plates, knots and tracks included. Manuals only. There is no video catalog and no channel to subscribe to.",
  "package": "com.hannapress.simplesurvival",

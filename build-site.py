@@ -1588,7 +1588,7 @@ for _an, _ab, _aurl, _aj in [
 ]: apps_body += _aprow(_an, _ab, _aurl, _aj)
 apps_body += '<div class="sec">Tools, games &amp; everyday apps</div>'
 for _an, _ab, _aurl, _aj in [
- ("&#127963;&#65039; Field Manuals App", "Complete public domain field manuals that read fully offline: FM 21-76, AFR 64-4 Volume I, the Ranger handbooks, the Navy survival library, and the 1911 Boy Scout Handbook. For learning and planning. Follow local emergency guidance in a real emergency. Pair it with our <a href=\"preview-survival-72-hour-binder.html\">72-Hour Ready Binder, $12</a>, the printable household plan.", "assets/downloads/simple-survival-v3.1.apk", "simple-survival-version.json"),
+ ("&#127963;&#65039; Field Manuals App", "Complete public domain field manuals that read fully offline: FM 21-76, AFR 64-4 Volume I, the Ranger handbooks, the Navy survival library, and the 1911 Boy Scout Handbook. For learning and planning. Follow local emergency guidance in a real emergency. Pair it with our <a href=\"preview-survival-72-hour-binder.html\">72-Hour Ready Binder, $12</a>, the printable household plan.", "assets/downloads/field-manuals-v3.1.apk", "simple-survival-version.json"),
  ("Basic Strategy Trainer", "Charts, practice, odds and responsible play content.", "basic-strategy-v2.apk", "basic-strategy-version.json"),
  ("Cocktail Craft", "42 classic cocktails, the Techniques and Drink Responsibly pages, and your favorites.", "cocktail-craft-v2.apk", "cocktail-craft-version.json"),
  ("Coin and Card Scout", "Coin and card checks, checklists and your find log.", "coin-card-scout-v2.apk", "coin-card-scout-version.json"),
