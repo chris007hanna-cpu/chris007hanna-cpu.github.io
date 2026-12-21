@@ -178,7 +178,13 @@ a,p,h1,h2,h3,span,b{overflow-wrap:anywhere}
 </div>
 <div id="ndFeed" aria-live="polite"></div>
 <h3>3. Groups</h3>
-<div class="row" id="ndGroups"></div>
+<div class="card"><b>Create a group</b><p class="mut">New groups show here right away on your device and go to moderators for public listing. No exact home addresses in group names or rules.</p>
+<div class="grid"><input id="gName" maxlength="70" placeholder="Group name, example Lake Hamilton Walkers"><select id="gCat"><option>Community</option><option>Outdoors</option><option>Parents and Family</option><option>Buy Nothing and Free</option><option>Small Business</option><option>Faith and Volunteers</option><option>Hobbies</option><option>Safety</option></select></div>
+<div class="grid" style="margin-top:8px"><select id="gArea"><option>All Hot Springs</option><option>Downtown and Bathhouse Row</option><option>Whittington and West Mountain</option><option>South Hot Springs</option><option>Central Avenue Corridor</option><option>Lake Hamilton</option><option>Hot Springs Village</option><option>Pearcy and Airport Road</option><option>Mountain Pine</option><option>Outside town, Garland County</option></select><select id="gPrivacy"><option>Public, anyone can see</option><option>Private, members only after approval</option></select></div>
+<textarea id="gDesc" rows="2" maxlength="500" placeholder="What is this group for, who should join" style="margin-top:8px"></textarea>
+<textarea id="gRules" rows="2" maxlength="500" placeholder="Group rules, example be kind, no spam, public meetups" style="margin-top:8px"></textarea>
+<div class="row" style="margin-top:8px"><button class="pill" type="button" id="gCreate">Create group</button><span class="mut" id="gMsg" role="status"></span></div></div>
+<div id="ndGroups"></div>
 <h3>4. Events calendar</h3>
 <div class="cal" id="ndCal" aria-label="This month calendar"></div>
 <div id="ndEvents"></div>
@@ -240,8 +246,20 @@ if(a==="report"){note("Report received. Moderators review it before anything goe
 if(a==="block"){blocked.push(b.dataset.n);save("ndBlocked",blocked);note("Blocked. Their posts are hidden on this device.")}
 render()}})}
 document.getElementById("ndSearch").addEventListener("input",render);
-var g=document.getElementById("ndGroups");
-GROUPS.forEach(function(name){var b=document.createElement("button");b.className="cat"+(joined.indexOf(name)>-1?" on":"");b.textContent=(joined.indexOf(name)>-1?"✓ ":"")+name;b.onclick=function(){var i=joined.indexOf(name);if(i>-1)joined.splice(i,1);else{joined.push(name);note("Joined "+name+".")}save("ndJoined",joined);b.className="cat"+(joined.indexOf(name)>-1?" on":"");b.textContent=(joined.indexOf(name)>-1?"✓ ":"")+name};g.appendChild(b)});
+var customGroups=load("ndCustomGroups",[]),groupQueue=load("ndGroupQueue",[]),groupReports=load("ndGroupReports",[]);
+function renderGroups(){var g=document.getElementById("ndGroups");var all=GROUPS.map(function(n){return{name:n,desc:"Hub group for Hot Springs neighbors.",cat:"Community",area:"All Hot Springs",privacy:"Public, anyone can see",rules:"Be kind. No spam. Public meetups."}}).concat(customGroups);
+g.innerHTML=all.map(function(gr){var isJ=joined.indexOf(gr.name)>-1;return "<article class=card><span class=tag>"+esc(gr.cat||"Community")+"</span> <span class=tag>"+esc(gr.privacy||"Public")+"</span>"+(gr.pending?" <span class='tag demo'>Pending moderation</span>":"")+"<p><b>"+esc(gr.name)+"</b></p><p>"+esc(gr.desc||"")+"</p><p class=mut>"+esc(gr.area||"All Hot Springs")+" · Rules: "+esc(gr.rules||"Be kind.")+"</p><div class='row acts'><button data-gjoin='"+esc(gr.name)+"'>"+(isJ?"Leave group":"Join group")+"</button><button data-greport='"+esc(gr.name)+"'>Report group</button></div></article>"}).join("");
+[].forEach.call(g.querySelectorAll("[data-gjoin]"),function(b){b.onclick=function(){var n=b.dataset.gjoin,i=joined.indexOf(n);if(i>-1){joined.splice(i,1);note("Left "+n+".")}else{joined.push(n);note("Joined "+n+".")}save("ndJoined",joined);renderGroups()}});
+[].forEach.call(g.querySelectorAll("[data-greport]"),function(b){b.onclick=function(){groupReports.push({name:b.dataset.greport,at:Date.now()});save("ndGroupReports",groupReports);note("Group report received. Moderators review it.");alert("Reported. Moderators review every group report.")}})}
+renderGroups();
+document.getElementById("gCreate").onclick=async function(){var name=document.getElementById("gName").value.trim(),desc=document.getElementById("gDesc").value.trim();var msgEl=document.getElementById("gMsg");
+if(name.length<3||desc.length<10){msgEl.textContent="Add a group name and a short description first.";return}
+if(customGroups.concat(GROUPS.map(function(n){return{name:n}})).some(function(x){return x.name.toLowerCase()===name.toLowerCase()})){msgEl.textContent="That group name already exists. Pick a clearer name.";return}
+var gr={id:Date.now(),name:name,desc:desc,cat:document.getElementById("gCat").value,area:document.getElementById("gArea").value,privacy:document.getElementById("gPrivacy").value,rules:document.getElementById("gRules").value.trim()||"Be kind. No spam. Public meetups.",pending:1,created:new Date().toISOString()};
+var shared=false;try{var sess=JSON.parse(localStorage.getItem("hsHubSession")||"null");var r=await fetch("https://bsxkzkljkhlqnismhfub.supabase.co/rest/v1/hub_groups",{method:"POST",headers:{apikey:"sb_publishable__T8wNzg_x0cXSnQ_Z4UbFg_I4L6QkVh","Content-Type":"application/json",Prefer:"return=minimal",Authorization:"Bearer "+((sess&&sess.access_token)||"sb_publishable__T8wNzg_x0cXSnQ_Z4UbFg_I4L6QkVh")},body:JSON.stringify({name:gr.name,description:gr.desc,category:gr.cat,neighborhood:gr.area,privacy:gr.privacy,rules:gr.rules,status:"pending"})});shared=r.ok}catch(e){}
+customGroups.unshift(gr);groupQueue.unshift(gr);save("ndCustomGroups",customGroups);save("ndGroupQueue",groupQueue);if(joined.indexOf(name)<0)joined.push(name);save("ndJoined",joined);
+["gName","gDesc","gRules"].forEach(function(id){document.getElementById(id).value=""});renderGroups();note("Group created: "+name+". Pending moderator review for public listing.");
+msgEl.textContent=shared?"Group created and sent to moderators.":"Group created on this device and queued for moderators. Shared group table is not live yet, so other phones will not see it until moderators publish it."};
 var now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),cal="";
 ["S","M","T","W","T","F","S"].forEach(function(d){cal+="<div><b>"+d+"</b></div>"});
 for(var i=0;i<first;i++)cal+="<div></div>";
@@ -326,15 +344,18 @@ bell();render();
 
 <dialog id="authDlg"><form class="dlg" id="aform" method="dialog">
 <h2 id="aTitle">Log in to Hot Springs Hub</h2><p class="mut" id="aIntro">Browse free without an account. Log in to sync your profile and ask for a People listing. Email verification is required.</p>
-<div id="aSigned" hidden><p id="aWho"></p><button class="submit" type="button" onclick="hsLogout()">Log Out</button></div>
+<div id="aSigned" hidden><p id="aWho"></p><label>Set a new password, optional</label><div style="display:flex;gap:8px"><input id="aNewPass" type="password" autocomplete="new-password" minlength="8" placeholder="New password" style="flex:1"><button class="ghost" type="button" onclick="hsTogglePass('aNewPass',this)" aria-label="Show or hide new password">👁 Show</button></div><button class="ghost" type="button" onclick="hsSetPassword()">Save new password</button><button class="submit" type="button" onclick="hsLogout()">Log Out</button></div>
 <div id="aFields">
 <label>Email</label><input id="aEmail" type="email" autocomplete="email" required>
-<label>Password</label><input id="aPass" type="password" autocomplete="current-password" minlength="8" required>
+<label>Password</label><div style="display:flex;gap:8px"><input id="aPass" type="password" autocomplete="current-password" minlength="8" required style="flex:1"><button class="ghost" type="button" onclick="hsTogglePass('aPass',this)" aria-label="Show or hide password">👁 Show</button></div>
 <p class="mut" id="aMsg" role="status"></p>
 <button class="submit" type="submit" id="aSubmit">Log In</button>
 <button class="ghost" type="button" id="aToggle" onclick="hsAuthToggle()">New here? Create account</button>
 <button class="ghost" type="button" onclick="hsReset()">Forgot password</button>
 <button class="ghost" type="button" onclick="hsResend()">Resend verification email</button>
+<button class="ghost" type="button" onclick="hsMagic()">Email me a sign in link instead</button>
+<label>Or enter the email code</label><div style="display:flex;gap:8px"><input id="aCode" inputmode="numeric" autocomplete="one-time-code" placeholder="6 digit code" style="flex:1"><button class="ghost" type="button" onclick="hsVerifyCode()">Verify code</button></div>
+<p class="mut">Verification links must open on this same Hub page. If a link opens the wrong place or says expired, use Resend, the sign in link, or the code here. Check spam and promotions too.</p>
 </div>
 <p class="mut">18 plus for posting and People profiles. We never sell your email. Contact details stay private to moderators. Hub terms and privacy apply.</p>
 <button class="ghost" type="button" onclick="document.getElementById('authDlg').close()">Close</button>
@@ -655,7 +676,7 @@ addEventListener("resize",function(){var r=btn.getBoundingClientRect();if(btn.st
 <script>
 (function(){
 const SB="https://bsxkzkljkhlqnismhfub.supabase.co",KEY="sb_publishable__T8wNzg_x0cXSnQ_Z4UbFg_I4L6QkVh";
-let mode="login",session=null;try{session=JSON.parse(localStorage.getItem("hsHubSession")||"null")}catch(e){}
+let mode="login",session=null;const REDIRECT=location.origin+location.pathname;try{session=JSON.parse(localStorage.getItem("hsHubSession")||"null")}catch(e){}
 window.__hsVerified=false;
 const $=id=>document.getElementById(id);
 async function api(path,opts={}){const h={apikey:KEY,"Content-Type":"application/json",...(opts.headers||{})};if(session&&session.access_token)h.Authorization="Bearer "+session.access_token;const r=await fetch(SB+path,{...opts,headers:h});let j=null;try{j=await r.json()}catch(e){}return{r,j}}
@@ -673,18 +694,29 @@ async function loadUser(){if(!session)return paint();let{r,j}=await api("/auth/v
  paint()}
 window.hsSyncProfile=async function(){if(!session||!window.__hsVerified)return;const p=JSON.parse(localStorage.getItem("hsHubProfile")||"{}");const {photo,hero,...rest}=p;await api("/auth/v1/user",{method:"PUT",body:JSON.stringify({data:{hub_profile:rest}})})};
 window.hsLogout=async function(){await api("/auth/v1/logout",{method:"POST",body:"{}"});session=null;window.__hsVerified=false;localStorage.removeItem("hsHubSession");paint();toast("Logged out")};
-window.hsReset=async function(){const email=$("aEmail").value.trim();if(!email)return msg("Enter your email first.");const{r}=await api("/auth/v1/recover",{method:"POST",body:JSON.stringify({email,options:{redirect_to:location.origin+location.pathname}})});msg(r.ok?"Password reset email sent. Check your inbox.":"Could not send reset email. Check the address and try again.")};
-window.hsResend=async function(){const email=$("aEmail").value.trim();if(!email)return msg("Enter your email first.");const{r}=await api("/auth/v1/resend",{method:"POST",body:JSON.stringify({type:"signup",email,options:{email_redirect_to:location.origin+location.pathname}})});msg(r.ok?"Verification email sent again. Check your inbox.":"Could not resend. Try again in a minute.")};
+window.hsTogglePass=function(id,btn){const el=$(id);const show=el.type==="password";el.type=show?"text":"password";btn.textContent=show?"🙈 Hide":"👁 Show";el.focus()};
+window.hsSetPassword=async function(){const password=$("aNewPass").value;if(password.length<8)return msg("New password needs at least 8 characters.");const{r,j}=await api("/auth/v1/user",{method:"PUT",body:JSON.stringify({password})});msg(r.ok?"Password saved. Use it next login.":((j&&(j.msg||j.message))||"Could not save password. Log in again and retry."));if(r.ok)$("aNewPass").value=""};
+window.hsReset=async function(){const email=$("aEmail").value.trim();if(!email)return msg("Enter your email first.");const{r,j}=await api("/auth/v1/recover?redirect_to="+encodeURIComponent(REDIRECT),{method:"POST",body:JSON.stringify({email})});msg(r.ok?"Password reset email sent. Open it on this device, it returns here to set a new password. Check spam too.":((j&&(j.msg||j.message))||"Could not send reset email. Wait a minute and try again."))};
+window.hsResend=async function(){const email=$("aEmail").value.trim();if(!email)return msg("Enter your email first.");const{r,j}=await api("/auth/v1/resend?redirect_to="+encodeURIComponent(REDIRECT),{method:"POST",body:JSON.stringify({type:"signup",email})});msg(r.ok?"Verification email sent again. Open the newest one only, older links expire. Check spam and promotions.":((j&&(j.msg||j.message))||"Could not resend. Wait a minute, email limits are strict."))};
+window.hsMagic=async function(){const email=$("aEmail").value.trim();if(!email)return msg("Enter your email first.");const{r,j}=await api("/auth/v1/otp?redirect_to="+encodeURIComponent(REDIRECT),{method:"POST",body:JSON.stringify({email,create_user:true})});msg(r.ok?"Sign in link and code sent. Open the newest email, or type the code here.":((j&&(j.msg||j.message))||"Could not send sign in email. Wait a minute and try again."))};
+window.hsVerifyCode=async function(){const email=$("aEmail").value.trim(),token=$("aCode").value.trim();if(!email||!token)return msg("Enter email and the code from the newest email.");msg("Verifying code...");
+for(const type of ["email","signup","magiclink"]){const{r,j}=await api("/auth/v1/verify",{method:"POST",body:JSON.stringify({type,email,token})});if(r.ok&&j.access_token){session=j;localStorage.setItem("hsHubSession",JSON.stringify(session));await loadUser();$("authDlg").close();toast("Email verified. You are logged in.");return}}
+msg("Code did not verify. Use the newest email only, codes expire fast. Tap Email me a sign in link for a fresh one.")};
 $("aform").addEventListener("submit",async e=>{e.preventDefault();const email=$("aEmail").value.trim(),password=$("aPass").value;msg("Working...");
- if(mode==="signup"){const{r,j}=await api("/auth/v1/signup",{method:"POST",body:JSON.stringify({email,password,options:{email_redirect_to:location.origin+location.pathname}})});
+ if(mode==="signup"){const{r,j}=await api("/auth/v1/signup?redirect_to="+encodeURIComponent(REDIRECT),{method:"POST",body:JSON.stringify({email,password,data:{hub_source:"hot_springs_hub"}})});
   if(!r.ok)return msg((j&&(j.msg||j.message||j.error_description))||"Signup failed. Check email and password.");
-  msg("Account created. Verify your email from the message we sent, then log in.");mode="login";paint();return}
+  if(j&&j.access_token){session=j;localStorage.setItem("hsHubSession",JSON.stringify(session));await loadUser();$("authDlg").close();toast("Account created and logged in.");return}
+  if(j&&j.identities&&j.identities.length===0){msg("That email already has an account. Log in, or use Forgot password, Resend verification, or Email me a sign in link.");mode="login";paint();return}
+  msg("Account created. Open the newest verification email, it returns to this Hub page. No email in 2 minutes? Check spam, then tap Resend verification or Email me a sign in link.");mode="login";paint();return}
  const{r,j}=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email,password})});
- if(!r.ok){const m=(j&&(j.msg||j.message||j.error_description))||"";return msg(/confirm/i.test(m)?"Email not verified yet. Open the verification email, then log in.":"Login failed. Check email and password.")}
+ if(!r.ok){const m=(j&&(j.msg||j.message||j.error_description))||"";return msg(/confirm/i.test(m)?"Email not verified yet. Tap Resend verification, or Email me a sign in link, then open the newest email.":/invalid/i.test(m)?"Login failed. Email or password is wrong. Tap Show to check the password, or Forgot password.":(m||"Login failed. Try the sign in link instead."))}
  session=j;localStorage.setItem("hsHubSession",JSON.stringify(session));await loadUser();
  if(!window.__hsVerified){msg("Email not verified yet. Open the verification email, then log in.");await window.hsLogout();return}
  $("authDlg").close();toast("Logged in. Profile synced.")});
-if(location.hash.includes("access_token")||location.hash.includes("type=recovery")||location.hash.includes("type=signup")){const q=new URLSearchParams(location.hash.slice(1));if(q.get("access_token")){session={access_token:q.get("access_token"),refresh_token:q.get("refresh_token")};localStorage.setItem("hsHubSession",JSON.stringify(session));history.replaceState(null,"",location.pathname);setTimeout(()=>toast("Email verified. You are logged in."),600)}}
+const hashQ=new URLSearchParams(location.hash.slice(1)),searchQ=new URLSearchParams(location.search);
+if(hashQ.get("error")||hashQ.get("error_description")||searchQ.get("error")){history.replaceState(null,"",location.pathname);setTimeout(()=>{openAuth();msg("That email link expired or was already used. Tap Resend verification or Email me a sign in link for a fresh one.")},500)}
+else if(searchQ.get("code")){history.replaceState(null,"",location.pathname);setTimeout(()=>{openAuth();msg("That link style cannot finish here. Tap Email me a sign in link and open the newest email, or enter its code.")},500)}
+else if(hashQ.get("access_token")){session={access_token:hashQ.get("access_token"),refresh_token:hashQ.get("refresh_token"),expires_at:hashQ.get("expires_at")};localStorage.setItem("hsHubSession",JSON.stringify(session));const typ=hashQ.get("type");history.replaceState(null,"",location.pathname);setTimeout(()=>{toast(typ==="recovery"?"Reset link accepted. Set a new password in Account.":"Email verified. You are logged in.");if(typ==="recovery")openAuth()},600)}
 loadUser();
 })();
 </script>
