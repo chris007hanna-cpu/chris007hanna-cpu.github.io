@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell With Us Intake, Send Item Photos | Irish + Nova</title>
+<meta name="description" content="Send Irish + Nova item photos, price, condition, and where to sell. eBay, Facebook Marketplace, Craigslist, OfferUp, Mercari, Poshmark, and more today.">
+<meta property="og:title" content="Sell With Us Intake | Irish + Nova"><meta property="og:description" content="Take item photos in the app, pick where to sell, send to Irish + Nova."><meta property="og:image" content="https://chris007hanna-cpu.github.io/sell-intake-icon-512.jpg">
+<link rel="canonical" href="https://chris007hanna-cpu.github.io/sell-intake.html"><link rel="manifest" href="sell-intake-manifest.webmanifest"><meta name="theme-color" content="#0b0f14">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0b0f14;color:#f5f1e6}.wrap{max-width:760px;margin:auto;padding:20px 16px 60px}h1{font-size:34px;line-height:1.05}.gold{color:#e8c15a}.sub,.note{color:#cfc7b4;line-height:1.5}.card{background:#151c25;border:1px solid #2b3644;border-radius:18px;padding:18px;margin:16px 0}label{display:block;font-weight:700;margin:14px 0 6px}input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #3a4656;background:#0e141c;color:#fff;font-size:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid{grid-template-columns:1fr}}.btn{display:block;width:100%;padding:16px;border:0;border-radius:14px;background:#e8c15a;color:#111;font-weight:900;font-size:17px;margin:12px 0;cursor:pointer;text-align:center}.btn2{background:#223044;color:#fff;border:1px solid #43536a}.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:480px){.checks{grid-template-columns:1fr}}.check{display:flex;gap:10px;align-items:center;background:#0e141c;border:1px solid #334154;border-radius:12px;padding:12px;font-weight:700}.check input{width:22px;height:22px;accent-color:#e8c15a}.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}.thumb{position:relative}.thumb img{width:100%;height:105px;object-fit:cover;border-radius:12px}.thumb button{position:absolute;top:6px;right:6px;border:0;border-radius:50%;width:30px;height:30px;background:#000c;color:#fff}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{background:#151c25;border-radius:14px;padding:14px;text-align:center;font-weight:800}.err{color:#ff9b9b;font-weight:800}.ok{color:#8ee6a0;font-weight:800}</style></head>
+<body><main class="wrap"><p class="gold"><b>IRISH + NOVA</b></p><h1>Sell With Us.<br><span class="gold">Send pics. Pick places. We list it.</span></h1>
+<p class="sub">Take photos in the app or upload them, add price and condition, check where you want it sold, and send the packet to Irish + Nova. Terms confirmed with you before listing. No sale guaranteed.</p>
+<div class="steps"><div class="step">1. Pics</div><div class="step">2. Details</div><div class="step">3. Send</div></div>
+<form id="f" action="https://formsubmit.co/irishandnova@gmail.com" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="_subject" value="New Sell With Us item intake"><input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://chris007hanna-cpu.github.io/sell-intake.html?sent=1">
+<input type="hidden" name="marketplaces" id="mh"><input type="file" name="attachment" id="sendFiles" accept="image/jpeg" multiple hidden>
+<section class="card"><h2>1. Item photos</h2><p class="note">Front, back, label, size tag, flaws. Converted to JPG in app. Up to 12.</p>
+<label class="btn" for="camera">Take photos</label><input id="camera" type="file" accept="image/*" capture="environment" multiple hidden>
+<label class="btn btn2" for="gallery">Upload photos</label><input id="gallery" type="file" accept="image/*" multiple hidden>
+<div id="thumbs" class="thumbs"></div><p id="ps" class="note">No photos yet.</p></section>
+<section class="card"><h2>2. Item details</h2><label>Item title *</label><input name="item_title" required placeholder="Nike shoes size 10">
+<div class="grid"><div><label>Category</label><select name="category"><option>Clothing and shoes</option><option>Electronics</option><option>Home and furniture</option><option>Tools</option><option>Collectibles</option><option>Vehicle parts</option><option>Other</option></select></div>
+<div><label>Condition *</label><select name="condition"><option>New with tags</option><option>New without tags</option><option>Like new</option><option>Good</option><option>Fair</option><option>For parts</option></select></div></div>
+<div class="grid"><div><label>Asking price USD *</label><input name="asking_price" type="number" min="1" step="0.01" required></div>
+<div><label>Lowest you will take</label><input name="lowest_price" type="number" min="0" step="0.01"></div></div>
+<div class="grid"><div><label>Brand</label><input name="brand"></div><div><label>Size or model</label><input name="size_model"></div></div>
+<div class="grid"><div><label>Quantity</label><input name="quantity" type="number" min="1" value="1"></div>
+<div><label>Pickup or shipping</label><select name="delivery"><option>Local pickup</option><option>Can ship</option><option>Pickup or ship</option><option>Ask me</option></select></div></div>
+<label>Flaws or damage</label><textarea name="flaws" rows="2"></textarea><label>Description</label><textarea name="description" rows="4"></textarea></section>
+<section class="card"><h2>3. Where should we sell it?</h2><div class="checks" id="checks"></div><button type="button" class="btn btn2" id="all">Check all recommended</button></section>
+<section class="card"><h2>4. Your contact</h2><div class="grid"><div><label>Your name *</label><input name="seller_name" required></div>
+<div><label>Phone or email *</label><input name="seller_contact" required></div></div><label>City and state</label><input name="city_state" placeholder="Hot Springs, AR">
+<label class="check"><input type="checkbox" required><span>I own this item or have permission to sell it, details are true.</span></label>
+<label class="check"><input type="checkbox" required><span>Irish + Nova confirms fees, split, and terms before listing.</span></label>
+<p id="msg" class="note"></p><button class="btn" type="submit">Send pics and item to Irish + Nova</button>
+<button class="btn btn2" type="button" id="share">Share pics packet instead</button>
+<button class="btn btn2" type="button" id="packet">Download packet copy</button>
+<p class="note">Send goes to irishandnova@gmail.com form inbox. Share opens phone share sheet for Messenger, text, or email with JPGs attached. <a href="https://chris007hanna-cpu.github.io/legal.html" style="color:#e8c15a">Legal</a></p></section></form>
+<p class="note">AI assisted service. Marketplace rules and fees apply. Final price and split confirmed in writing before posting.</p></main>
+<script>
+const places=["eBay","Facebook Marketplace","Craigslist","OfferUp","Mercari","Poshmark","Etsy","Depop","Vinted","Whatnot","Nextdoor","Irish + Nova website","Hot Springs Hub","You pick best"];
+places.forEach((p,i)=>checks.insertAdjacentHTML('beforeend','<label class="check"><input type="checkbox" class="place" value="'+p+'" '+(i<6?'checked':'')+'><span>'+p+'</span></label>'));
+all.onclick=()=>document.querySelectorAll('.place').forEach((c,i)=>c.checked=i<10);
+let photos=[];
+async function add(list){for(const file of [...list].slice(0,12-photos.length)){const bmp=await createImageBitmap(file).catch(()=>null);if(!bmp)continue;const s=Math.min(1,1600/Math.max(bmp.width,bmp.height));const cv=document.createElement('canvas');cv.width=bmp.width*s;cv.height=bmp.height*s;cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.82));photos.push(new File([b],'item-'+(photos.length+1)+'.jpg',{type:'image/jpeg'}))}render()}
+function render(){thumbs.innerHTML='';photos.forEach((p,i)=>{const d=document.createElement('div');d.className='thumb';d.innerHTML='<img alt="Item photo"><button type="button">×</button>';d.querySelector('img').src=URL.createObjectURL(p);d.querySelector('button').onclick=()=>{photos.splice(i,1);render()};thumbs.appendChild(d)});ps.textContent=photos.length?photos.length+' JPG photo(s) ready.':'No photos yet.';const dt=new DataTransfer();photos.forEach(p=>dt.items.add(p));sendFiles.files=dt.files}
+camera.onchange=e=>add(e.target.files);gallery.onchange=e=>add(e.target.files);
+function summary(){const fd=new FormData(f),picked=[...document.querySelectorAll('.place:checked')].map(c=>c.value);return{picked,text:['SELL WITH US INTAKE','Item: '+fd.get('item_title'),'Price: $'+fd.get('asking_price'),'Lowest: $'+fd.get('lowest_price'),'Condition: '+fd.get('condition'),'Brand: '+fd.get('brand'),'Size/model: '+fd.get('size_model'),'Sell on: '+picked.join(', '),'Flaws: '+fd.get('flaws'),'Description: '+fd.get('description'),'Seller: '+fd.get('seller_name'),'Contact: '+fd.get('seller_contact'),'City: '+fd.get('city_state'),'Photos: '+photos.length+' JPG'].join('\n')}}
+function valid(){if(!photos.length){msg.className='err';msg.textContent='Add at least one photo first.';return false}if(!document.querySelector('.place:checked')){msg.className='err';msg.textContent='Check at least one place.';return false}return f.reportValidity()}
+f.onsubmit=e=>{if(!valid()){e.preventDefault();return}mh.value=summary().picked.join(', ');render();msg.className='ok';msg.textContent='Sending...'};
+share.onclick=async()=>{if(!valid())return;const s=summary();if(navigator.canShare&&navigator.canShare({files:photos}))await navigator.share({title:'Sell With Us item',text:s.text,files:photos});else location.href='mailto:irishandnova@gmail.com?subject=Sell%20With%20Us%20intake&body='+encodeURIComponent(s.text)};
+packet.onclick=()=>{if(!valid())return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([summary().text],{type:'text/plain'}));a.download='sell-intake.txt';a.click();photos.forEach((p,i)=>setTimeout(()=>{const x=document.createElement('a');x.href=URL.createObjectURL(p);x.download=p.name;x.click()},300*(i+1)))};
+if(new URLSearchParams(location.search).get('sent'))msg.textContent='Sent. Terms confirmed before listing.';
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sell-intake-sw.js').catch(()=>{});
+</script></body></html>

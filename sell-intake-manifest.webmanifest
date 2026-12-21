@@ -1,0 +1,20 @@
+{
+ "name": "Irish + Nova Sell With Us",
+ "short_name": "Sell With Us",
+ "start_url": "sell-intake.html",
+ "display": "standalone",
+ "background_color": "#0b0f14",
+ "theme_color": "#0b0f14",
+ "icons": [
+  {
+   "src": "sell-intake-icon-192.jpg",
+   "sizes": "192x192",
+   "type": "image/jpeg"
+  },
+  {
+   "src": "sell-intake-icon-512.jpg",
+   "sizes": "512x512",
+   "type": "image/jpeg"
+  }
+ ]
+}
