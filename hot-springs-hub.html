@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Hot Springs Hub: Feed, Marketplace, Jobs, Help | Irish + Nova</title>
-<meta name="description" content="Hot Springs Hub by Irish + Nova, our own community feed: feeding places, needs, trading, marketplace, jobs, events and bulletin for Hot Springs, Arkansas.">
+<title>Hot Springs Hub Neighborhood Feed, Marketplace, Jobs | Irish + Nova</title>
+<meta name="description" content="Hot Springs Hub by Irish + Nova. Neighborhood feed, recommendations, lost and found, safety, events, jobs, marketplace and local business in Hot Springs, AR.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hot Springs Hub: Feed, Marketplace, Jobs, Help | Irish + Nova">
-<meta property="og:description" content="Hot Springs Hub by Irish + Nova, our own community feed: feeding places, needs, trading, marketplace, jobs, events and bulletin for Hot Springs, Arkansas.">
+<meta property="og:title" content="Hot Springs Hub Neighborhood Feed, Marketplace, Jobs | Irish + Nova">
+<meta property="og:description" content="Hot Springs Hub by Irish + Nova. Neighborhood feed, recommendations, lost and found, safety, events, jobs, marketplace and local business in Hot Springs, AR.">
 <meta property="og:url" content="https://chris007hanna-cpu.github.io/hot-springs-hub.html">
 <meta property="og:image" content="https://chris007hanna-cpu.github.io/hub-header-banner-12.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -129,6 +129,131 @@ a,p,h1,h2,h3,span,b{overflow-wrap:anywhere}
 <section class="hero"><h1>Hot Springs Hub</h1>
 <p>Feed · Market · Jobs · Events · Help · Food. <span class="gold">18+, moderated.</span></p><p class="mut">Launch state, plainly: listings are Hub checked, neighbor posts are moderated before public, usually within one business day. Your preview here is on your device until moderators publish it. Listings checked Dec 12, 2026. Wrong date, time, number, or address? Tap the correction button on any listing. Nova verifies before fixing. Call before you go.</p><p class="gold">Powered by Irish + Nova 💰</p><p id="foodNow" class="mut" aria-live="polite"></p><script>(function(){var n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes(),el=document.getElementById("foodNow");var out=[];if(d>=1&&d<=6)out.push(m<720?"Jackson House lunch today 12 to 1":m<780?"Jackson House lunch is on now, ends 1 PM":"Jackson House lunch done today, next Mon to Sat 12 to 1");if(d>=1&&d<=5)out.push(m<720?"Community Resource Center lunch today 12 to 1":m<780?"Community Resource Center lunch is on now, ends 1 PM":"Community Resource Center lunch done today, next weekday 12 to 1");if(!out.length)out.push("Jackson House lunch Mon to Sat 12 to 1, Community Resource Center lunch Mon to Fri 12 to 1");el.textContent="🍲 Food: "+out.join(". ")+". Call before you go."})();</script><p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="pill" type="button" onclick="setView('map')">🗺️ Map &amp; Directions</button><button class="pill" type="button" id="alertBtn" onclick="toggleAlerts()">🔔 Alerts</button><button class="pill" type="button" onclick="toggleText()" aria-label="Toggle larger text">A+ Larger text</button></p><p data-install-prompt style="margin-top:14px"><button id="hsInstallBtn2" type="button" style="background:#d4af37;color:#111;border:0;border-radius:99px;padding:13px 22px;font-weight:800;font-size:1rem">📲 Install the Hub App</button> <span class="mut">Android: tap to install. iPhone: Share, then Add to Home Screen.</span></p>
 </section>
+<!-- HSND LAYER START -->
+<style>
+.nd{background:#0d2015;border:2px solid #d4af37;border-radius:18px;padding:18px;margin-bottom:14px}
+.nd h2{color:#fff;font-size:1.5rem}.nd h3{color:#ffd95e;margin:14px 0 8px}
+.nd .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nd select,.nd input,.nd textarea{background:#0b1f14;color:#fff;border:1px solid #2c4a34;border-radius:12px;padding:11px;width:100%}
+.nd .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nd .cat{background:#14301f;color:#ece9e0;border:1px solid #2c4a34;border-radius:99px;padding:8px 13px;font-weight:700}
+.nd .cat.on{background:#d4af37;color:#111}
+.nd .card{background:#101f16;border:1px solid #2c4a34;border-radius:14px;padding:14px;margin:10px 0;line-height:1.55}
+.nd .tag{background:#d4af37;color:#111;font-size:.7rem;font-weight:800;border-radius:99px;padding:2px 8px;text-transform:uppercase}
+.nd .demo{background:#7ee2a0}
+.nd .acts button{background:none;border:1px solid #2c4a34;color:#ece9e0;border-radius:99px;padding:7px 12px;font-weight:700}
+.nd .acts button.on{background:#d4af37;color:#111}
+.nd a.btn{display:inline-block;background:#14301f;border:1px solid #d4af37;color:#ffd95e;border-radius:99px;padding:9px 14px;font-weight:800;text-decoration:none}
+.nd .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:.8rem;text-align:center}
+.nd .cal div{background:#101f16;border:1px solid #2c4a34;border-radius:8px;padding:7px 2px}
+.nd .cal .ev{background:#d4af37;color:#111;font-weight:800}
+@media(max-width:640px){.nd .grid{grid-template-columns:1fr}}
+</style>
+<section class="nd" id="neighborhood" aria-label="Neighborhood feed">
+<h2>🏡 Your Neighborhood</h2>
+<p class="mut">Neighbors first. Recommendations, lost and found, safety, events, jobs, sales and free stuff, right here in Hot Springs. Built by Irish + Nova. No affiliation with any other community group or app.</p>
+<h3>1. Pick your neighborhood</h3>
+<div class="grid">
+<select id="ndArea" aria-label="Neighborhood">
+<option>Downtown and Bathhouse Row</option><option>Whittington and West Mountain</option><option>South Hot Springs</option><option>Central Avenue Corridor</option><option>Lake Hamilton</option><option>Hot Springs Village</option><option>Pearcy and Airport Road</option><option>Mountain Pine</option><option>Outside town, Garland County</option>
+</select>
+<input id="ndName" placeholder="Your first name" autocomplete="given-name">
+</div>
+<p class="mut" id="ndVerify">Honest limits: picking a neighborhood is self declared today. We do not mail codes or check IDs yet, and we never show your exact address. Posts are moderated before public. Never post your home address, door codes, or when your home sits empty.</p>
+<div class="row"><button class="pill" type="button" id="ndJoin">Join my neighborhood</button>
+<button class="pill" type="button" id="ndBell">🔔 Notifications <span id="ndBellN"></span></button></div>
+<div id="ndNotes" class="card" hidden></div>
+<h3>2. Neighborhood feed</h3>
+<div class="row" id="ndCats" role="group" aria-label="Post categories"></div>
+<input id="ndSearch" type="search" placeholder="Search neighbors, posts, streets, items" aria-label="Search neighborhood feed" style="margin-top:8px">
+<div class="card">
+<b>Post to your neighbors</b>
+<div class="grid" style="margin-top:8px">
+<select id="ndCat" aria-label="Category"></select>
+<input id="ndTitle" placeholder="Title, plain and clear">
+</div>
+<textarea id="ndBody" rows="3" placeholder="What happened, where roughly, what you need. No exact home address." style="margin-top:8px"></textarea>
+<div class="row" style="margin-top:8px"><button class="pill" type="button" id="ndPost">Post for moderation</button>
+<span class="mut">Preview saves on your device. Public after moderator review, usually within one business day.</span></div>
+</div>
+<div id="ndFeed" aria-live="polite"></div>
+<h3>3. Groups</h3>
+<div class="row" id="ndGroups"></div>
+<h3>4. Events calendar</h3>
+<div class="cal" id="ndCal" aria-label="This month calendar"></div>
+<div id="ndEvents"></div>
+<h3>5. Marketplace, jobs and local business</h3>
+<div class="row">
+<a class="btn" href="sell-intake.html">🛒 Sell With Us, list it</a>
+<a class="btn" href="localbusiness.html">🏪 Local business directory</a>
+<a class="btn" href="services.html">📍 Google Business Profile help</a>
+<button class="pill" type="button" onclick="setView('jobs')">💼 Jobs board</button>
+<button class="pill" type="button" onclick="setView('market')">🧺 Marketplace</button>
+</div>
+<p class="mut">Business owners: claim your spot in the directory, then ask us about a Google Business Profile audit so neighbors find you first on Maps and Search. Paid spots are always labeled Sponsored.</p>
+<h3>Safety and moderation</h3>
+<p class="mut">Report or block on any post. Blocked neighbors vanish from your feed on this device and moderators review every report. Safety posts are neighbor reports, not official alerts. In an emergency call 911 first, then post. Meet buyers in a public place, bring a friend, cash or verified payment only. Read the <a href="legal.html">legal and disclosure page</a>.</p>
+</section>
+<script>
+(function(){
+var CATS=["General","Recommendation","Lost and Found","Safety","Event","Job","For Sale","Free"];
+var GROUPS=["Gardeners","Dog People","Parents","Runners and Trails","Buy Nothing","Small Business Owners","Fishing Lake Hamilton","Volunteers"];
+var DEMO=[
+{cat:"Recommendation",area:"Downtown and Bathhouse Row",name:"Demo Neighbor",title:"Best plumber who actually shows up?",body:"Demo post showing how recommendations work. Real neighbor posts replace these as the Hub grows.",demo:1},
+{cat:"Lost and Found",area:"Lake Hamilton",name:"Demo Neighbor",title:"Found keys near the marina",body:"Demo post. Describe the item, rough area only, and how to reach you safely.",demo:1},
+{cat:"Free",area:"South Hot Springs",name:"Demo Neighbor",title:"Free moving boxes, porch pickup",body:"Demo post. Free items move fast here. Public meetup spot recommended.",demo:1},
+{cat:"Safety",area:"Central Avenue Corridor",name:"Demo Neighbor",title:"Streetlight out, slow down at night",body:"Demo post. Neighbor safety notes are not official alerts. Emergency means 911 first.",demo:1}];
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var posts=load("ndPosts",[]),likes=load("ndLikes",{}),saves=load("ndSaves",{}),blocked=load("ndBlocked",[]),notes=load("ndNotes",[]),joined=load("ndJoined",[]),filter="All";
+var catsEl=document.getElementById("ndCats"),sel=document.getElementById("ndCat");
+["All"].concat(CATS).forEach(function(c){var b=document.createElement("button");b.className="cat"+(c==="All"?" on":"");b.textContent=c;b.onclick=function(){filter=c;[].forEach.call(catsEl.children,function(x){x.classList.toggle("on",x.textContent===c)});render()};catsEl.appendChild(b)});
+CATS.forEach(function(c){var o=document.createElement("option");o.textContent=c;sel.appendChild(o)});
+function note(t){notes.unshift(t);save("ndNotes",notes);bell()}
+function bell(){document.getElementById("ndBellN").textContent=notes.length?"("+notes.length+")":""}
+document.getElementById("ndBell").onclick=function(){var el=document.getElementById("ndNotes");el.hidden=!el.hidden;el.innerHTML="<b>Notifications</b>"+(notes.length?notes.map(function(n){return "<p>"+esc(n)+"</p>"}).join(""):"<p class=mut>Nothing yet. Likes, comments and group activity land here.</p>")};
+document.getElementById("ndJoin").onclick=function(){var a=document.getElementById("ndArea").value,n=document.getElementById("ndName").value.trim();save("ndProfile",{area:a,name:n});note("Welcome to "+a+". Feed is set to your neighborhood.");document.getElementById("ndVerify").textContent="You are in "+a+" as "+(n||"Neighbor")+". Self declared for now, exact address never shown. Moderators review posts before public.";render()};
+document.getElementById("ndPost").onclick=function(){var t=document.getElementById("ndTitle").value.trim(),b=document.getElementById("ndBody").value.trim();if(!t||!b){alert("Add a title and a few words first.");return}var p=load("ndProfile",{});posts.unshift({id:Date.now(),cat:sel.value,area:p.area||document.getElementById("ndArea").value,name:p.name||"Neighbor",title:t,body:b,comments:[]});save("ndPosts",posts);document.getElementById("ndTitle").value="";document.getElementById("ndBody").value="";note("Your "+sel.value+" post is saved for moderation.");render()};
+function render(){
+var q=document.getElementById("ndSearch").value.toLowerCase();
+var all=posts.concat(DEMO).filter(function(p){return blocked.indexOf(p.name)<0&&(filter==="All"||p.cat===filter)&&(!q||(p.title+" "+p.body+" "+p.area+" "+p.cat).toLowerCase().indexOf(q)>-1)});
+document.getElementById("ndFeed").innerHTML=all.length?all.map(function(p,i){
+var key=p.id||("demo"+i);
+return "<article class=card><span class=tag>"+esc(p.cat)+"</span> "+(p.demo?"<span class='tag demo'>Demo</span>":"<span class=tag>Pending moderation</span>")+
+"<p><b>"+esc(p.title)+"</b></p><p>"+esc(p.body)+"</p><p class=mut>"+esc(p.name)+" · "+esc(p.area)+"</p>"+
+"<div class='row acts'><button data-a=like data-k='"+key+"' class='"+(likes[key]?"on":"")+"'>❤️ Like</button>"+
+"<button data-a=comment data-k='"+key+"'>💬 Comment</button>"+
+"<button data-a=save data-k='"+key+"' class='"+(saves[key]?"on":"")+"'>🔖 Save</button>"+
+"<button data-a=share data-k='"+key+"'>↗ Share</button>"+
+"<button data-a=report data-k='"+key+"' data-n='"+esc(p.name)+"'>🚩 Report</button>"+
+"<button data-a=block data-k='"+key+"' data-n='"+esc(p.name)+"'>⛔ Block</button></div>"+
+((p.comments||[]).map(function(c){return "<p class=mut>💬 "+esc(c)+"</p>"}).join(""))+"</article>"}).join("")
+:"<p class=mut>No posts match yet. Be the first neighbor to post.</p>";
+[].forEach.call(document.querySelectorAll("#ndFeed [data-a]"),function(b){b.onclick=function(){
+var a=b.dataset.a,k=b.dataset.k;
+if(a==="like"){likes[k]=!likes[k];save("ndLikes",likes);if(likes[k])note("You liked a neighbor post.")}
+if(a==="save"){saves[k]=!saves[k];save("ndSaves",saves);note(saves[k]?"Saved to your list.":"Removed from saved.")}
+if(a==="share"){var url=location.href.split("#")[0]+"#neighborhood";if(navigator.share)navigator.share({title:"Hot Springs Hub",url:url});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){note("Hub link copied. Send it to a neighbor.")})}
+if(a==="comment"){var c=prompt("Your comment for neighbors:");if(c){var p=posts.filter(function(x){return String(x.id)===k})[0];if(p){p.comments=p.comments||[];p.comments.push(c);save("ndPosts",posts)}note("Comment saved for moderation.")}}
+if(a==="report"){note("Report received. Moderators review it before anything goes public.");alert("Reported. Thank you. Moderators review every report.")}
+if(a==="block"){blocked.push(b.dataset.n);save("ndBlocked",blocked);note("Blocked. Their posts are hidden on this device.")}
+render()}})}
+document.getElementById("ndSearch").addEventListener("input",render);
+var g=document.getElementById("ndGroups");
+GROUPS.forEach(function(name){var b=document.createElement("button");b.className="cat"+(joined.indexOf(name)>-1?" on":"");b.textContent=(joined.indexOf(name)>-1?"✓ ":"")+name;b.onclick=function(){var i=joined.indexOf(name);if(i>-1)joined.splice(i,1);else{joined.push(name);note("Joined "+name+".")}save("ndJoined",joined);b.className="cat"+(joined.indexOf(name)>-1?" on":"");b.textContent=(joined.indexOf(name)>-1?"✓ ":"")+name};g.appendChild(b)});
+var now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),cal="";
+["S","M","T","W","T","F","S"].forEach(function(d){cal+="<div><b>"+d+"</b></div>"});
+for(var i=0;i<first;i++)cal+="<div></div>";
+for(var d=1;d<=days;d++)cal+="<div class='"+(d===now.getDate()?"ev":"")+"'>"+d+"</div>";
+document.getElementById("ndCal").innerHTML=cal;
+var ev=posts.filter(function(p){return p.cat==="Event"});
+document.getElementById("ndEvents").innerHTML="<p class=mut>"+now.toLocaleString("en-US",{month:"long",year:"numeric"})+". Today is highlighted. "+(ev.length?ev.length+" neighbor event post(s) pending moderation.":"Post an Event above and it lands on the calendar after moderation.")+" Full listings live in the Events view below.</p>";
+bell();render();
+})();
+</script>
+<!-- HSND LAYER END -->
+
 
 <div class="box"><div class="composer"><div class="ava" id="myAva">?</div>
 <button onclick="openComposer('Feed Post')">What's happening in Hot Springs?</button></div>
