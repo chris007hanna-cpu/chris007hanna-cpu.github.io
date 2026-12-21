@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WiFi Share App, Rideshare for Internet | Irish + Nova Networks</title>
+<meta name="description" content="WiFi Share app by Irish + Nova Networks. Guests get WiFi, hosts earn 60 percent of paid sessions, businesses brand it. Join the waitlist and refer for credits.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WiFi Share App, Rideshare for Internet">
+<meta property="og:description" content="Guests pay for WiFi. Hosts earn 60 percent of paid sessions. Homes, apartments, businesses, everyone. Join the waitlist.">
+<meta property="og:url" content="https://chris007hanna-cpu.github.io/wifi-share-app/">
+<meta property="og:image" content="https://chris007hanna-cpu.github.io/hub-header-banner-12.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://chris007hanna-cpu.github.io/wifi-share-app/">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#021a17">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#021a17;color:#eef7f5;font-family:system-ui,-apple-system,sans-serif;line-height:1.55}
+main{max-width:860px;margin:auto;padding:20px 16px 90px}
+.hero{border:1px solid #0f766e;border-radius:20px;padding:24px 20px;background:linear-gradient(160deg,#06302a,#021a17)}
+.hero img{width:100%;border-radius:14px;display:block}
+h1{color:#2ee6c8;font-size:2.4rem;margin:.15em 0}h2{color:#f2c94c}
+.gold{color:#f2c94c;font-weight:700}.card{background:#06302a;border:1px solid #0f766e;border-radius:16px;padding:18px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.grid .card{margin:0}
+.price{font-size:1.7rem;color:#2ee6c8;font-weight:800}
+button,.btn{display:inline-block;background:#f2c94c;color:#111;border:0;border-radius:12px;padding:14px 22px;font-weight:800;text-decoration:none;font-size:1.05rem;margin:8px 8px 0 0;cursor:pointer}
+button.ghost,.btn.ghost{background:transparent;color:#2ee6c8;border:1px solid #2ee6c8}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{background:#06302a;color:#eef7f5;border:1px solid #0f766e}
+.tabs button[aria-selected="true"]{background:#f2c94c;color:#111}
+.panel{display:none}.panel.on{display:block}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #0f766e;background:#021a17;color:#eef7f5;font-size:1rem;margin:6px 0 12px}
+label{font-weight:700}output{font-size:1.5rem;color:#2ee6c8;font-weight:800}
+a{color:#2ee6c8}.small{font-size:.92rem;opacity:.9}
+iframe{width:100%;height:780px;border:0;border-radius:16px;background:#fff}
+nav.bar{position:fixed;left:0;right:0;bottom:0;background:#06302a;border-top:1px solid #0f766e;display:flex;justify-content:space-around;padding:10px}
+nav.bar a{font-weight:800;text-decoration:none}
+code{background:#021a17;padding:3px 8px;border-radius:8px;color:#f2c94c}
+</style></head>
+<body><main>
+<div class="hero">
+<p class="gold">Irish + Nova Networks</p>
+<h1>WiFi Share</h1>
+<p class="gold">Rideshare for internet. 3 steps. That is it.</p>
+<img src="https://chris007hanna-cpu.github.io/hub-header-banner-12.jpg" alt="Irish + Nova Networks banner">
+<p>Guests pay for WiFi where they need it. Hosts earn <strong>60 percent of paid sessions</strong> sharing theirs. Businesses brand and meter the WiFi they already give away. Homes, apartments, rentals, churches, events, everyone.</p>
+<button id="installBtn" hidden>Install the app</button>
+<a class="btn" href="#waitlist">Join the waitlist</a>
+<a class="btn ghost" href="#refer">Refer, earn credits</a>
+<p class="small">Waitlist only today. No paid pilot until legal review clears, and no date is promised. Prices below are planned.</p>
+</div>
+<div class="card"><h2>Pick your lane</h2>
+<div class="tabs" role="tablist">
+<button role="tab" data-panel="guest" aria-selected="true">Guest, need WiFi</button>
+<button role="tab" data-panel="host" aria-selected="false">Host, have WiFi</button>
+<button role="tab" data-panel="biz" aria-selected="false">Business</button>
+</div>
+<section class="panel on" id="guest"><h3>Need WiFi</h3><p class="price">$2 day pass, planned</p><p>Find a nearby host, see price, time and data caps before you pay, join by QR, watch your meter. Caps stop the session, never a surprise bill. Premium Guest planned at $4.99 a month with session credits where hosts exist.</p></section>
+<section class="panel" id="host"><h3>Have WiFi</h3><p class="price">Earn 60 percent</p><p>Of paid sessions on your node. You set hours, guest cap, bandwidth and data caps, and pause anytime. Guests stay isolated from your own devices, credentials rotate, exact address stays private. No income promised, demand in your area decides.</p>
+<label for="sessions">Illustrative math only, paid day passes a month</label>
+<input id="sessions" type="number" min="0" max="10000" value="100">
+<p>Host share at 60 percent of $2 passes, before fees, taxes and refunds. <output id="earn">$120</output></p>
+<label><input type="checkbox" id="attest" style="width:auto"> I will check my provider terms, lease, property rules and local law before hosting, and that decision is mine.</label>
+<p class="small" id="attestMsg">Host signup on the waitlist asks for this attestation. We provide the software, we do not approve any host provider arrangement.</p></section>
+<section class="panel" id="biz"><h3>Business Node</h3><p class="price">$19 a month, planned</p><p>Branded QR and splash page, analytics, multi location control, guest isolation. You already give WiFi away free, meter it, brand it, and get discovered on the map and the Hot Springs Hub.</p></section>
+</div>
+<div class="grid">
+<div class="card"><h2>Day pass</h2><p class="price">$2</p><p>Planned. One guest, timed session, caps shown first.</p></div>
+<div class="card"><h2>Premium Guest</h2><p class="price">$4.99/mo</p><p>Planned. Session credits, verified map, saved areas.</p></div>
+<div class="card"><h2>Business Node</h2><p class="price">$19/mo</p><p>Planned. Branded QR, splash, analytics, locations.</p></div>
+</div>
+<div class="card" id="refer"><h2>Referrals, credits never cash</h2>
+<p>Guest invites guest, both earn a day pass credit after the first paid session. Host invites host, session credits after identity, isolation check and paid sessions. Business invites business, first month credit after a paid month plus 30 days active. Caps and anti fraud rules apply, credits expire and never withdraw as cash.</p>
+<p>Your referral code. <code id="refCode">generating</code></p>
+<p class="small" id="refFrom"></p>
+<button id="copyRef">Copy my invite link</button>
+<button class="ghost" id="shareRef">Share invite</button>
+<p class="small" id="copyMsg" role="status"></p></div>
+<div class="card" id="waitlist"><h2>Join the waitlist</h2>
+<p>Tell us guest, host or business, and your area. Put your referral code in the form so credits can attach when the pilot opens.</p>
+<iframe title="WiFi Share waitlist form" src="https://docs.google.com/forms/d/e/1FAIpQLSe2FWgR1pT4LjegoFafz0OXgIg4h_S9C7l1noiMwD7JFEEEQg/viewform?embedded=true">Loading waitlist form</iframe>
+<p class="small">Form not loading. <a href="https://docs.google.com/forms/d/e/1FAIpQLSe2FWgR1pT4LjegoFafz0OXgIg4h_S9C7l1noiMwD7JFEEEQg/viewform">Open the waitlist form directly</a>.</p></div>
+<div class="card"><h2>Plain rules</h2>
+<p>Hosts must check their own provider terms, lease, property rules and local law before sharing. That contract is between the host and their provider, and it is the host responsibility. We provide the software and the network. Listing is not approval of any host arrangement, and we never market this as a way around provider terms.</p>
+<p>No income, speed, coverage or provider approval is promised. Planned prices can change before pilot. Abuse, fake nodes and referral rings get removed. Nodes can be paused on complaint.</p>
+<p><a href="https://chris007hanna-cpu.github.io/wifi-share.html">WiFi Share page</a> · <a href="https://chris007hanna-cpu.github.io/blog-wifi-share-rideshare-for-internet.html">Read the blog post</a> · <a href="https://chris007hanna-cpu.github.io/legal.html">Legal and disclosures</a> · <a href="https://chris007hanna-cpu.github.io/">Irish + Nova home</a></p>
+<p class="small">Irish + Nova Networks. Produced with AI assistance and human direction.</p></div>
+</main>
+<nav class="bar"><a href="#waitlist">Waitlist</a><a href="#refer">Refer</a><a href="https://chris007hanna-cpu.github.io/hot-springs-hub.html">Hub</a></nav>
+<script src="app.js"></script>
+</body></html>
